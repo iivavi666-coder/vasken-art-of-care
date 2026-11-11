@@ -22,15 +22,29 @@ export function SiteHeader() {
   const [status, setStatus] = useState<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      if (motion.matches) return;
+      document.body.dataset['scrolling'] = "true";
+      clearTimeout(settle);
+      settle = setTimeout(() => { document.body.dataset['scrolling'] = "false"; }, 160);
+    };
+    setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     const blur = () => { document.body.dataset['windowBlurred'] = "true"; };
     const focus = () => { document.body.dataset['windowBlurred'] = "false"; };
     window.addEventListener("blur", blur);
     window.addEventListener("focus", focus);
     setStatus(salonStatus(newYorkNow()).text);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("blur", blur); window.removeEventListener("focus", focus); };
+    return () => {
+      clearTimeout(settle);
+      delete document.body.dataset['scrolling'];
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("blur", blur);
+      window.removeEventListener("focus", focus);
+    };
   }, []);
 
   useEffect(() => {

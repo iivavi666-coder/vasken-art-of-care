@@ -389,12 +389,22 @@
 .scroll-glass {
   background: color-mix(in oklab, var(--ink) 70%, transparent);
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 }
-.scroll-edge { height: 8rem; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); mask-image: linear-gradient(var(--ink), transparent); }
+.scroll-edge { height: 8rem; backdrop-filter: blur(8px); mask-image: linear-gradient(var(--ink), transparent); }
+body[data-scrolling="true"] main .art-motion img,
+body[data-scrolling="true"] main .img-grade,
+body[data-scrolling="true"] main .animate-kenburns {
+  filter: blur(2px);
+}
+.art-motion img, .img-grade, .animate-kenburns { transition: filter 450ms var(--ease-luxe); }
 body[data-window-blurred="true"] main { filter: blur(5px); }
 main { transition: filter 600ms var(--ease-luxe); }
 @media (prefers-reduced-motion: reduce) { .touch-photo > *, .art-motion img { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-scrolling="true"] main .art-motion img,
+  body[data-scrolling="true"] main .img-grade,
+  body[data-scrolling="true"] main .animate-kenburns { filter: none; }
+}
 @media (hover: hover) {
   [data-reveal="image"][data-visible="true"]:hover img { transform: scale(1.045); }
 }

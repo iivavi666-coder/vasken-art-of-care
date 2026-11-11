@@ -7,6 +7,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
 import { ArtMotion } from "@/components/site/ArtMotion";
+import founderPainting from "@/assets/founder-red-painting.webp.asset.json";
 import founderFilm from "@/assets/founder-film.mp4.asset.json";
 import founderPoster from "@/assets/founder-film-poster.jpg.asset.json";
 import { AWARDS } from "@/lib/salon";
@@ -82,7 +83,7 @@ function VaskenPage() {
       </section>
 
       <section className="art-layer relative overflow-hidden bg-ink">
-        <ArtMotion />
+        <ArtMotion src={founderPainting.url} />
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <Reveal className="md:col-span-4">
             <p className="eyebrow text-primary">
@@ -120,8 +121,7 @@ function VaskenPage() {
         </div>
       </section>
 
-      <section className="art-layer relative overflow-hidden bg-ink">
-        <ArtMotion />
+      <section className="bg-ink">
         <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <Reveal variant="image" className="overflow-hidden md:col-span-5">
             <img
