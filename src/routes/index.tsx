@@ -22,6 +22,7 @@ import salonPoster from "@/assets/salon-film-poster.jpg.asset.json";
 import clientFilm from "@/assets/client-film.mp4.asset.json";
 import clientPoster from "@/assets/client-film-poster.jpg.asset.json";
 import { ARTISTS, AWARDS, PARTNERS, PHONE_DISPLAY, PHONE_HREF } from "@/lib/salon";
+import { NEW_CLIENT_FILM } from "@/lib/salon-media";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -425,6 +426,7 @@ function Home() {
         subtitle="The client · Original salon film"
       />
       <Collections compact />
+      <FilmPlayer {...NEW_CLIENT_FILM} subtitle="The client · A color transformation" />
       <VisitAndReviews />
       <section className="bg-paper text-ink">
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-3 md:px-10">

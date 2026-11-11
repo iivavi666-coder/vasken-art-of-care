@@ -10,6 +10,8 @@ import { ArtMotion } from "@/components/site/ArtMotion";
 import founderPainting from "@/assets/founder-red-painting.webp.asset.json";
 import founderFilm from "@/assets/founder-film.mp4.asset.json";
 import founderPoster from "@/assets/founder-film-poster.jpg.asset.json";
+import additionalArt from "@/assets/founder-mineral-art.jpg.asset.json";
+import { NEW_FOUNDER_FILMS } from "@/lib/salon-media";
 import { AWARDS } from "@/lib/salon";
 
 export const Route = createFileRoute("/vasken")({
@@ -121,7 +123,8 @@ function VaskenPage() {
         </div>
       </section>
 
-      <section className="bg-ink">
+      <section className="art-layer relative overflow-hidden bg-ink">
+        <ArtMotion src={additionalArt.url} />
         <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <Reveal variant="image" className="overflow-hidden md:col-span-5">
             <img
@@ -159,6 +162,8 @@ function VaskenPage() {
         title="Vasken, at the chair"
         subtitle="The founder · In his own words"
       />
+
+      {NEW_FOUNDER_FILMS.map((film) => <FilmPlayer key={film.src} {...film} subtitle="Vasken · Original salon film" />)}
 
       <section className="bg-paper text-primary">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">

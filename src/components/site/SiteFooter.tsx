@@ -106,6 +106,7 @@ export function SiteFooter() {
             <Link to="/policies" className="eyebrow hover:text-cream">
               Policies
             </Link>
+            <Link to="/contact" className="eyebrow hover:text-cream">Contact</Link>
           </nav>
           <p className="eyebrow">
             © {new Date().getFullYear()} Vasken Salon · White Plains, New York

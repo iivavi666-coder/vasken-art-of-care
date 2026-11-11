@@ -10,6 +10,7 @@ import { BookButton } from "@/components/site/BookButton";
 import {
   COLOR_SERVICES,
   HAIR_SERVICES,
+  TREATMENT_SERVICES,
   PHONE_DISPLAY,
   PHONE_HREF,
   type Service,
@@ -52,7 +53,8 @@ function ServiceList({ items }: { items: Service[] }) {
           <span className="font-serif text-2xl text-cream transition-colors duration-500 group-hover:text-primary md:col-span-4 md:text-[1.75rem]">
             {s.name}
           </span>
-          <span className="text-cream/70 md:col-span-7">{s.note}</span>
+          <span className="text-cream/70 md:col-span-5">{s.note}</span>
+          {s.startingPrice !== undefined && <span className="font-serif text-xl text-cream md:col-span-2 md:text-right">Starting at ${s.startingPrice}</span>}
         </Reveal>
       ))}
     </ul>
@@ -126,6 +128,15 @@ function ServicesPage() {
           <div className="md:order-1 md:col-span-8">
             <ServiceList items={HAIR_SERVICES} />
           </div>
+        </div>
+      </section>
+
+      <section className="fresh-surface">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
+          <p className="eyebrow text-primary">III — Hair Treatments</p>
+          <h2 className="display-md mt-6 mb-12">Treatment & ritual.</h2>
+          <ServiceList items={TREATMENT_SERVICES} />
+          <a className="link-luxe mt-8 text-primary" href="https://www.vaskensalon.com/services/hair-services/treatments/" target="_blank" rel="noreferrer">Official treatment prices ↗</a>
         </div>
       </section>
 

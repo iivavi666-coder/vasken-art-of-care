@@ -39,7 +39,7 @@ function ArtistsPage() {
         alt="The styling floor at Vasken Salon"
       />
 
-      <section className="art-layer relative overflow-hidden bg-ink">
+      <section className="artist-art art-layer relative overflow-hidden bg-ink">
         <ArtMotion />
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <Reveal variant="image" className="overflow-hidden md:col-span-5">
@@ -50,7 +50,7 @@ function ArtistsPage() {
               className="aspect-[4/5] w-full object-cover object-[55%_center] [filter:grayscale(0.3)_contrast(1.05)_brightness(0.85)_sepia(0.12)]"
             />
           </Reveal>
-          <div className="flex flex-col justify-end md:col-span-6 md:col-start-7">
+          <div className="flex flex-col justify-end bg-artist-glass p-8 md:col-span-6 md:col-start-7">
             <Reveal>
               <p className="eyebrow text-primary">Founder · Master Colorist</p>
               <h2 className="display-lg mt-6 text-cream">Vasken Demirjian</h2>
@@ -70,7 +70,7 @@ function ArtistsPage() {
         </div>
       </section>
 
-      <section className="art-layer relative overflow-hidden bg-background">
+      <section className="artist-art art-layer relative overflow-hidden bg-background">
         <ArtMotion />
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -78,7 +78,7 @@ function ArtistsPage() {
               <Reveal
                 key={a.slug}
                 delay={(i % 3) * 100}
-                className="group flex min-h-[26rem] flex-col justify-between bg-ink p-8 transition-transform duration-700 hover:-translate-y-2 md:p-10"
+                className="group flex min-h-[26rem] flex-col justify-between bg-artist-glass p-8 transition-transform duration-700 hover:-translate-y-2 md:p-10"
               >
                 {ARTIST_PORTRAITS[a.slug] && (
                   <Link to="/artists/$slug" params={{ slug: a.slug }}>

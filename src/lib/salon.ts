@@ -2,6 +2,8 @@ export const BOOKING_URL =
   "https://na0.meevo.com/CustomerPortal/onlinebooking/booking/guestinfo?tenantId=103139&locationId=106065";
 export const PHONE_DISPLAY = "(914) 285-0800";
 export const PHONE_HREF = "tel:+19142850800";
+export const CONTACT_EMAIL = "info@vaskendemirjian.com";
+export const CONTACT_FORM_URL = `https://formsubmit.co/${CONTACT_EMAIL}`;
 export const ADDRESS_LINE_1 = "12 City Place";
 export const ADDRESS_LINE_2 = "White Plains, NY 10601";
 export const MAPS_URL =
@@ -150,7 +152,19 @@ export const ARTISTS: Artist[] = [
   },
 ];
 
-export type Service = { name: string; note: string };
+export type Service = { name: string; note: string; startingPrice?: number };
+
+/** Published starting prices: official treatments page, verified November 11, 2026. */
+export const TREATMENT_SERVICES: Service[] = [
+  { name: "Keratin Treatment", note: "Smoothing care for manageable hair.", startingPrice: 350 },
+  { name: "Express Keratin Treatment", note: "A shorter smoothing treatment.", startingPrice: 150 },
+  { name: "Chronologiste Treatment", note: "Revitalizing care for hair and scalp.", startingPrice: 75 },
+  { name: "Kerastase Discipline Treatment", note: "Care for smoothness and control.", startingPrice: 150 },
+  { name: "Fusio-Dose Treatment", note: "Published price; please confirm with the front desk.", startingPrice: 3 },
+  { name: "Kerastase Delux Treatment", note: "Personalized nourishing care.", startingPrice: 45 },
+  { name: "Kerastase Masque", note: "Deeply nourishing conditioning.", startingPrice: 30 },
+  { name: "Scalp Treatment", note: "Targeted care for the scalp.", startingPrice: 85 },
+];
 
 export const COLOR_SERVICES: Service[] = [
   { name: "Full Balayage", note: "Hand-painted light for seamless dimension and luminous depth." },

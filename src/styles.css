@@ -47,6 +47,7 @@
   --color-hairline: var(--hairline);
   --color-glow: var(--glow);
   --color-cinema: var(--cinema);
+  --color-artist-glass: var(--artist-glass);
 }
 
 :root {
@@ -57,6 +58,7 @@
   --ink: #100202;
   --cinema: oklch(0 0 0);
   --oxblood: #350303;
+  --artist-glass: color-mix(in srgb, var(--oxblood) 50%, transparent);
   --cream: #fafafa;
   --cream-dim: #c4c4c4;
   --paper: #ffffff;
@@ -380,6 +382,7 @@
   to { transform: scale(1.24) translate3d(2%, 2%, 0) rotate(1deg); }
 }
 .art-layer > :not(.art-motion) { position: relative; z-index: 1; }
+.artist-art .art-motion::after { background: transparent; }
 .art-layer > .grid-lines { position: absolute; }
 .art-layer h2 { text-shadow: 0 2px 24px var(--ink); overflow-wrap: normal; font-size: 3rem; }
 @media (max-width: 767px) {

@@ -8,6 +8,20 @@ import front from "@/assets/hair-blonde-front.jpeg.asset.json";
 import red from "@/assets/hair-red.jpeg.asset.json";
 import long from "@/assets/hair-long-blonde.jpeg.asset.json";
 import golden from "@/assets/hair-golden.jpeg.asset.json";
+import layers from "@/assets/hair-brunette-layers.jpeg.asset.json";
+import honey from "@/assets/hair-honey-blonde.jpeg.asset.json";
+import waves from "@/assets/hair-brunette-waves.jpeg.asset.json";
+import fiery from "@/assets/client-fiery-red.mp4.asset.json";
+import fieryPoster from "@/assets/client-fiery-red-poster.jpg.asset.json";
+import confidence from "@/assets/founder-confidence.mp4.asset.json";
+import confidencePoster from "@/assets/founder-confidence-poster.jpg.asset.json";
+import technique from "@/assets/founder-color-technique.mp4.asset.json";
+import techniquePoster from "@/assets/founder-color-technique-poster.jpg.asset.json";
+export const NEW_CLIENT_FILM = { src: fiery.url, poster: fieryPoster.url, title: "From blonde to fiery red" };
+export const NEW_FOUNDER_FILMS = [
+  { src: confidence.url, poster: confidencePoster.url, title: "Confidence, at the chair" },
+  { src: technique.url, poster: techniquePoster.url, title: "Beyond the foil" },
+];
 export const ARTIST_PORTRAITS: Record<string, string | undefined> = {
   alinda: alinda.url,
   arta: arta.url,
@@ -16,6 +30,9 @@ export const ARTIST_PORTRAITS: Record<string, string | undefined> = {
   mauro: mauro.url,
 };
 export const SALON_WORK = [
+  { src: layers.url, alt: "Brunette layers with warm highlights from Vasken Salon" },
+  { src: honey.url, alt: "Honey blonde styling from Vasken Salon" },
+  { src: waves.url, alt: "Rich brunette waves from Vasken Salon" },
   { src: profile.url, alt: "Dimensional blonde in side profile, photographed at Vasken Salon" },
   { src: front.url, alt: "Blonde styling photographed at Vasken Salon" },
   { src: long.url, alt: "Long blonde hair photographed from behind at Vasken Salon" },

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArtistsRouteImport } from './routes/artists'
 import { Route as ConsultationRouteImport } from './routes/consultation'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GiftsRouteImport } from './routes/gifts'
 import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as ProductsRouteImport } from './routes/products'
@@ -33,6 +34,11 @@ const ArtistsRoute = ArtistsRouteImport.update({
 const ConsultationRoute = ConsultationRouteImport.update({
   id: '/consultation',
   path: '/consultation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiftsRoute = GiftsRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/artists': typeof ArtistsRoute
   '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
   '/gifts': typeof GiftsRoute
   '/policies': typeof PoliciesRoute
   '/products': typeof ProductsRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/artists': typeof ArtistsRoute
   '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
   '/gifts': typeof GiftsRoute
   '/policies': typeof PoliciesRoute
   '/products': typeof ProductsRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/artists': typeof ArtistsRoute
   '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
   '/gifts': typeof GiftsRoute
   '/policies': typeof PoliciesRoute
   '/products': typeof ProductsRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/artists'
     | '/consultation'
+    | '/contact'
     | '/gifts'
     | '/policies'
     | '/products'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/artists'
     | '/consultation'
+    | '/contact'
     | '/gifts'
     | '/policies'
     | '/products'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/artists'
     | '/consultation'
+    | '/contact'
     | '/gifts'
     | '/policies'
     | '/products'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArtistsRoute: typeof ArtistsRoute
   ConsultationRoute: typeof ConsultationRoute
+  ContactRoute: typeof ContactRoute
   GiftsRoute: typeof GiftsRoute
   PoliciesRoute: typeof PoliciesRoute
   ProductsRoute: typeof ProductsRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/consultation'
       fullPath: '/consultation'
       preLoaderRoute: typeof ConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gifts': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArtistsRoute: ArtistsRoute,
   ConsultationRoute: ConsultationRoute,
+  ContactRoute: ContactRoute,
   GiftsRoute: GiftsRoute,
   PoliciesRoute: PoliciesRoute,
   ProductsRoute: ProductsRoute,

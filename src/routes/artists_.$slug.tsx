@@ -33,7 +33,7 @@ function ArtistPage() {
   const { artist: a } = Route.useLoaderData();
   const portrait = ARTIST_PORTRAITS[a.slug];
   return (
-    <section className="art-layer relative overflow-hidden bg-ink">
+    <section className="artist-art art-layer relative overflow-hidden bg-ink">
       <ArtMotion />
       <div className="mx-auto grid min-h-[90svh] max-w-[1400px] items-center gap-12 px-6 pb-24 pt-36 md:grid-cols-2 md:px-10">
         <div>
@@ -49,7 +49,7 @@ function ArtistPage() {
             </div>
           )}
         </div>
-        <div>
+        <div className="bg-artist-glass p-8">
           <Link to="/artists" className="link-luxe text-cream-dim">
             ← All artists
           </Link>

@@ -14,6 +14,7 @@ const NAV = [
   { to: "/gifts", label: "Gifts" },
   { to: "/consultation", label: "First Visit" },
   { to: "/policies", label: "Policies" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function SiteHeader() {
@@ -65,7 +66,7 @@ export function SiteHeader() {
             <Logo />
           </Link>
 
-          <nav className="hidden items-center gap-5 xl:flex">
+          <nav className="hidden items-center gap-3 xl:flex">
             {NAV.map((n) => (
               <Link
                 key={n.to}
