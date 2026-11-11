@@ -1,7 +1,7 @@
 # Vasken Salon rebuild
 - [x] Research vaskensalon.com, Vasken Demirjian background, King River style
 - [x] Study Pyzhevsky (awwwards) inspiration
-- [x] Design system (oxblood/red/cream, wide sans + serif)
+- [x] Design system (dark rich crimson/near-black/red/cream, wide sans + serif; no burgundy)
 - [x] Pages: Home, Vasken, Services, Artists, Visit
 - [x] Imagery — REDO again to match user refs (images.jpeg, woman-long-hair webp): natural, deep shadows, texture
 - [x] Feature Vasken's Instagram reel (C53heKTChc3) on his page
