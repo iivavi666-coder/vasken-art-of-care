@@ -59,6 +59,8 @@
   --cinema: oklch(0 0 0);
   --oxblood: #350303;
   --artist-glass: color-mix(in srgb, var(--oxblood) 50%, transparent);
+  --artist-art-shade: color-mix(in srgb, var(--ink) 65%, transparent);
+  --map-cover: oklch(0.6 0 0 / 0.12);
   --cream: #fafafa;
   --cream-dim: #c4c4c4;
   --paper: #ffffff;
@@ -216,7 +218,14 @@
   filter: saturate(0.96) contrast(1.03);
 }
 @utility map-tint {
-  filter: grayscale(1) contrast(0.9);
+  filter: grayscale(1) contrast(0.85) brightness(0.95);
+}
+.map-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--map-cover);
+  pointer-events: none;
 }
 
 /* ---------- Links & buttons ---------- */
@@ -382,7 +391,7 @@
   to { transform: scale(1.24) translate3d(2%, 2%, 0) rotate(1deg); }
 }
 .art-layer > :not(.art-motion) { position: relative; z-index: 1; }
-.artist-art .art-motion::after { background: transparent; }
+.artist-art .art-motion::after { background: var(--artist-art-shade); }
 .art-layer > .grid-lines { position: absolute; }
 .art-layer h2 { text-shadow: 0 2px 24px var(--ink); overflow-wrap: normal; font-size: 3rem; }
 @media (max-width: 767px) {

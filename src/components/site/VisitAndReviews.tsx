@@ -24,7 +24,9 @@ export function VisitAndReviews() {
               <div className="mt-8"><BookButton /></div>
             </div>
             <div className="min-w-0">
-              <iframe src={MAPS_EMBED} title="Map to Vasken Salon, 12 City Place, White Plains" loading="lazy" className="map-tint h-[32rem] w-full border border-border" referrerPolicy="no-referrer" />
+              <div className="map-cover relative overflow-hidden border border-border">
+                <iframe src={MAPS_EMBED} title="Map to Vasken Salon, 12 City Place, White Plains" loading="lazy" className="map-tint block h-[32rem] w-full border-0" referrerPolicy="no-referrer" />
+              </div>
               <a href={MAPS_URL} target="_blank" rel="noreferrer" className="link-luxe mt-4 text-primary">Open in Google Maps <Navigation className="size-4" /></a>
             </div>
           </div>
