@@ -47,12 +47,8 @@ export function SiteFooter() {
         <div className="flex flex-col gap-4 py-8 text-cream-dim md:flex-row md:items-center md:justify-between">
           <nav className="flex flex-wrap gap-6">
             <Link to="/vasken" className="eyebrow hover:text-cream">The Founder</Link>
-            <Link to="/services" className="eyebrow hover:text-cream">Services & Pricing</Link>
+            <Link to="/services" className="eyebrow hover:text-cream">Services</Link>
             <Link to="/artists" className="eyebrow hover:text-cream">Artists</Link>
-            <Link to="/products" className="eyebrow hover:text-cream">Products</Link>
-            <Link to="/gifts" className="eyebrow hover:text-cream">Gifts</Link>
-            <Link to="/consultation" className="eyebrow hover:text-cream">New Client Consultation</Link>
-            <Link to="/policies" className="eyebrow hover:text-cream">Salon Policies</Link>
             <Link to="/salon" className="eyebrow hover:text-cream">The Salon</Link>
           </nav>
           <p className="eyebrow">© {new Date().getFullYear()} Vasken Salon · White Plains, New York</p>

@@ -1,15 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import vaskenAsset from "@/assets/vasken-demirjian-at-work.jpg.asset.json";
 import reception from "@/assets/salon-reception.jpg";
-import colorist from "@/assets/vasken-demirjian-hands-original.jpeg.asset.json";
+import colorist from "@/assets/colorist-hands.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
-import { FilmPlayer } from "@/components/site/FilmPlayer";
-import vaskenFilm from "@/assets/vasken-demirjian-interview.mp4.asset.json";
-import vaskenFilmPoster from "@/assets/vasken-demirjian-interview-poster.jpg.asset.json";
-import clientFilm from "@/assets/client-brunette-transformation.mp4.asset.json";
-import clientFilmPoster from "@/assets/client-brunette-transformation-poster.jpg.asset.json";
-import { AWARDS } from "@/lib/salon";
+import { InstagramFilm } from "@/components/site/InstagramFilm";
+import { AWARDS, INSTAGRAM_FILMS } from "@/lib/salon";
 
 export const Route = createFileRoute("/vasken")({
   head: () => ({
@@ -82,7 +78,7 @@ function VaskenPage() {
       <section className="bg-background">
         <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <Reveal variant="image" className="overflow-hidden md:col-span-5">
-            <img src={colorist.url} alt="Vasken Demirjian’s real gloved hands painting hair color" loading="lazy" className="img-grade aspect-[4/5] w-full object-cover" />
+            <img src={colorist} alt="A colorist painting balayage by hand" loading="lazy" className="img-grade aspect-[4/5] w-full object-cover" />
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
             <Reveal>
@@ -106,17 +102,16 @@ function VaskenPage() {
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="eyebrow text-primary">Films</p>
-              <h2 className="display-lg mt-6 text-cream">In his own words.</h2>
+              <h2 className="display-md mt-6 text-cream">Vasken, at the chair.</h2>
             </div>
-            <p className="max-w-md text-cream-dim">Vasken on seeing the woman before the trend — then a client’s rich brunette transformation, alive with movement. Play both films with sound.</p>
+            <p className="max-w-sm text-cream-dim">Moments from the salon floor — the colorist at work and the transformations of our clients.</p>
           </Reveal>
-          <div className="mt-14 grid gap-10 md:grid-cols-2">
-            <Reveal className="md:px-10">
-              <FilmPlayer src={vaskenFilm.url} poster={vaskenFilmPoster.url} title="Vasken Demirjian on his color philosophy" caption="Vasken Demirjian · The colorist’s eye" />
-            </Reveal>
-            <Reveal delay={140} className="md:px-10">
-              <FilmPlayer src={clientFilm.url} poster={clientFilmPoster.url} title="Rich brunette client transformation" caption="The client · Depth, movement, shine" />
-            </Reveal>
+          <div className="mt-14 grid gap-8 md:grid-cols-3">
+            {INSTAGRAM_FILMS.map((f) => (
+              <Reveal key={f.id}>
+                <InstagramFilm id={f.id} kind={f.kind} title={f.title} />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

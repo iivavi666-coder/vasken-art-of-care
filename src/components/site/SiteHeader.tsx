@@ -6,10 +6,8 @@ import { Logo } from "./Logo";
 
 const NAV = [
   { to: "/vasken", label: "The Founder" },
-  { to: "/services", label: "Services & Pricing" },
+  { to: "/services", label: "Services" },
   { to: "/artists", label: "Artists" },
-  { to: "/products", label: "Products" },
-  { to: "/gifts", label: "Gifts" },
   { to: "/salon", label: "The Salon" },
 ] as const;
 
@@ -43,7 +41,7 @@ export function SiteHeader() {
             <Logo />
           </Link>
 
-          <nav className="hidden items-center gap-5 xl:flex">
+          <nav className="hidden items-center gap-10 lg:flex">
             {NAV.map((n) => (
               <Link
                 key={n.to}
@@ -62,7 +60,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex flex-col items-end gap-1.5 xl:hidden"
+            className="flex flex-col items-end gap-1.5 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -74,7 +72,7 @@ export function SiteHeader() {
 
       <div
         className={cn(
-          "fixed inset-0 z-40 flex flex-col justify-between bg-ink px-6 pb-10 pt-28 transition-all duration-700 xl:hidden",
+          "fixed inset-0 z-40 flex flex-col justify-between bg-ink px-6 pb-10 pt-28 transition-all duration-700 lg:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
       >
@@ -86,7 +84,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="space-y-6">
-          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="eyebrow block w-full bg-primary px-4 py-4 text-center text-primary-foreground">
+          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="eyebrow block bg-primary px-6 py-4 text-center text-primary-foreground">
             Book an appointment
           </a>
           <div className="flex justify-between text-cream-dim">

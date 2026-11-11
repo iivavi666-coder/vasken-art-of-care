@@ -9,7 +9,7 @@ export function BookButton({ className, label = "Book an appointment", tone = "s
       target="_blank"
       rel="noreferrer"
       className={cn(
-        "group inline-flex max-w-full items-center gap-3 px-5 py-4 text-left eyebrow transition-colors duration-500 sm:gap-4 sm:px-7",
+        "group inline-flex items-center gap-4 px-7 py-4 eyebrow transition-colors duration-500",
         tone === "solid" && "bg-primary text-primary-foreground hover:bg-cream hover:text-ink",
         tone === "outline" && "border border-primary text-primary hover:bg-primary hover:text-primary-foreground",
         tone === "cream" && "bg-cream text-ink hover:bg-ink hover:text-cream",

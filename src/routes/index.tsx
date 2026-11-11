@@ -6,21 +6,12 @@ import reception from "@/assets/salon-reception.jpg";
 import pendant from "@/assets/salon-red-pendant.jpg";
 import station from "@/assets/salon-station.jpg";
 import shampoo from "@/assets/salon-shampoo-ritual.jpg";
-import blondeBack from "@/assets/salon-client-blonde-back.jpeg.asset.json";
-import colorist from "@/assets/vasken-demirjian-hands-original.jpeg.asset.json";
-import salonReverse from "@/assets/salon-floor-reverse.jpg";
-import salonFilm from "@/assets/inside-vasken-salon.mp4.asset.json";
-import salonFilmPoster from "@/assets/inside-vasken-salon-poster.jpg.asset.json";
-import loreal from "@/assets/loreal.webp.asset.json";
-import kerastase from "@/assets/kerastase.webp.asset.json";
-import oribe from "@/assets/oribe.webp.asset.json";
-import k18 from "@/assets/k18.jpg.asset.json";
+import comb from "@/assets/hair-color-macro.jpg";
+import colorist from "@/assets/colorist-hands.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { HeroFilm } from "@/components/site/HeroFilm";
-import { FilmPlayer } from "@/components/site/FilmPlayer";
-import { ProductVisual } from "@/components/site/ProductVisual";
-import { ARTISTS, AWARDS, PARTNERS, PHONE_DISPLAY, PHONE_HREF, PRODUCT_LINES, REVIEWS } from "@/lib/salon";
+import { ARTISTS, AWARDS, PARTNERS, PHONE_DISPLAY, PHONE_HREF, REVIEWS } from "@/lib/salon";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,8 +34,8 @@ const TIERS = [
     title: "Personalized Color",
     by: "by Vasken Demirjian",
     body: "Color is where the salon began. Every service opens with a complimentary consultation — your lifestyle, your light, the way you wear your hair — before a single shade is mixed. Balayage painted by hand, highlights placed where the sun would fall, corrections that restore what was intended.",
-    image: colorist.url,
-    alt: "Vasken Demirjian’s real hands painting hair color for a salon client",
+    image: colorist,
+    alt: "A colorist hand-painting balayage onto long brunette hair",
     link: "Explore color",
   },
   {
@@ -63,8 +54,8 @@ const TIERS = [
     title: "The Consultation",
     by: "the first step",
     body: "Before anything else, a conversation. Your colorist studies your hair's health, history and goals to design a look that is entirely yours — because only healthy hair is beautiful.",
-    image: blondeBack.url,
-    alt: "Long dimensional blonde hair created for a Vasken Salon client",
+    image: comb,
+    alt: "A hand combing long honey-blonde hair with a wooden comb in warm window light",
     link: "Book a consultation",
   },
 ];
@@ -86,7 +77,6 @@ function Home() {
             { src: island, alt: "" },
             { src: reception, alt: "" },
             { src: shampoo, alt: "" },
-            { src: salonReverse, alt: "" },
           ]}
         />
         <div className="veil absolute inset-0" />
@@ -180,26 +170,10 @@ function Home() {
         </div>
       </section>
 
-      {/* SALON FILM */}
-      <section className="bg-background">
-        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
-          <Reveal className="grid gap-8 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-7">
-              <p className="eyebrow text-primary">Welcome to Vasken</p>
-              <h2 className="display-lg mt-6 text-cream">The salon, in motion.</h2>
-            </div>
-            <p className="max-w-md text-cream-dim md:col-span-4 md:col-start-9">Step onto the floor, meet the artists and feel the rhythm of a day at 12 City Place. Play the film with sound.</p>
-          </Reveal>
-          <Reveal delay={150} className="mt-14">
-            <FilmPlayer src={salonFilm.url} poster={salonFilmPoster.url} title="Welcome to Vasken Salon" caption="A day at 12 City Place · 01:17" aspect="landscape" />
-          </Reveal>
-        </div>
-      </section>
-
       {/* TIERS */}
       <section className="bg-background">
         {TIERS.map((t, idx) => (
-          <article key={t.title} className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-12 border-t border-hairline px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+          <article key={t.title} className="mx-auto grid max-w-[1600px] items-center gap-12 border-t border-hairline px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
             <div className={`md:col-span-5 ${idx % 2 === 1 ? "md:order-2 md:col-start-8" : ""}`}>
               <Reveal>
                 <div className="inline-flex flex-col items-center justify-center rounded-2xl border border-primary/60 px-5 py-4 text-primary">
@@ -216,7 +190,7 @@ function Home() {
               </Reveal>
               <Reveal delay={300} className="mt-10">
                 {idx === 2 ? (
-                  <Link to="/consultation" className="link-luxe text-primary">{t.link}</Link>
+                  <BookButton tone="outline" label={t.link} />
                 ) : (
                   <Link to="/services" className="link-luxe text-primary">{t.link}</Link>
                 )}
@@ -227,35 +201,6 @@ function Home() {
             </Reveal>
           </article>
         ))}
-      </section>
-
-      {/* PRODUCT COLLECTION */}
-      <section className="bg-ink">
-        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
-          <Reveal className="flex flex-wrap items-end justify-between gap-8">
-            <div>
-              <p className="eyebrow text-primary">The ritual cabinet</p>
-              <h2 className="display-lg mt-6 max-w-3xl text-cream">The art of healthy hair.</h2>
-            </div>
-            <Link to="/products" className="link-luxe text-cream">Explore all four collections</Link>
-          </Reveal>
-          <div className="mt-14 grid grid-cols-1 gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCT_LINES.map((product, index) => {
-              const images = [loreal, kerastase, oribe, k18];
-              return (
-                <Reveal key={product.slug} delay={index * 90}>
-                  <Link to="/products" className="group block bg-ink">
-                    <ProductVisual src={images[index]!.url} alt={`${product.name} collection`} index={index} />
-                    <div className="border-t border-hairline p-6">
-                      <p className="eyebrow text-primary">{product.category}</p>
-                      <h3 className="mt-3 font-serif text-2xl text-cream">{product.name}</h3>
-                    </div>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
       </section>
 
       {/* CINEMATIC STATEMENT */}
@@ -387,7 +332,7 @@ function Home() {
         <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-10 px-6 py-24 md:flex-row md:items-end md:px-10 md:py-32">
           <Reveal>
             <p className="eyebrow">Reserve your chair</p>
-            <h2 className="display-lg mt-6 max-w-3xl max-md:text-[8vw]">Begin with a complimentary consultation.</h2>
+            <h2 className="display-lg mt-6 max-w-3xl">Begin with a complimentary consultation.</h2>
           </Reveal>
           <Reveal delay={150} className="flex flex-col items-start gap-5">
             <BookButton tone="cream" />

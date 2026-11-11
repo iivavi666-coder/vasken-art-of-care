@@ -11,14 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArtistsRouteImport } from './routes/artists'
-import { Route as ConsultationRouteImport } from './routes/consultation'
-import { Route as GiftsRouteImport } from './routes/gifts'
-import { Route as PoliciesRouteImport } from './routes/policies'
-import { Route as ProductsRouteImport } from './routes/products'
 import { Route as SalonRouteImport } from './routes/salon'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as VaskenRouteImport } from './routes/vasken'
-import { Route as ArtistsSlugRouteImport } from './routes/artists_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,26 +23,6 @@ const IndexRoute = IndexRouteImport.update({
 const ArtistsRoute = ArtistsRouteImport.update({
   id: '/artists',
   path: '/artists',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConsultationRoute = ConsultationRouteImport.update({
-  id: '/consultation',
-  path: '/consultation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GiftsRoute = GiftsRouteImport.update({
-  id: '/gifts',
-  path: '/gifts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PoliciesRoute = PoliciesRouteImport.update({
-  id: '/policies',
-  path: '/policies',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SalonRoute = SalonRouteImport.update({
@@ -65,99 +40,43 @@ const VaskenRoute = VaskenRouteImport.update({
   path: '/vasken',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ArtistsSlugRoute = ArtistsSlugRouteImport.update({
-  id: '/artists_/$slug',
-  path: '/artists/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/artists': typeof ArtistsRoute
-  '/consultation': typeof ConsultationRoute
-  '/gifts': typeof GiftsRoute
-  '/policies': typeof PoliciesRoute
-  '/products': typeof ProductsRoute
   '/salon': typeof SalonRoute
   '/services': typeof ServicesRoute
   '/vasken': typeof VaskenRoute
-  '/artists/$slug': typeof ArtistsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/artists': typeof ArtistsRoute
-  '/consultation': typeof ConsultationRoute
-  '/gifts': typeof GiftsRoute
-  '/policies': typeof PoliciesRoute
-  '/products': typeof ProductsRoute
   '/salon': typeof SalonRoute
   '/services': typeof ServicesRoute
   '/vasken': typeof VaskenRoute
-  '/artists/$slug': typeof ArtistsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/artists': typeof ArtistsRoute
-  '/consultation': typeof ConsultationRoute
-  '/gifts': typeof GiftsRoute
-  '/policies': typeof PoliciesRoute
-  '/products': typeof ProductsRoute
   '/salon': typeof SalonRoute
   '/services': typeof ServicesRoute
   '/vasken': typeof VaskenRoute
-  '/artists_/$slug': typeof ArtistsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/artists'
-    | '/consultation'
-    | '/gifts'
-    | '/policies'
-    | '/products'
-    | '/salon'
-    | '/services'
-    | '/vasken'
-    | '/artists/$slug'
+  fullPaths: '/' | '/artists' | '/salon' | '/services' | '/vasken'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/artists'
-    | '/consultation'
-    | '/gifts'
-    | '/policies'
-    | '/products'
-    | '/salon'
-    | '/services'
-    | '/vasken'
-    | '/artists/$slug'
-  id:
-    | '__root__'
-    | '/'
-    | '/artists'
-    | '/consultation'
-    | '/gifts'
-    | '/policies'
-    | '/products'
-    | '/salon'
-    | '/services'
-    | '/vasken'
-    | '/artists_/$slug'
+  to: '/' | '/artists' | '/salon' | '/services' | '/vasken'
+  id: '__root__' | '/' | '/artists' | '/salon' | '/services' | '/vasken'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArtistsRoute: typeof ArtistsRoute
-  ConsultationRoute: typeof ConsultationRoute
-  GiftsRoute: typeof GiftsRoute
-  PoliciesRoute: typeof PoliciesRoute
-  ProductsRoute: typeof ProductsRoute
   SalonRoute: typeof SalonRoute
   ServicesRoute: typeof ServicesRoute
   VaskenRoute: typeof VaskenRoute
-  ArtistsSlugRoute: typeof ArtistsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -174,34 +93,6 @@ declare module '@tanstack/react-router' {
       path: '/artists'
       fullPath: '/artists'
       preLoaderRoute: typeof ArtistsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/consultation': {
-      id: '/consultation'
-      path: '/consultation'
-      fullPath: '/consultation'
-      preLoaderRoute: typeof ConsultationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gifts': {
-      id: '/gifts'
-      path: '/gifts'
-      fullPath: '/gifts'
-      preLoaderRoute: typeof GiftsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/policies': {
-      id: '/policies'
-      path: '/policies'
-      fullPath: '/policies'
-      preLoaderRoute: typeof PoliciesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/salon': {
@@ -225,27 +116,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VaskenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/artists_/$slug': {
-      id: '/artists_/$slug'
-      path: '/artists/$slug'
-      fullPath: '/artists/$slug'
-      preLoaderRoute: typeof ArtistsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArtistsRoute: ArtistsRoute,
-  ConsultationRoute: ConsultationRoute,
-  GiftsRoute: GiftsRoute,
-  PoliciesRoute: PoliciesRoute,
-  ProductsRoute: ProductsRoute,
   SalonRoute: SalonRoute,
   ServicesRoute: ServicesRoute,
   VaskenRoute: VaskenRoute,
-  ArtistsSlugRoute: ArtistsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
