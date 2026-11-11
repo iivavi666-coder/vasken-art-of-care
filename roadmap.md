@@ -11,3 +11,17 @@
 - [x] Philosophy section: salon as fashion, art and a luxury level of care
 - [x] Refine original VASKEN | SALON logo (same design, crafted lockup) in header/footer
 - [x] Verify + commit
+- [x] Add all three uploaded films directly in the site with custom cinematic players
+- [x] Research and add the complete official team with individual portfolios
+- [x] Research and add official product lines, imagery and subtle product motion
+- [x] Add a clear services and pricing category from the supplied Instagram post
+- [x] Expand the real-salon gallery with additional official and reference-based imagery
+- [x] Verify all new pages, films and booking paths end to end
+- [ ] Add a linked gift-card page using the official Meevo eGift ordering page
+- [ ] Replace generated hands/model imagery with original Vasken hands and real salon client hair; add subtle blurred silk texture
+- [ ] Add polished Salon Policies and New Client Consultation pages from the official content
+- [ ] Add the three supplied reviews verbatim beneath the salon map
+- [ ] Verify the new pages, imagery, reviews and gift-card flow on desktop and mobile
+- [ ] Remove the edited silk from Vasken’s hands photograph and use the untouched original
+- [ ] Redesign native films as cinematic sections integrated with the page rather than embedded cards
+- [ ] Elevate all four original product photographs into luxury editorial still lifes while preserving exact products and labels

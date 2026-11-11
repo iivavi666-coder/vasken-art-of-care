@@ -296,10 +296,61 @@
   transform: scale(1);
 }
 
+/* ---------- Product still lifes ---------- */
+@keyframes product-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.5deg); }
+  50% { transform: translate3d(0, -0.75rem, 0) rotate(0.5deg); }
+}
+.product-stage {
+  position: relative;
+  display: flex;
+  aspect-ratio: 4 / 3;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--paper);
+  perspective: 1000px;
+}
+.product-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 15% 8% 15%;
+  height: 8%;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--ink) 18%, transparent);
+  filter: blur(24px);
+  pointer-events: none;
+}
+.product-float {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  animation: product-drift 10s var(--ease-luxe) infinite;
+}
+.product-image {
+  width: 88%;
+  height: 78%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: saturate(0.82) contrast(1.04);
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-luxe), filter 0.8s var(--ease-luxe);
+  will-change: transform;
+}
+.product-stage:hover .product-image {
+  filter: saturate(0.95) contrast(1.05);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
   [data-reveal], [data-reveal="image"] {
     opacity: 1;

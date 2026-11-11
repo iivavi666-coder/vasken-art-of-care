@@ -1,14 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero from "@/assets/salon-hero-evening.jpg";
 import reception from "@/assets/salon-reception.jpg";
 import pendant from "@/assets/salon-red-pendant.jpg";
 import station from "@/assets/salon-station.jpg";
 import shampoo from "@/assets/salon-shampoo-ritual.jpg";
 import island from "@/assets/salon-island.jpg";
+import floorReverse from "@/assets/salon-floor-reverse.jpg";
+import linenLight from "@/assets/salon-linen-and-light.jpg";
+import corianStillLife from "@/assets/salon-corian-still-life.jpg";
+import colorRitual from "@/assets/salon-color-ritual.jpg";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
-import { ADDRESS_LINE_1, ADDRESS_LINE_2, HOURS_DISPLAY, MAPS_EMBED, MAPS_URL, PARKING, PHONE_DISPLAY, PHONE_HREF } from "@/lib/salon";
+import { ADDRESS_LINE_1, ADDRESS_LINE_2, GUEST_REVIEWS, HOURS_DISPLAY, MAPS_EMBED, MAPS_URL, PARKING, PHONE_DISPLAY, PHONE_HREF } from "@/lib/salon";
 
 export const Route = createFileRoute("/salon")({
   head: () => ({
@@ -33,7 +36,7 @@ const DETAILS = [
 function SalonPage() {
   return (
     <>
-      <PageHero eyebrow="The Salon" title="An ultimate workshop for the artistry of hair." image={hero} alt="The long styling floor at Vasken Salon" />
+      <PageHero eyebrow="The Salon" title="An ultimate workshop for the artistry of hair." image={floorReverse} alt="The styling floor at Vasken Salon looking toward City Place" />
 
       <section className="bg-night">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
@@ -61,6 +64,15 @@ function SalonPage() {
           </Reveal>
           <Reveal variant="image" delay={150} className="overflow-hidden md:col-span-8">
             <img src={shampoo} alt="The shampoo lounge" loading="lazy" className="img-grade h-full w-full object-cover" />
+          </Reveal>
+          <Reveal variant="image" className="overflow-hidden md:col-span-4">
+            <img src={linenLight} alt="Woven red linen and sculptural white ceiling lights" loading="lazy" className="img-grade aspect-[4/5] w-full object-cover" />
+          </Reveal>
+          <Reveal variant="image" delay={120} className="overflow-hidden md:col-span-4">
+            <img src={corianStillLife} alt="Calla lily and white Corian in afternoon light" loading="lazy" className="img-grade aspect-[4/5] w-full object-cover" />
+          </Reveal>
+          <Reveal variant="image" delay={240} className="overflow-hidden md:col-span-4">
+            <img src={colorRitual} alt="A colorist mixing a brunette formula at a white Corian station" loading="lazy" className="img-grade aspect-[4/5] w-full object-cover" />
           </Reveal>
         </div>
 
@@ -101,6 +113,28 @@ function SalonPage() {
           <Reveal className="min-h-[28rem] overflow-hidden md:col-span-7">
             <iframe src={MAPS_EMBED} title="Map to Vasken Salon, 12 City Place, White Plains" loading="lazy" className="map-tint h-full min-h-[28rem] w-full border-0" referrerPolicy="no-referrer-when-downgrade" />
           </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-night">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
+          <Reveal>
+            <p className="eyebrow text-primary">Guest reviews</p>
+            <h2 className="display-lg mt-6 text-cream">In their own words.</h2>
+          </Reveal>
+          <div className="mt-14 grid gap-px bg-hairline lg:grid-cols-3">
+            {GUEST_REVIEWS.map((review, index) => (
+              <Reveal as="article" key={review.name} delay={index * 100} className="flex h-full flex-col justify-between bg-night p-8 md:p-10">
+                <div>
+                  <p className="eyebrow text-primary">{review.rating}</p>
+                  <p className="mt-8 font-serif text-2xl font-light leading-relaxed text-cream">{review.quote}</p>
+                </div>
+                <footer className="mt-10 border-t border-hairline pt-5">
+                  <p className="eyebrow text-cream-dim">{review.name}</p>
+                </footer>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </>

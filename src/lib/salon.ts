@@ -1,5 +1,7 @@
 export const BOOKING_URL =
   "https://na0.meevo.com/CustomerPortal/onlinebooking/booking/guestinfo?tenantId=103139&locationId=106065";
+export const EGIFT_URL = "https://na0.meevo.com/EgiftApp/order?tenantId=103139";
+export const CONSULTATION_URL = "https://www.vaskensalon.com/new-client-consultation-hair/";
 export const PHONE_DISPLAY = "(914) 285-0800";
 export const PHONE_HREF = "tel:+19142850800";
 export const ADDRESS_LINE_1 = "12 City Place";
@@ -64,7 +66,53 @@ export const PARKING = [
   "Street parking on Martine Avenue",
 ];
 
-export const PARTNERS = ["L'Oréal Professionnel", "Kérastase", "Oribe"];
+export const PARTNERS = ["L'Oréal Professionnel", "Kérastase", "Oribe", "K18"];
+
+export type ProductLine = {
+  slug: string;
+  name: string;
+  category: string;
+  tagline: string;
+  description: string;
+};
+
+export const PRODUCT_LINES: ProductLine[] = [
+  {
+    slug: "loreal",
+    name: "L'Oréal Professionnel",
+    category: "Serie Expert",
+    tagline: "Created by pros, for pros.",
+    description: "L'Oréal scientists and hair artists worked hand in hand to reengineer Serie Expert inside and out. The professional range draws on 43 patents and prioritizes 100% recycled plastics in its packaging.",
+  },
+  {
+    slug: "kerastase",
+    name: "Kérastase",
+    category: "Bespoke hair rituals",
+    tagline: "Exceptional hair, personally prescribed.",
+    description: "Kérastase pairs advanced research with the hairdresser's intimate role in hair-care prescription. Its iconic products and treatments combine expertise, innovation and a deeply sensorial, personalized experience.",
+  },
+  {
+    slug: "oribe",
+    name: "Oribe",
+    category: "Editorial hair care",
+    tagline: "For the hair obsessed.",
+    description: "Oribe blends craftsmanship, performance and decades of editorial and salon experience. The award-winning range is dermatologist tested, cruelty-free, color and keratin safe, and provides UV protection for hair.",
+  },
+  {
+    slug: "k18",
+    name: "K18",
+    category: "Biomimetic hairscience",
+    tagline: "Repair from the inside out.",
+    description: "Powered by biotechnology, K18 is designed to restore strength, softness and elasticity in minutes. Its clinically proven, lightweight formula helps reverse damage from color, heat and chemical services.",
+  },
+];
+
+export const PRICING_GUIDE = [
+  { category: "Personalized Color", includes: "Balayage, highlights, single process, corrections and more", price: "Call for pricing" },
+  { category: "Cut & Style", includes: "Precision cuts, blowouts and special-occasion styling", price: "Call for pricing" },
+  { category: "Treatments", includes: "Kérastase rituals, keratin, Brazilian Blowout and conditioning", price: "Call for pricing" },
+  { category: "Bridal & Occasion", includes: "Bespoke bridal hair, updos and event styling", price: "Call for pricing" },
+] as const;
 
 export const AWARDS = [
   { title: "Salon of the Year", by: "Salon Today Magazine" },
@@ -79,6 +127,8 @@ export type Artist = {
   name: string;
   role: string;
   specialty: string;
+  portfolio: string;
+  services: string[];
   days: { days: string; hours: string }[];
 };
 
@@ -88,6 +138,8 @@ export const ARTISTS: Artist[] = [
     name: "Alinda",
     role: "Colorist",
     specialty: "Highlights, balayage and single-process color",
+    portfolio: "Alinda’s color practice spans hand-painted balayage, dimensional highlights and single-process color — from subtle brightness to a complete new tone.",
+    services: ["Balayage", "Highlights", "Single-process color"],
     days: [
       { days: "Thursday", hours: "9 am — 8 pm" },
       { days: "Friday — Saturday", hours: "9 am — 6 pm" },
@@ -98,6 +150,8 @@ export const ARTISTS: Artist[] = [
     name: "Arta",
     role: "Colorist",
     specialty: "Highlights and single-process color",
+    portfolio: "Arta specializes in highlights and single-process color, creating polished, luminous results designed around each client’s natural base.",
+    services: ["Highlights", "Single-process color", "Color refinement"],
     days: [
       { days: "Tuesday", hours: "9 am — 5 pm" },
       { days: "Wednesday — Thursday", hours: "9 am — 8 pm" },
@@ -110,6 +164,8 @@ export const ARTISTS: Artist[] = [
     name: "Aysen",
     role: "Master Stylist & Editorialist",
     specialty: "Precision cuts, blowouts and styling",
+    portfolio: "A master stylist and editorialist, Aysen brings a fashion-led eye to precision cutting, blowouts and styling — including collaborative transformations with Vasken.",
+    services: ["Precision cuts", "Blowouts", "Editorial styling"],
     days: [
       { days: "Tuesday", hours: "9 am — 5 pm" },
       { days: "Wednesday — Thursday", hours: "9 am — 8 pm" },
@@ -122,6 +178,8 @@ export const ARTISTS: Artist[] = [
     name: "Lisa",
     role: "Master Stylist",
     specialty: "Cuts, blowouts, styling and keratin",
+    portfolio: "Lisa’s chair is devoted to the complete styling experience: considered cuts, polished blowouts, occasion styling and smoothing keratin services.",
+    services: ["Cuts", "Blowouts & styling", "Keratin"],
     days: [
       { days: "Wednesday — Thursday", hours: "9 am — 8 pm" },
       { days: "Friday", hours: "9 am — 3 pm" },
@@ -133,6 +191,8 @@ export const ARTISTS: Artist[] = [
     name: "Mauro",
     role: "Colorist & Master Stylist",
     specialty: "Hair color, cuts, blowouts and styling",
+    portfolio: "Mauro works across both color and master styling, offering clients a continuous vision from tone and cut through to the final blowout.",
+    services: ["Hair color", "Precision cuts", "Blowouts & styling"],
     days: [
       { days: "Tuesday", hours: "9 am — 5 pm" },
       { days: "Friday", hours: "9 am — 5 pm" },
@@ -144,6 +204,8 @@ export const ARTISTS: Artist[] = [
     name: "Unal",
     role: "Colorist & Master Stylist",
     specialty: "Hair color, cuts, blowouts and styling",
+    portfolio: "Unal combines hair color and master styling in one practice, with cuts, blowouts and finishing considered alongside the color itself.",
+    services: ["Hair color", "Cuts", "Blowouts & styling"],
     days: [],
   },
 ];
@@ -200,6 +262,24 @@ export const REVIEWS = [
     quote:
       "Vasken did my hair and he did an incredible job. He is very skilled, kind, and pays attention to every detail. I absolutely love my hair.",
     name: "Google review, 2026",
+  },
+];
+
+export const GUEST_REVIEWS = [
+  {
+    quote: "I am a long-time, loyal customer of Vasken Salon. My home base is now in RI having re-located from Westchester in 2014. I make the trip down regularly as I am unwilling to put my head in any other hands. This is a splendid place with exceptional, skillful people.",
+    rating: "5 / 5 Stars",
+    name: "Elizabeth Hecht",
+  },
+  {
+    quote: "Pleasant experience. Very satisfied with both cut and color. A bit too much of a wait between color and cut. Hairstylist commented that appointments were booked too far apart (??).",
+    rating: "5 / 5 Stars",
+    name: "Lori Brescia",
+  },
+  {
+    quote: "Look no further- Vasken Salon is your one stop shop for color, cut, style, eyebrows, products and more. Vasken has lived and continues to study color all over the world, bringing new and cutting edge techniques and ideas back to his stylists and straight to the clients of Vasken Salon. The salon is located in City Center in White Plains NY, a prime location...",
+    rating: "5 / 5 Stars",
+    name: "valerie constantino",
   },
 ];
 
