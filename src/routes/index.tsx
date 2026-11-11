@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/salon-hero-evening.jpg";
 import island from "@/assets/salon-island.jpg";
 import reception from "@/assets/salon-reception.jpg";
-import pendant from "@/assets/salon-red-pendant.jpg";
 import station from "@/assets/salon-station.jpg";
 import shampoo from "@/assets/salon-shampoo-ritual.jpg";
 import combAsset from "@/assets/hair-golden.jpeg.asset.json";
@@ -114,16 +113,6 @@ function Home() {
                 </span>
               ))}
             </h1>
-            <div
-              className="animate-rise absolute bottom-full right-0 mb-10 hidden w-28 overflow-hidden shadow-deep md:block lg:w-36"
-              style={{ animationDelay: "1200ms" }}
-            >
-              <img
-                src={pendant}
-                alt="Detail of a red linen drum pendant"
-                className="aspect-[4/5] w-full object-cover"
-              />
-            </div>
           </div>
           <div className="animate-line mt-8 h-px bg-cream/30" style={{ animationDelay: "900ms" }} />
           <div
