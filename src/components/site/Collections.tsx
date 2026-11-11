@@ -5,11 +5,12 @@ import oribe from "@/assets/oribe-collection.jpg";
 import k18 from "@/assets/k18-collection.jpg";
 import { PRODUCT_LINES } from "@/lib/salon";
 import { Reveal } from "./Reveal";
+import { TouchPhoto } from "./TouchPhoto";
 
 const images = { loreal, kerastase, oribe, k18 };
 export function Collections({ compact = false }: { compact?: boolean }) {
   return (
-    <section className="bg-background">
+    <section className="fresh-surface">
       <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -27,14 +28,14 @@ export function Collections({ compact = false }: { compact?: boolean }) {
         >
           {PRODUCT_LINES.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 100}>
-              <div className="group overflow-hidden">
+              <TouchPhoto className="group overflow-hidden">
                 <img
                   src={images[p.slug]}
                   alt={`${p.name} original product collection, luxury editorial treatment`}
                   loading="lazy"
                   className="product-motion aspect-square w-full object-cover"
                 />
-              </div>
+              </TouchPhoto>
               <p className="eyebrow mt-6 text-primary">{p.subtitle}</p>
               <h3 className="mt-3 font-serif text-3xl">{p.name}</h3>
               {!compact && <p className="prose-luxe mt-5 text-cream/80">{p.description}</p>}

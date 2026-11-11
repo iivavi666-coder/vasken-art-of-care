@@ -61,14 +61,6 @@ export function SiteFooter() {
             </ul>
             <div className="mt-8 flex flex-col gap-2">
               <a
-                href={SOCIAL.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="link-luxe self-start"
-              >
-                Instagram
-              </a>
-              <a
                 href={SOCIAL.facebook}
                 target="_blank"
                 rel="noreferrer"

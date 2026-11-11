@@ -15,6 +15,8 @@ import { HeroFilm } from "@/components/site/HeroFilm";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
 import { Collections } from "@/components/site/Collections";
 import { SalonWork } from "@/components/site/SalonWork";
+import { VisitAndReviews } from "@/components/site/VisitAndReviews";
+import { SilkMotion } from "@/components/site/SilkMotion";
 import salonFilm from "@/assets/salon-slow.mp4.asset.json";
 import salonPoster from "@/assets/salon-film-poster.jpg.asset.json";
 import clientFilm from "@/assets/client-film.mp4.asset.json";
@@ -100,7 +102,7 @@ function Home() {
             <p className="eyebrow animate-rise mb-6 text-cream" style={{ animationDelay: "200ms" }}>
               Where hair meets artistry
             </p>
-            <h1 className="display-xl text-cream">
+            <h1 aria-label="Vasken" className="display-xl relative z-10 text-cream">
               {"VASKEN".split("").map((l, i) => (
                 <span
                   key={i}
@@ -112,7 +114,7 @@ function Home() {
               ))}
             </h1>
             <div
-              className="animate-rise absolute right-0 top-0 hidden w-44 overflow-hidden shadow-deep md:block lg:w-56"
+              className="animate-rise absolute bottom-full right-0 mb-10 hidden w-28 overflow-hidden shadow-deep md:block lg:w-36"
               style={{ animationDelay: "1200ms" }}
             >
               <img
@@ -135,7 +137,7 @@ function Home() {
       </section>
 
       {/* INTRO */}
-      <section className="bg-night relative">
+      <section className="fresh-surface relative">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <Reveal className="md:col-span-4">
             <p className="eyebrow text-primary">
@@ -184,7 +186,8 @@ function Home() {
       </section>
 
       {/* PHILOSOPHY */}
-      <section className="grain relative overflow-hidden bg-ink">
+      <section className="silk-layer grain relative overflow-hidden bg-oxblood">
+        <SilkMotion />
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-40">
           <Reveal className="max-w-4xl">
@@ -212,7 +215,7 @@ function Home() {
                 d: "Only healthy hair is beautiful. Kérastase rituals, ammonia-free color and unhurried attention from consultation to the final blowout — a luxury level of care, every visit.",
               },
             ].map((p, i) => (
-              <Reveal key={p.t} delay={i * 120} className="bg-ink p-10 md:p-12">
+              <Reveal key={p.t} delay={i * 120} className="bg-oxblood p-10 md:p-12">
                 <span className="font-serif text-5xl font-light text-primary">{p.n}</span>
                 <h3 className="display-md mt-8 text-cream">{p.t}</h3>
                 <p className="prose-luxe mt-6 text-cream/75">{p.d}</p>
@@ -223,7 +226,7 @@ function Home() {
       </section>
 
       {/* TIERS */}
-      <section className="bg-background">
+      <section className="fresh-surface">
         {TIERS.map((t, idx) => (
           <article
             key={t.title}
@@ -318,15 +321,14 @@ function Home() {
       </section>
 
       {/* THE SALON */}
-      <section className="bg-background">
+      <section className="fresh-surface">
         <div className="mx-auto grid max-w-[1600px] gap-6 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <div className="md:col-span-4 md:pr-8">
             <Reveal>
               <p className="eyebrow text-primary">The Salon</p>
               <h2 className="display-md mt-6 text-cream">A clean white sheet of paper.</h2>
               <p className="prose-luxe mt-8 text-cream/80">
-                Conceived with designer Katerina Soukhopalova and architect Maren Sostmann, the
-                salon was built never to over-design. Thousands of tubular lampshades hang overhead,
+                The salon was built never to over-design. Thousands of tubular lampshades hang overhead,
                 softening sound into calm. Valentino-red linen drums glow above every station. White
                 Corian, Spanish porcelain — and nothing to distract from the work.
               </p>
@@ -365,7 +367,7 @@ function Home() {
       </section>
 
       {/* ARTISTS */}
-      <section className="bg-ink">
+      <section className="bg-background">
         <div className="mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-36">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -423,6 +425,7 @@ function Home() {
         subtitle="The client · Original salon film"
       />
       <Collections compact />
+      <VisitAndReviews />
       <section className="bg-paper text-ink">
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-3 md:px-10">
           <div>
@@ -463,7 +466,8 @@ function Home() {
       </section>
 
       {/* CTA */}
-      <section className="bg-primary text-primary-foreground">
+      <section className="silk-layer relative overflow-hidden bg-oxblood text-primary-foreground">
+        <SilkMotion />
         <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-10 px-6 py-24 md:flex-row md:items-end md:px-10 md:py-32">
           <Reveal>
             <p className="eyebrow">Reserve your chair</p>

@@ -7,18 +7,7 @@ import shampoo from "@/assets/salon-shampoo-ritual.jpg";
 import island from "@/assets/salon-island.jpg";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
-import { BookButton } from "@/components/site/BookButton";
-import {
-  ADDRESS_LINE_1,
-  ADDRESS_LINE_2,
-  HOURS_DISPLAY,
-  MAPS_EMBED,
-  MAPS_URL,
-  PARKING,
-  PHONE_DISPLAY,
-  PHONE_HREF,
-  REVIEWS,
-} from "@/lib/salon";
+import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 
 export const Route = createFileRoute("/salon")({
   head: () => ({
@@ -66,13 +55,11 @@ function SalonPage() {
         alt="The long styling floor at Vasken Salon"
       />
 
-      <section className="bg-night">
+      <section className="fresh-surface">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
           <Reveal className="md:col-span-4">
             <p className="eyebrow text-primary">
-              Design by Katerina Soukhopalova
-              <br />
-              Architecture by Maren Sostmann
+              The art of the space
             </p>
           </Reveal>
           <div className="md:col-span-8">
@@ -89,7 +76,7 @@ function SalonPage() {
         </div>
       </section>
 
-      <section className="bg-background">
+      <section className="fresh-surface">
         <div className="mx-auto grid max-w-[1600px] gap-6 px-6 pb-24 md:grid-cols-12 md:px-10 md:pb-32">
           <Reveal variant="image" className="overflow-hidden md:col-span-7 md:row-span-2">
             <img
@@ -135,7 +122,7 @@ function SalonPage() {
 
         <div className="mx-auto grid max-w-[1600px] gap-px border-t border-hairline bg-hairline md:grid-cols-3">
           {DETAILS.map((d, i) => (
-            <Reveal key={d.n} delay={i * 100} className="bg-background p-10 md:p-14">
+            <Reveal key={d.n} delay={i * 100} className="bg-paper p-10 md:p-14">
               <span className="eyebrow text-primary">{d.n}</span>
               <h3 className="display-md mt-6 text-cream">{d.title}</h3>
               <p className="mt-5 text-cream/75">{d.text}</p>
@@ -144,84 +131,8 @@ function SalonPage() {
         </div>
       </section>
 
-      <section id="visit" className="bg-paper text-primary">
-        <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
-          <div className="md:col-span-5">
-            <Reveal>
-              <p className="eyebrow">Visit</p>
-              <h2 className="display-lg mt-6">
-                City Center,
-                <br />
-                White Plains.
-              </h2>
-              <a
-                href={MAPS_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-10 block font-serif text-2xl leading-snug hover:underline"
-              >
-                {ADDRESS_LINE_1}
-                <br />
-                {ADDRESS_LINE_2}
-              </a>
-              <a href={PHONE_HREF} className="mt-4 block font-serif text-2xl hover:underline">
-                {PHONE_DISPLAY}
-              </a>
-            </Reveal>
-            <Reveal delay={100} className="mt-12">
-              <p className="eyebrow">Hours</p>
-              <ul className="mt-4 border-t border-primary/25">
-                {HOURS_DISPLAY.map((h) => (
-                  <li
-                    key={h.days}
-                    className="flex justify-between border-b border-primary/25 py-3 font-serif text-lg"
-                  >
-                    <span>{h.days}</span>
-                    <span>{h.hours}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={200} className="mt-12">
-              <p className="eyebrow">Parking</p>
-              <ul className="mt-4 space-y-1 font-serif text-lg">
-                {PARKING.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={300} className="mt-12">
-              <BookButton />
-            </Reveal>
-          </div>
-          <Reveal className="min-h-[28rem] overflow-hidden md:col-span-7">
-            <iframe
-              src={MAPS_EMBED}
-              title="Map to Vasken Salon, 12 City Place, White Plains"
-              loading="lazy"
-              className="map-tint h-full min-h-[28rem] w-full border-0"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </Reveal>
-        </div>
-      </section>
-      <section className="bg-paper text-ink">
-        <div className="mx-auto max-w-[1400px] border-t border-primary/25 px-6 py-24 md:px-10">
-          <p className="eyebrow text-primary">In their words</p>
-          <h2 className="display-md mt-6">The care. The confidence.</h2>
-          <div className="mt-14 grid gap-12 md:grid-cols-3">
-            {REVIEWS.map((r) => (
-              <blockquote key={r.name} className="border-t border-primary/25 pt-8">
-                <p className="font-serif text-xl leading-relaxed">{r.quote}</p>
-                <footer className="mt-8">
-                  <p className="eyebrow text-primary">{r.rating} / 5 Stars</p>
-                  <p className="mt-3 font-serif text-xl">{r.name}</p>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
+      <VisitAndReviews />
+      <section className="bg-background px-6 py-16 md:px-10"><div className="mx-auto max-w-[1600px]"><p className="eyebrow text-primary">The vision behind the space</p><p className="mt-5 font-serif text-xl">Design by Katerina Soukhopalova · Architecture by Maren Sostmann</p></div></section>
     </>
   );
 }

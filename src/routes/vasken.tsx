@@ -8,7 +8,6 @@ import { BookButton } from "@/components/site/BookButton";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
 import founderFilm from "@/assets/founder-film.mp4.asset.json";
 import founderPoster from "@/assets/founder-film-poster.jpg.asset.json";
-import { InstagramFilm } from "@/components/site/InstagramFilm";
 import { AWARDS } from "@/lib/salon";
 
 export const Route = createFileRoute("/vasken")({
@@ -81,7 +80,7 @@ function VaskenPage() {
         </div>
       </section>
 
-      <section className="bg-night">
+      <section className="bg-ink">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <Reveal className="md:col-span-4">
             <p className="eyebrow text-primary">
@@ -119,7 +118,7 @@ function VaskenPage() {
         </div>
       </section>
 
-      <section className="bg-background">
+      <section className="bg-ink">
         <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <Reveal variant="image" className="overflow-hidden md:col-span-5">
             <img
@@ -157,11 +156,6 @@ function VaskenPage() {
         title="Vasken, at the chair"
         subtitle="The founder · In his own words"
       />
-      <section className="bg-ink px-6 py-16">
-        <div className="mx-auto max-w-xl">
-          <InstagramFilm id="DSdRAE3iWkg" kind="p" title="Vasken & Aysen — the transformation" />
-        </div>
-      </section>
 
       <section className="bg-paper text-primary">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">

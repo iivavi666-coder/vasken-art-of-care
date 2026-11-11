@@ -36,3 +36,6 @@ use the editor.
 - Original media pointers and shared salon-work imagery are centralized in `src/lib/salon-media.ts`; shared film and collection presentation lives in `src/components/site/` to keep all pages consistent.
 - Artist profiles use `artists_.$slug.tsx` as a separate detail route so they do not render inside the team index.
 - Gift purchases and consultation submissions use the salon’s official external services; do not collect sensitive client data in a nonfunctional local form.
+- Reuse VisitAndReviews on home and salon pages so location details and verbatim reviews stay consistent; preserve the existing Google Maps embed.
+- Keep pointer-reactive photo motion in TouchPhoto and global CSS with reduced-motion support, so galleries and collections share the same interaction.
+- FilmPlayer uses native uploaded footage and a black default stage, with optional silk only where explicitly requested, to avoid external embeds and keep film presentation consistent.

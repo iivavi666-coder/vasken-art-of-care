@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import silk from "@/assets/silk-texture.jpeg.asset.json";
+import gift from "@/assets/gift-love.jpg";
 import { GIFT_URL, PHONE_HREF, PHONE_DISPLAY } from "@/lib/salon";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/gifts")({
@@ -22,20 +22,21 @@ export const Route = createFileRoute("/gifts")({
   }),
   component: () => (
     <>
-      <section className="relative flex min-h-[88svh] items-end overflow-hidden">
+      <section className="fresh-surface relative flex min-h-[88svh] items-end overflow-hidden">
         <img
-          src={silk.url}
-          alt=""
-          className="absolute inset-0 h-full w-full scale-110 object-cover blur-sm"
+          src={gift}
+          alt="A Vasken gift card with a red ribbon and white calla lily"
+          width={1536}
+          height={1024}
+          className="absolute inset-0 h-full w-full object-cover object-[65%_center] md:object-center"
         />
-        <div className="veil absolute inset-0" />
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-20 md:px-10">
-          <p className="eyebrow text-cream">A gesture of care</p>
+        <div className="relative mx-auto w-full max-w-[1600px] bg-paper/95 px-6 py-10 md:bg-transparent md:px-10 md:pb-20 md:pt-0">
+          <p className="eyebrow text-primary">For someone you love</p>
           <h1 className="display-lg mt-6">Give Vasken.</h1>
           <p className="mt-8 max-w-xl font-serif text-2xl">
-            Artistry. Attention. Time entirely their own.
+            For the women you love. A moment entirely hers.
           </p>
-          <Button asChild size="lg" className="mt-10 rounded-none px-8 py-7 eyebrow">
+          <Button asChild size="lg" className="mt-10 h-auto max-w-full whitespace-normal rounded-none px-5 py-5 text-center eyebrow">
             <a href={GIFT_URL} target="_blank" rel="noreferrer">
               Purchase an eGift card ↗
             </a>

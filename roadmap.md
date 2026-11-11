@@ -1,4 +1,14 @@
 # Vasken Salon rebuild
+- [x] Replace rejected silk image; make artist/founder profiles dark and founder film pure black without silk
+- [x] Balance true red with near-black red; replace solid red header with scroll-edge blur
+- [x] Add separate animated red silk treatments and native supplied films only
+- [x] Move designer credits to lower salon page
+- [x] Re-edit four product photos to minimal white/red backgrounds; grayscale map (live map testing unavailable)
+- [x] Remove burgundy/cherry casts from salon photo backgrounds, retaining true red depth; preserve real product packaging and client hair colors
+- [x] Refresh with flat red and fresh white sections; clear homepage wordmark
+- [x] Replace gift background with a romantic gift-card image
+- [x] Add interactive photo movement and an enlarged salon-work gallery
+- [x] Show location and unchanged reviews clearly on homepage and salon page; verify and commit
 - [x] Research vaskensalon.com, Vasken Demirjian background, King River style
 - [x] Study Pyzhevsky (awwwards) inspiration
 - [x] Design system (dark rich crimson/near-black/red/cream, wide sans + serif; no burgundy)

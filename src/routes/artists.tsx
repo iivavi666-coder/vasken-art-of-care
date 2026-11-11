@@ -38,7 +38,7 @@ function ArtistsPage() {
         alt="The styling floor at Vasken Salon"
       />
 
-      <section className="bg-night">
+      <section className="bg-ink">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <Reveal variant="image" className="overflow-hidden md:col-span-5">
             <img
@@ -75,7 +75,7 @@ function ArtistsPage() {
               <Reveal
                 key={a.slug}
                 delay={(i % 3) * 100}
-                className="group flex min-h-[26rem] flex-col justify-between bg-background p-8 transition-colors duration-700 hover:bg-oxblood md:p-10"
+                className="group flex min-h-[26rem] flex-col justify-between bg-ink p-8 transition-transform duration-700 hover:-translate-y-2 md:p-10"
               >
                 {ARTIST_PORTRAITS[a.slug] && (
                   <Link to="/artists/$slug" params={{ slug: a.slug }}>

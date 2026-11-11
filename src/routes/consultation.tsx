@@ -31,7 +31,7 @@ export const Route = createFileRoute("/consultation")({
         image={blonde.url}
         alt="A real Vasken Salon client's long blonde hair"
       />
-      <section className="bg-night">
+      <section className="fresh-surface">
         <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-24 md:grid-cols-2 md:px-10">
           <h2 className="display-md text-primary">{CONSULTATION.title}</h2>
           <div className="min-w-0">

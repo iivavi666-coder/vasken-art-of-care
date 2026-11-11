@@ -9,7 +9,7 @@ const NAV = [
   { to: "/vasken", label: "The Founder" },
   { to: "/services", label: "Services" },
   { to: "/artists", label: "Artists" },
-  { to: "/salon", label: "The Salon" },
+  { to: "/salon", label: "Visit & Reviews" },
   { to: "/products", label: "Products" },
   { to: "/gifts", label: "Gifts" },
   { to: "/consultation", label: "First Visit" },
@@ -25,8 +25,12 @@ export function SiteHeader() {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    const blur = () => { document.body.dataset['windowBlurred'] = "true"; };
+    const focus = () => { document.body.dataset['windowBlurred'] = "false"; };
+    window.addEventListener("blur", blur);
+    window.addEventListener("focus", focus);
     setStatus(salonStatus(newYorkNow()).text);
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("blur", blur); window.removeEventListener("focus", focus); };
   }, []);
 
   useEffect(() => {
@@ -35,10 +39,11 @@ export function SiteHeader() {
 
   return (
     <>
+      <div aria-hidden="true" className={cn("scroll-edge pointer-events-none fixed inset-x-0 top-0 z-40 transition-opacity duration-700", scrolled ? "opacity-100" : "opacity-0")} />
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-700",
-          scrolled ? "bg-ink backdrop-blur-md" : "bg-transparent",
+          scrolled || open ? "scroll-glass" : "bg-ink/25",
         )}
       >
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between border-b border-hairline px-6 md:px-10">
