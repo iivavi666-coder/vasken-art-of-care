@@ -32,3 +32,7 @@ use the editor.
 ## Project rules
 - Salon facts (hours, team, services, booking link) live only in `src/lib/salon.ts`; pages read from it so details change in one place.
 - Shared site chrome (header, footer, logo, reveal motion) lives in `src/components/site/`; all styling uses tokens/utilities in `src/styles.css`.
+
+- Original media pointers and shared salon-work imagery are centralized in `src/lib/salon-media.ts`; shared film and collection presentation lives in `src/components/site/` to keep all pages consistent.
+- Artist profiles use `artists_.$slug.tsx` as a separate detail route so they do not render inside the team index.
+- Gift purchases and consultation submissions use the salon’s official external services; do not collect sensitive client data in a nonfunctional local form.

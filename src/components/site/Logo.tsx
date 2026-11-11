@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** The original Vasken lockup — bold VASKEN with a fine SALON beneath — set with crafted spacing. */
+/** The crafted Vasken lockup retained at the user's request. */
 export function Logo({ className, size = "md" }: { className?: string; size?: "md" | "lg" }) {
   return (
     <span className={cn("inline-flex flex-col items-center leading-none", className)}>

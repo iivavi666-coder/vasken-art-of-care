@@ -16,7 +16,8 @@ export const SOCIAL = {
 };
 
 /** Opening hours, keyed by JS day index (0 = Sunday). Hours are 24h numbers. */
-export type DayHours = { label: string; open: number; close: number } | { label: string; closed: true };
+export type DayHours =
+  { label: string; open: number; close: number } | { label: string; closed: true };
 
 export const HOURS: Record<number, DayHours> = {
   0: { label: "Sunday", open: 10, close: 16 },
@@ -48,7 +49,8 @@ export function salonStatus(now: Date): { open: boolean; text: string } {
   const day = HOURS[now.getDay()] as DayHours;
   const hour = now.getHours() + now.getMinutes() / 60;
   if ("closed" in day) return { open: false, text: "Closed today" };
-  if (hour >= day.open && hour < day.close) return { open: true, text: `Open until ${fmt(day.close)}` };
+  if (hour >= day.open && hour < day.close)
+    return { open: true, text: `Open until ${fmt(day.close)}` };
   if (hour < day.open) return { open: false, text: `Opens at ${fmt(day.open)}` };
   return { open: false, text: "Closed now" };
 }
@@ -64,7 +66,7 @@ export const PARKING = [
   "Street parking on Martine Avenue",
 ];
 
-export const PARTNERS = ["L'Oréal Professionnel", "Kérastase", "Oribe"];
+export const PARTNERS = ["L'Oréal Professionnel", "Kérastase", "Oribe", "K18"];
 
 export const AWARDS = [
   { title: "Salon of the Year", by: "Salon Today Magazine" },
@@ -152,33 +154,78 @@ export type Service = { name: string; note: string };
 
 export const COLOR_SERVICES: Service[] = [
   { name: "Full Balayage", note: "Hand-painted light for seamless dimension and luminous depth." },
-  { name: "Half Balayage", note: "Lightness painted into strategic sections for an effortless, lived-in glow." },
-  { name: "Full Highlights", note: "Light-reflecting color woven throughout for ultimate brilliance." },
-  { name: "Half Highlights", note: "Brightness and contrast placed where the light falls naturally." },
-  { name: "Face Frame Highlights", note: "A frame of light that brightens and accentuates your features." },
+  {
+    name: "Half Balayage",
+    note: "Lightness painted into strategic sections for an effortless, lived-in glow.",
+  },
+  {
+    name: "Full Highlights",
+    note: "Light-reflecting color woven throughout for ultimate brilliance.",
+  },
+  {
+    name: "Half Highlights",
+    note: "Brightness and contrast placed where the light falls naturally.",
+  },
+  {
+    name: "Face Frame Highlights",
+    note: "A frame of light that brightens and accentuates your features.",
+  },
   { name: "Lowlights", note: "Deeper tones blended in for a richer, multi-faceted color story." },
   { name: "Single Process", note: "Consistent all-over color that renews vibrancy and shine." },
-  { name: "Inoa", note: "Ammonia-free color that leaves hair deeply hydrated and beautifully hued." },
+  {
+    name: "Inoa",
+    note: "Ammonia-free color that leaves hair deeply hydrated and beautifully hued.",
+  },
   { name: "Color Balance", note: "Tones harmonized from root to tip for an even, vibrant finish." },
-  { name: "Color Correction", note: "Unwanted tones and past mishaps restored to the shade you intended." },
+  {
+    name: "Color Correction",
+    note: "Unwanted tones and past mishaps restored to the shade you intended.",
+  },
   { name: "Effisol Color Remover", note: "A gentle clean slate before your next transformation." },
-  { name: "Hairline Color", note: "A precise regrowth touch-up along the edges for a flawless finish." },
-  { name: "Men's Color", note: "Grays blended or natural tone enhanced — distinguished, low-maintenance." },
+  {
+    name: "Hairline Color",
+    note: "A precise regrowth touch-up along the edges for a flawless finish.",
+  },
+  {
+    name: "Men's Color",
+    note: "Grays blended or natural tone enhanced — distinguished, low-maintenance.",
+  },
   { name: "Mini Color", note: "A quick refresh or subtle pop of color between full services." },
 ];
 
 export const HAIR_SERVICES: Service[] = [
-  { name: "Women's Precision Cut", note: "Tailored to the architecture of your face and the way you live." },
+  {
+    name: "Women's Precision Cut",
+    note: "Tailored to the architecture of your face and the way you live.",
+  },
   { name: "Men's Cut", note: "A sharp, considered cut that keeps you looking your best." },
   { name: "Children's Cut", note: "Styled with care — smiles without the fuss." },
   { name: "Bang Trim", note: "Frame the face anew, no full cut required." },
-  { name: "Blowout", note: "Smooth, sleek, full of movement — straight from the pages of a magazine." },
-  { name: "Brazilian Blowout", note: "Frizz dissolved into smooth, manageable, mirror-like shine." },
-  { name: "Express Keratin", note: "Smooth, glossy hair in a fraction of the time, with lasting results." },
-  { name: "Kérastase Rituals", note: "Nourishing, transformative treatments that reveal ultimate shine." },
-  { name: "Deep Conditioning", note: "Restorative care tailored to bring life back to tired strands." },
+  {
+    name: "Blowout",
+    note: "Smooth, sleek, full of movement — straight from the pages of a magazine.",
+  },
+  {
+    name: "Brazilian Blowout",
+    note: "Frizz dissolved into smooth, manageable, mirror-like shine.",
+  },
+  {
+    name: "Express Keratin",
+    note: "Smooth, glossy hair in a fraction of the time, with lasting results.",
+  },
+  {
+    name: "Kérastase Rituals",
+    note: "Nourishing, transformative treatments that reveal ultimate shine.",
+  },
+  {
+    name: "Deep Conditioning",
+    note: "Restorative care tailored to bring life back to tired strands.",
+  },
   { name: "Extensions", note: "Customized length and volume for natural, luscious results." },
-  { name: "Extension Removal", note: "Careful removal that protects the health of your natural hair." },
+  {
+    name: "Extension Removal",
+    note: "Careful removal that protects the health of your natural hair.",
+  },
   { name: "Perm", note: "Texture and body — luscious curls or gentle waves." },
   { name: "Bridal Hair", note: "Elegant, long-lasting hair designed for an unforgettable day." },
   { name: "Special Occasion", note: "Bespoke styling for the evenings that matter." },
@@ -188,18 +235,21 @@ export const HAIR_SERVICES: Service[] = [
 export const REVIEWS = [
   {
     quote:
-      "My home base is now in Rhode Island, having relocated from Westchester. I make the trip down regularly as I am unwilling to put my head in any other hands.",
+      "I am a long-time, loyal customer of Vasken Salon. My home base is now in RI having re-located from Westchester in 2014. I make the trip down regularly as I am unwilling to put my head in any other hands. This is a splendid place with exceptional, skillful people.",
     name: "Elizabeth Hecht",
+    rating: 5,
   },
   {
     quote:
-      "Vasken has lived and continues to study color all over the world, bringing new and cutting-edge techniques and ideas back to his stylists and straight to the clients.",
-    name: "Valerie Constantino",
+      "Pleasant experience. Very satisfied with both cut and color. A bit too much of a wait between color and cut. Hairstylist commented that appointments were booked too far apart (??).",
+    name: "Lori Brescia",
+    rating: 5,
   },
   {
     quote:
-      "Vasken did my hair and he did an incredible job. He is very skilled, kind, and pays attention to every detail. I absolutely love my hair.",
-    name: "Google review, 2026",
+      "Look no further- Vasken Salon is your one stop shop for color, cut, style, eyebrows, products and more. Vasken has lived and continues to study color all over the world, bringing new and cutting edge techniques and ideas back to his stylists and straight to the clients of Vasken Salon. The salon is located in City Center in White Plains NY, a prime location...",
+    name: "valerie constantino",
+    rating: 5,
   },
 ];
 
@@ -207,4 +257,73 @@ export const INSTAGRAM_FILMS = [
   { id: "C53heKTChc3", kind: "reel", title: "The Colorist" },
   { id: "DQSNzxXjaJG", kind: "p", title: "Inside the Salon" },
   { id: "DYP7n28NdQ8", kind: "p", title: "Client Transformation" },
+] as const;
+
+export const GIFT_URL = "https://na0.meevo.com/EgiftApp/order?tenantId=103139";
+export const CONSULTATION_URL = "https://www.vaskensalon.com/new-client-consultation-hair/";
+export const POLICY_RULES = {
+  cancellationHours: 24,
+  cancellationPercent: 50,
+  adjustmentDays: 14,
+  tipsCashOnly: true,
+};
+export const POLICIES = [
+  {
+    title: "Cancellation policy",
+    paragraphs: [
+      "At the time of booking, we ask all new clients to provide credit card information. No shows or cancellations within 24 hours will result in a charge equaling 50% of your service total.",
+      "Our cancellation policy allows us time to inform our standby guests of any availability, and helps us to better accommodate our staff and clients alike.",
+    ],
+  },
+  {
+    title: "Payment methods, gift cards, & gratuity",
+    paragraphs: [
+      "We accept all major credit cards, including VISA, MasterCard, Discover, and American Express, as well as personal checks.",
+      "Gift cards are available in any dollar amount and are kept on file to eliminate the hassle of a card gone missing.",
+      "Gratuity may not be added to card or check transactions and is cash only.",
+    ],
+  },
+  {
+    title: "Satisfaction guaranteed",
+    paragraphs: [
+      "If you are dissatisfied with your service and needing any changes, please call us within 2 weeks of your service date to inquire about adjustments.",
+    ],
+  },
+];
+export const CONSULTATION = {
+  title: "Welcome to Our Salon!",
+  paragraphs: [
+    "At Vasken Salon, your experience and satisfaction are our top priorities. To ensure that we understand your unique hair needs and goals, we kindly ask all new clients to complete our consultation form before their first appointment.",
+    "This form allows our expert stylists to get to know you better, including your hair history, current condition, and desired outcome.",
+  ],
+};
+export const PRODUCT_LINES = [
+  {
+    slug: "loreal",
+    name: "L’Oréal Professionnel",
+    subtitle: "Science meets artistry",
+    description:
+      "Experience the new L'Oréal Serie Expert product line, created by pros for pros. L'Oréal scientists and hair artists worked hand in hand to create a product line protected by 43 patents and prioritizing 100% recycled plastics in its packaging. The new Serie Expert has been reengineered both inside and out to deliver peak performance.",
+  },
+  {
+    slug: "kerastase",
+    name: "Kérastase",
+    subtitle: "The art of the ritual",
+    description:
+      "Kérastase continues to create bespoke products and treatments that satisfy the desire for exceptional hair. Kérastase was also the first line to endow the hairdresser with a more intimate role in hair care prescription, supported by the scientists of L'Oréal Advanced Research. Iconic products continue to benefit from the unique Kérastase blend of expertise and innovation with a deeply sensorial, personalized experience.",
+  },
+  {
+    slug: "oribe",
+    name: "Oribe",
+    subtitle: "For the hair obsessed",
+    description:
+      "These are the products of the hair obsessed. Oribe blends craftsmanship, performance, and decades of styling experience from the top of the editorial and salon worlds to create a new category in hair care. This line is dermatologist tested and award-winning. Oribe products are cruelty-free, color and keratin safe, and have UV protection for hair.",
+  },
+  {
+    slug: "k18",
+    name: "K18",
+    subtitle: "The future of healthy hair",
+    description:
+      "Powered by biotechnology, K18 is designed to repair hair from the inside out. This clinically proven formula restores strength, softness, and elasticity in just minutes—reversing damage from color, heat, and chemical services. Clean, lightweight, and highly effective, it’s the future of healthy hair.",
+  },
 ] as const;

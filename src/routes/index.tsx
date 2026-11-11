@@ -1,25 +1,41 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import hero from "@/assets/salon-hero-evening.jpg";
 import island from "@/assets/salon-island.jpg";
 import reception from "@/assets/salon-reception.jpg";
 import pendant from "@/assets/salon-red-pendant.jpg";
 import station from "@/assets/salon-station.jpg";
 import shampoo from "@/assets/salon-shampoo-ritual.jpg";
-import comb from "@/assets/hair-color-macro.jpg";
-import colorist from "@/assets/colorist-hands.jpg";
+import combAsset from "@/assets/hair-golden.jpeg.asset.json";
+const comb = combAsset.url;
+import handsAsset from "@/assets/hands-original.jpeg.asset.json";
+const colorist = handsAsset.url;
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { HeroFilm } from "@/components/site/HeroFilm";
-import { ARTISTS, AWARDS, PARTNERS, PHONE_DISPLAY, PHONE_HREF, REVIEWS } from "@/lib/salon";
+import { FilmPlayer } from "@/components/site/FilmPlayer";
+import { Collections } from "@/components/site/Collections";
+import { SalonWork } from "@/components/site/SalonWork";
+import salonFilm from "@/assets/salon-slow.mp4.asset.json";
+import salonPoster from "@/assets/salon-film-poster.jpg.asset.json";
+import clientFilm from "@/assets/client-film.mp4.asset.json";
+import clientPoster from "@/assets/client-film-poster.jpg.asset.json";
+import { ARTISTS, AWARDS, PARTNERS, PHONE_DISPLAY, PHONE_HREF } from "@/lib/salon";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Vasken Salon — Where Hair Meets Artistry | White Plains, NY" },
-      { name: "description", content: "Award-winning color and hair atelier of master colorist Vasken Demirjian. Personalized color, precision cuts and Kérastase rituals at 12 City Place, White Plains." },
+      {
+        name: "description",
+        content:
+          "Award-winning color and hair atelier of master colorist Vasken Demirjian. Personalized color, precision cuts and Kérastase rituals at 12 City Place, White Plains.",
+      },
       { property: "og:title", content: "Vasken Salon — Where Hair Meets Artistry" },
-      { property: "og:description", content: "Master colorist Vasken Demirjian's award-winning salon in White Plains, New York." },
+      {
+        property: "og:description",
+        content:
+          "Master colorist Vasken Demirjian's award-winning salon in White Plains, New York.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -35,7 +51,7 @@ const TIERS = [
     by: "by Vasken Demirjian",
     body: "Color is where the salon began. Every service opens with a complimentary consultation — your lifestyle, your light, the way you wear your hair — before a single shade is mixed. Balayage painted by hand, highlights placed where the sun would fall, corrections that restore what was intended.",
     image: colorist,
-    alt: "A colorist hand-painting balayage onto long brunette hair",
+    alt: "Vasken Demirjian’s original hands applying hair color",
     link: "Explore color",
   },
   {
@@ -55,25 +71,22 @@ const TIERS = [
     by: "the first step",
     body: "Before anything else, a conversation. Your colorist studies your hair's health, history and goals to design a look that is entirely yours — because only healthy hair is beautiful.",
     image: comb,
-    alt: "A hand combing long honey-blonde hair with a wooden comb in warm window light",
+    alt: "Golden blonde hair from Vasken Salon",
     link: "Book a consultation",
   },
 ];
 
 function Home() {
-  const [review, setReview] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setReview((r) => (r + 1) % REVIEWS.length), 8000);
-    return () => clearInterval(t);
-  }, []);
-
   return (
     <>
       {/* HERO */}
-      <section className="grain relative h-[100svh] min-h-[640px] overflow-hidden">
+      <section className="grain relative h-[92svh] min-h-[640px] overflow-hidden">
         <HeroFilm
           frames={[
-            { src: hero, alt: "Vasken Salon's long styling floor beneath red linen pendants and a cloud of white lampshades" },
+            {
+              src: hero,
+              alt: "Vasken Salon's long styling floor beneath red linen pendants and a cloud of white lampshades",
+            },
             { src: island, alt: "" },
             { src: reception, alt: "" },
             { src: shampoo, alt: "" },
@@ -89,17 +102,31 @@ function Home() {
             </p>
             <h1 className="display-xl text-cream">
               {"VASKEN".split("").map((l, i) => (
-                <span key={i} className="animate-letter inline-block" style={{ animationDelay: `${300 + i * 90}ms` }}>
+                <span
+                  key={i}
+                  className="animate-letter inline-block"
+                  style={{ animationDelay: `${300 + i * 90}ms` }}
+                >
                   {l}
                 </span>
               ))}
             </h1>
-            <div className="animate-rise absolute right-0 top-0 hidden w-44 overflow-hidden shadow-deep md:block lg:w-56" style={{ animationDelay: "1200ms" }}>
-              <img src={pendant} alt="Detail of a red linen drum pendant" className="aspect-[4/5] w-full object-cover" />
+            <div
+              className="animate-rise absolute right-0 top-0 hidden w-44 overflow-hidden shadow-deep md:block lg:w-56"
+              style={{ animationDelay: "1200ms" }}
+            >
+              <img
+                src={pendant}
+                alt="Detail of a red linen drum pendant"
+                className="aspect-[4/5] w-full object-cover"
+              />
             </div>
           </div>
           <div className="animate-line mt-8 h-px bg-cream/30" style={{ animationDelay: "900ms" }} />
-          <div className="animate-rise flex flex-wrap items-center justify-between gap-4 pt-5 text-cream" style={{ animationDelay: "1100ms" }}>
+          <div
+            className="animate-rise flex flex-wrap items-center justify-between gap-4 pt-5 text-cream"
+            style={{ animationDelay: "1100ms" }}
+          >
             <span className="eyebrow">12 City Place · White Plains, New York</span>
             <span className="eyebrow hidden md:inline">Master Colorist · Est. 2008</span>
             <BookButton tone="solid" label="Book now" />
@@ -111,7 +138,11 @@ function Home() {
       <section className="bg-night relative">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <Reveal className="md:col-span-4">
-            <p className="eyebrow text-primary">Est. 2008<br />White Plains, New York</p>
+            <p className="eyebrow text-primary">
+              Est. 2008
+              <br />
+              White Plains, New York
+            </p>
           </Reveal>
           <div className="md:col-span-8">
             <Reveal>
@@ -120,24 +151,33 @@ function Home() {
             <div className="mt-12 grid gap-10 md:grid-cols-2">
               <Reveal delay={100}>
                 <p className="prose-luxe text-cream/85">
-                  Vasken Salon is the award-winning atelier of master colorist Vasken Demirjian — a former antiquities
-                  dealer who traded London galleries for the art of hair color. For him, hair is an intellectual and
-                  artistic pursuit: an eye trained on bronze, marble and pigment, turned to the most personal canvas of all.
+                  Vasken Salon is the award-winning atelier of master colorist Vasken Demirjian — a
+                  former antiquities dealer who traded London galleries for the art of hair color.
+                  For him, hair is an intellectual and artistic pursuit: an eye trained on bronze,
+                  marble and pigment, turned to the most personal canvas of all.
                 </p>
               </Reveal>
               <Reveal delay={200}>
                 <p className="prose-luxe text-cream/85">
-                  Our specialists partner with L'Oréal Professionnel, Kérastase and Oribe to deliver color, cuts and
-                  treatments of uncompromising quality — in a salon designed as a clean white sheet of paper, the perfect
-                  backdrop for the work.
+                  Our specialists partner with L'Oréal Professionnel, Kérastase, Oribe and K18 to
+                  deliver color, cuts and treatments of uncompromising quality — in a salon designed
+                  as a clean white sheet of paper, the perfect backdrop for the work.
                 </p>
               </Reveal>
             </div>
             <Reveal delay={300} className="mt-12 flex flex-wrap gap-6">
-              <Link to="/vasken" className="group inline-flex items-center gap-3 border border-primary px-6 py-3.5 eyebrow text-primary transition-colors duration-500 hover:bg-primary hover:text-primary-foreground">
-                The Founder <span className="transition-transform duration-500 group-hover:translate-x-1">▸</span>
+              <Link
+                to="/vasken"
+                className="group inline-flex items-center gap-3 border border-primary px-6 py-3.5 eyebrow text-primary transition-colors duration-500 hover:bg-primary hover:text-primary-foreground"
+              >
+                The Founder{" "}
+                <span className="transition-transform duration-500 group-hover:translate-x-1">
+                  ▸
+                </span>
               </Link>
-              <Link to="/salon" className="link-luxe text-cream">Explore the salon</Link>
+              <Link to="/salon" className="link-luxe text-cream">
+                Explore the salon
+              </Link>
             </Reveal>
           </div>
         </div>
@@ -156,9 +196,21 @@ function Home() {
           </Reveal>
           <div className="mt-20 grid gap-px bg-hairline md:grid-cols-3">
             {[
-              { n: "I", t: "Fashion", d: "Hair as the finishing line of how you dress, move and present yourself — current, considered, never generic. Recognised by Fashion Group International, not only by the hair world." },
-              { n: "II", t: "Art", d: "An eye trained on ancient bronze and marble, turned to tone, light and dimension. Every color is composed, not applied — a portrait painted strand by strand." },
-              { n: "III", t: "Care", d: "Only healthy hair is beautiful. Kérastase rituals, ammonia-free color and unhurried attention from consultation to the final blowout — a luxury level of care, every visit." },
+              {
+                n: "I",
+                t: "Fashion",
+                d: "Hair as the finishing line of how you dress, move and present yourself — current, considered, never generic. Recognised by Fashion Group International, not only by the hair world.",
+              },
+              {
+                n: "II",
+                t: "Art",
+                d: "An eye trained on ancient bronze and marble, turned to tone, light and dimension. Every color is composed, not applied — a portrait painted strand by strand.",
+              },
+              {
+                n: "III",
+                t: "Care",
+                d: "Only healthy hair is beautiful. Kérastase rituals, ammonia-free color and unhurried attention from consultation to the final blowout — a luxury level of care, every visit.",
+              },
             ].map((p, i) => (
               <Reveal key={p.t} delay={i * 120} className="bg-ink p-10 md:p-12">
                 <span className="font-serif text-5xl font-light text-primary">{p.n}</span>
@@ -173,7 +225,10 @@ function Home() {
       {/* TIERS */}
       <section className="bg-background">
         {TIERS.map((t, idx) => (
-          <article key={t.title} className="mx-auto grid max-w-[1600px] items-center gap-12 border-t border-hairline px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+          <article
+            key={t.title}
+            className="mx-auto grid max-w-[1600px] items-center gap-12 border-t border-hairline px-6 py-24 md:grid-cols-12 md:px-10 md:py-32"
+          >
             <div className={`md:col-span-5 ${idx % 2 === 1 ? "md:order-2 md:col-start-8" : ""}`}>
               <Reveal>
                 <div className="inline-flex flex-col items-center justify-center rounded-2xl border border-primary/60 px-5 py-4 text-primary">
@@ -190,30 +245,50 @@ function Home() {
               </Reveal>
               <Reveal delay={300} className="mt-10">
                 {idx === 2 ? (
-                  <BookButton tone="outline" label={t.link} />
+                  <Link to="/consultation" className="link-luxe text-primary">
+                    {t.link}
+                  </Link>
                 ) : (
-                  <Link to="/services" className="link-luxe text-primary">{t.link}</Link>
+                  <Link to="/services" className="link-luxe text-primary">
+                    {t.link}
+                  </Link>
                 )}
               </Reveal>
             </div>
-            <Reveal variant="image" className={`overflow-hidden md:col-span-6 ${idx % 2 === 1 ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}>
-              <img src={t.image} alt={t.alt} loading="lazy" className="img-grade aspect-[4/5] w-full object-cover" />
+            <Reveal
+              variant="image"
+              className={`overflow-hidden md:col-span-6 ${idx % 2 === 1 ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}
+            >
+              <img
+                src={t.image}
+                alt={t.alt}
+                loading="lazy"
+                className="img-grade aspect-[4/5] w-full object-cover"
+              />
             </Reveal>
           </article>
         ))}
       </section>
 
       {/* CINEMATIC STATEMENT */}
-      <section className="grain relative flex min-h-[100svh] items-center overflow-hidden">
-        <img src={reception} alt="The Vasken Demirjian reception wall and white Corian desk in soft daylight" loading="lazy" className="img-grade absolute inset-0 h-full w-full object-cover" />
+      <section className="grain relative flex min-h-[92svh] items-center overflow-hidden">
+        <img
+          src={reception}
+          alt="The Vasken Demirjian reception wall and white Corian desk in soft daylight"
+          loading="lazy"
+          className="img-grade absolute inset-0 h-full w-full object-cover"
+        />
         <div className="veil-side absolute inset-0" />
         <div className="relative mx-auto w-full max-w-[1600px] px-6 md:px-10">
           <Reveal className="max-w-2xl">
             <p className="eyebrow text-cream">Conception to color</p>
             <p className="statement mt-8 text-cream">
-              A former antiquities dealer. The first American awarded L'Oréal's Colour Specialist Degree.
+              A former antiquities dealer. The first American awarded L'Oréal's Colour Specialist
+              Degree.
             </p>
-            <Link to="/vasken" className="link-luxe mt-10 text-cream">Meet Vasken</Link>
+            <Link to="/vasken" className="link-luxe mt-10 text-cream">
+              Meet Vasken
+            </Link>
           </Reveal>
         </div>
       </section>
@@ -227,7 +302,12 @@ function Home() {
           </Reveal>
           <ul className="mt-16 border-t border-primary/25">
             {AWARDS.map((a, i) => (
-              <Reveal as="li" key={a.title} delay={i * 80} className="grid gap-2 border-b border-primary/25 py-7 md:grid-cols-12 md:items-baseline">
+              <Reveal
+                as="li"
+                key={a.title}
+                delay={i * 80}
+                className="grid gap-2 border-b border-primary/25 py-7 md:grid-cols-12 md:items-baseline"
+              >
                 <span className="eyebrow md:col-span-1">0{i + 1}</span>
                 <span className="font-serif text-2xl md:col-span-7 md:text-3xl">{a.title}</span>
                 <span className="eyebrow text-primary/70 md:col-span-4 md:text-right">{a.by}</span>
@@ -245,22 +325,40 @@ function Home() {
               <p className="eyebrow text-primary">The Salon</p>
               <h2 className="display-md mt-6 text-cream">A clean white sheet of paper.</h2>
               <p className="prose-luxe mt-8 text-cream/80">
-                Conceived with designer Katerina Soukhopalova and architect Maren Sostmann, the salon was built never to
-                over-design. Thousands of tubular lampshades hang overhead, softening sound into calm. Valentino-red linen
-                drums glow above every station. White Corian, Spanish porcelain — and nothing to distract from the work.
+                Conceived with designer Katerina Soukhopalova and architect Maren Sostmann, the
+                salon was built never to over-design. Thousands of tubular lampshades hang overhead,
+                softening sound into calm. Valentino-red linen drums glow above every station. White
+                Corian, Spanish porcelain — and nothing to distract from the work.
               </p>
-              <Link to="/salon" className="link-luxe mt-10 text-primary">Visit the salon</Link>
+              <Link to="/salon" className="link-luxe mt-10 text-primary">
+                Visit the salon
+              </Link>
             </Reveal>
           </div>
           <Reveal variant="image" className="overflow-hidden md:col-span-5">
-            <img src={island} alt="Freestanding white styling island under red linen pendants" loading="lazy" className="img-grade aspect-[4/5] h-full w-full object-cover" />
+            <img
+              src={island}
+              alt="Freestanding white styling island under red linen pendants"
+              loading="lazy"
+              className="img-grade aspect-[4/5] h-full w-full object-cover"
+            />
           </Reveal>
           <div className="flex flex-col gap-6 md:col-span-3">
             <Reveal variant="image" delay={150} className="overflow-hidden">
-              <img src={pendant} alt="Close detail of a red linen drum pendant" loading="lazy" className="img-grade aspect-square w-full object-cover" />
+              <img
+                src={pendant}
+                alt="Close detail of a red linen drum pendant"
+                loading="lazy"
+                className="img-grade aspect-square w-full object-cover"
+              />
             </Reveal>
             <Reveal variant="image" delay={300} className="overflow-hidden">
-              <img src={shampoo} alt="The shampoo lounge with white recliners and a softly lit product shelf" loading="lazy" className="img-grade aspect-square w-full object-cover" />
+              <img
+                src={shampoo}
+                alt="The shampoo lounge with white recliners and a softly lit product shelf"
+                loading="lazy"
+                className="img-grade aspect-square w-full object-cover"
+              />
             </Reveal>
           </div>
         </div>
@@ -274,44 +372,79 @@ function Home() {
               <p className="eyebrow text-primary">The Artists</p>
               <h2 className="display-md mt-6 text-cream">Specialists, by hand.</h2>
             </div>
-            <Link to="/artists" className="link-luxe text-cream">Meet the team</Link>
+            <Link to="/artists" className="link-luxe text-cream">
+              Meet the team
+            </Link>
           </Reveal>
           <ul className="mt-16 border-t border-hairline">
             <li className="group grid gap-2 border-b border-hairline py-6 md:grid-cols-12 md:items-baseline">
-              <Link to="/vasken" className="display-md text-cream transition-colors duration-500 group-hover:text-primary md:col-span-6">Vasken</Link>
-              <span className="eyebrow text-cream-dim md:col-span-6 md:text-right">Founder · Master Colorist</span>
+              <Link
+                to="/vasken"
+                className="display-md text-cream transition-colors duration-500 group-hover:text-primary md:col-span-6"
+              >
+                Vasken
+              </Link>
+              <span className="eyebrow text-cream-dim md:col-span-6 md:text-right">
+                Founder · Master Colorist
+              </span>
             </li>
             {ARTISTS.map((a) => (
-              <li key={a.slug} className="group grid gap-2 border-b border-hairline py-6 md:grid-cols-12 md:items-baseline">
-                <Link to="/artists" className="display-md text-cream transition-colors duration-500 group-hover:text-primary md:col-span-6">{a.name}</Link>
-                <span className="eyebrow text-cream-dim md:col-span-6 md:text-right">{a.role} · {a.specialty}</span>
+              <li
+                key={a.slug}
+                className="group grid gap-2 border-b border-hairline py-6 md:grid-cols-12 md:items-baseline"
+              >
+                <Link
+                  to="/artists/$slug"
+                  params={{ slug: a.slug }}
+                  className="display-md text-cream transition-colors duration-500 group-hover:text-primary md:col-span-6"
+                >
+                  {a.name}
+                </Link>
+                <span className="eyebrow text-cream-dim md:col-span-6 md:text-right">
+                  {a.role} · {a.specialty}
+                </span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* REVIEWS */}
-      <section className="bg-night">
-        <div className="mx-auto max-w-5xl px-6 py-28 text-center md:py-40">
-          <p className="eyebrow text-primary">In their words</p>
-          <div className="relative mt-12 min-h-[16rem] md:min-h-[13rem]">
-            {REVIEWS.map((r, i) => (
-              <blockquote
-                key={r.name}
-                className="absolute inset-0 transition-all duration-[1400ms]"
-                style={{ opacity: i === review ? 1 : 0, transform: i === review ? "none" : "translateY(1rem)" }}
-                aria-hidden={i !== review}
-              >
-                <p className="statement text-cream">“{r.quote}”</p>
-                <footer className="eyebrow mt-8 text-cream-dim">{r.name}</footer>
-              </blockquote>
-            ))}
+      <SalonWork />
+      <FilmPlayer
+        src={salonFilm.url}
+        poster={salonPoster.url}
+        title="Inside Vasken Salon"
+        subtitle="The salon · A slower perspective"
+      />
+      <FilmPlayer
+        src={clientFilm.url}
+        poster={clientPoster.url}
+        title="Depth, in motion"
+        subtitle="The client · Original salon film"
+      />
+      <Collections compact />
+      <section className="bg-paper text-ink">
+        <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-3 md:px-10">
+          <div>
+            <p className="eyebrow text-primary">A gesture of care</p>
+            <h2 className="display-md mt-5">Give Vasken.</h2>
+            <Link to="/gifts" className="link-luxe mt-6">
+              Gift cards
+            </Link>
           </div>
-          <div className="mt-10 flex justify-center gap-3">
-            {REVIEWS.map((r, i) => (
-              <button key={r.name} type="button" onClick={() => setReview(i)} aria-label={`Show review ${i + 1}`} className={`h-px w-10 transition-colors ${i === review ? "bg-primary" : "bg-cream/25"}`} />
-            ))}
+          <div>
+            <p className="eyebrow text-primary">Your first visit</p>
+            <h2 className="display-md mt-5">It begins with you.</h2>
+            <Link to="/consultation" className="link-luxe mt-6">
+              New client consultation
+            </Link>
+          </div>
+          <div>
+            <p className="eyebrow text-primary">Before your visit</p>
+            <h2 className="display-md mt-5">Thoughtful care.</h2>
+            <Link to="/policies" className="link-luxe mt-6">
+              Salon policies
+            </Link>
           </div>
         </div>
       </section>
@@ -321,7 +454,9 @@ function Home() {
         <div className="animate-marquee flex w-max gap-20 whitespace-nowrap">
           {[...Array(4)].flatMap((_, k) =>
             [...PARTNERS, "Personalized Color", "Only healthy hair is beautiful"].map((p) => (
-              <span key={`${k}-${p}`} className="font-wide text-2xl text-cream/40 md:text-3xl">{p} <span className="text-primary">✦</span></span>
+              <span key={`${k}-${p}`} className="font-wide text-2xl text-cream/40 md:text-3xl">
+                {p} <span className="text-primary">✦</span>
+              </span>
             )),
           )}
         </div>
@@ -336,7 +471,9 @@ function Home() {
           </Reveal>
           <Reveal delay={150} className="flex flex-col items-start gap-5">
             <BookButton tone="cream" />
-            <a href={PHONE_HREF} className="link-luxe">Or call {PHONE_DISPLAY}</a>
+            <a href={PHONE_HREF} className="link-luxe">
+              Or call {PHONE_DISPLAY}
+            </a>
           </Reveal>
         </div>
       </section>

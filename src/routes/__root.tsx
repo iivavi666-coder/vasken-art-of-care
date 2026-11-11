@@ -84,10 +84,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Vasken Salon — Master Colorist, White Plains" },
-      { name: "description", content: "Vasken Salon, the award-winning color and hair atelier of master colorist Vasken Demirjian at 12 City Place, White Plains, New York." },
+      {
+        name: "description",
+        content:
+          "Vasken Salon, the award-winning color and hair atelier of master colorist Vasken Demirjian at 12 City Place, White Plains, New York.",
+      },
       { name: "author", content: "Vasken Salon" },
       { property: "og:title", content: "Vasken Salon — Master Colorist, White Plains" },
-      { property: "og:description", content: "Award-winning color and hair atelier in White Plains, New York." },
+      {
+        property: "og:description",
+        content: "Award-winning color and hair atelier in White Plains, New York.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -102,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,

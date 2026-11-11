@@ -1,0 +1,80 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ARTISTS } from "@/lib/salon";
+import { ARTIST_PORTRAITS } from "@/lib/salon-media";
+import { BookButton } from "@/components/site/BookButton";
+export const Route = createFileRoute("/artists_/$slug")({
+  loader: ({ params }) => {
+    const artist = ARTISTS.find((a) => a.slug === params.slug);
+    if (!artist) throw notFound();
+    return { artist };
+  },
+  head: ({ loaderData }) => {
+    const a = loaderData?.artist;
+    const title = a ? `${a.name} — ${a.role} | Vasken Salon` : "Artist unavailable | Vasken Salon";
+    const description = a
+      ? `${a.name} at Vasken Salon, specializing in ${a.specialty.toLowerCase()}. Explore availability and reserve your appointment.`
+      : "Meet the Vasken Salon artists.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "profile" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(!a ? [{ name: "robots", content: "noindex" }] : []),
+      ],
+    };
+  },
+  component: ArtistPage,
+});
+function ArtistPage() {
+  const { artist: a } = Route.useLoaderData();
+  const portrait = ARTIST_PORTRAITS[a.slug];
+  return (
+    <section className="bg-night">
+      <div className="mx-auto grid min-h-[90svh] max-w-[1400px] items-center gap-12 px-6 pb-24 pt-36 md:grid-cols-2 md:px-10">
+        <div>
+          {portrait ? (
+            <img
+              src={portrait}
+              alt={`${a.name}, ${a.role} at Vasken Salon`}
+              className="aspect-[4/5] w-full object-cover"
+            />
+          ) : (
+            <div className="flex aspect-[4/5] items-center justify-center border border-hairline">
+              <span className="font-serif text-9xl text-primary">{a.name[0]}</span>
+            </div>
+          )}
+        </div>
+        <div>
+          <Link to="/artists" className="link-luxe text-cream-dim">
+            ← All artists
+          </Link>
+          <p className="eyebrow mt-12 text-primary">{a.role}</p>
+          <h1 className="display-lg mt-6">{a.name}</h1>
+          <p className="mt-8 font-serif text-2xl">{a.specialty}</p>
+          {a.days.length > 0 ? (
+            <div className="mt-10">
+              <p className="eyebrow text-primary">At the salon</p>
+              <ul className="mt-4">
+                {a.days.map((d) => (
+                  <li
+                    key={d.days}
+                    className="flex flex-wrap justify-between gap-3 border-b border-hairline py-3"
+                  >
+                    <span>{d.days}</span>
+                    <span>{d.hours}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p className="mt-10 text-cream-dim">Contact the salon for availability.</p>
+          )}
+          <BookButton className="mt-10" label={`Book with ${a.name}`} />
+        </div>
+      </div>
+    </section>
+  );
+}

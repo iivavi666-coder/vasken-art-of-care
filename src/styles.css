@@ -80,9 +80,25 @@
   --input: oklch(0.95 0.014 55 / 0.2);
   --ring: oklch(0.58 0.215 28);
 
-  --gradient-night: linear-gradient(180deg, var(--oxblood) 0%, var(--background) 45%, var(--ink) 100%);
-  --gradient-veil: linear-gradient(180deg, oklch(0.13 0.018 20 / 0.55) 0%, oklch(0.13 0.018 20 / 0.05) 35%, oklch(0.13 0.018 20 / 0.2) 65%, oklch(0.13 0.018 20 / 0.92) 100%);
-  --gradient-side: linear-gradient(90deg, oklch(0.13 0.018 20 / 0.85) 0%, oklch(0.13 0.018 20 / 0.2) 60%, transparent 100%);
+  --gradient-night: linear-gradient(
+    180deg,
+    var(--oxblood) 0%,
+    var(--background) 45%,
+    var(--ink) 100%
+  );
+  --gradient-veil: linear-gradient(
+    180deg,
+    oklch(0.13 0.018 20 / 0.55) 0%,
+    oklch(0.13 0.018 20 / 0.05) 35%,
+    oklch(0.13 0.018 20 / 0.2) 65%,
+    oklch(0.13 0.018 20 / 0.92) 100%
+  );
+  --gradient-side: linear-gradient(
+    90deg,
+    oklch(0.13 0.018 20 / 0.85) 0%,
+    oklch(0.13 0.018 20 / 0.2) 60%,
+    transparent 100%
+  );
   --shadow-deep: 0 40px 80px -30px oklch(0.05 0.02 20 / 0.8);
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -130,7 +146,7 @@
   text-transform: uppercase;
   font-weight: 400;
   line-height: 0.88;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   font-size: clamp(3.5rem, 15vw, 15rem);
 }
 @utility display-lg {
@@ -138,6 +154,7 @@
   font-stretch: 125%;
   text-transform: uppercase;
   font-weight: 400;
+  overflow-wrap: anywhere;
   line-height: 1;
   font-size: clamp(2.25rem, 5.5vw, 5rem);
 }
@@ -146,6 +163,7 @@
   font-stretch: 125%;
   text-transform: uppercase;
   font-weight: 400;
+  overflow-wrap: anywhere;
   line-height: 1.05;
   font-size: clamp(1.5rem, 2.8vw, 2.5rem);
 }
@@ -153,7 +171,7 @@
   font-family: var(--font-serif);
   font-weight: 300;
   line-height: 1.12;
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
   font-size: clamp(1.9rem, 4vw, 3.75rem);
 }
 @utility prose-luxe {
@@ -175,8 +193,7 @@
   background-image: var(--gradient-side);
 }
 @utility grid-lines {
-  background-image:
-    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-image: linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
   background-size: 25% 100%;
   background-position: 0 0;
 }
@@ -232,24 +249,50 @@
 
 /* ---------- Motion ---------- */
 @keyframes kenburns {
-  0% { transform: scale(1.12) translate3d(0, 0, 0); }
-  100% { transform: scale(1) translate3d(-1.5%, -1%, 0); }
+  0% {
+    transform: scale(1.12) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(-1.5%, -1%, 0);
+  }
 }
 @keyframes rise {
-  from { opacity: 0; transform: translate3d(0, 2.5rem, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 @keyframes letter-rise {
-  from { opacity: 0; transform: translate3d(0, 0.6em, 0); filter: blur(8px); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6em, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
 }
 @keyframes line-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @utility animate-kenburns {
@@ -273,7 +316,9 @@
 [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 2.5rem, 0);
-  transition: opacity 1.4s var(--ease-luxe), transform 1.4s var(--ease-luxe);
+  transition:
+    opacity 1.4s var(--ease-luxe),
+    transform 1.4s var(--ease-luxe);
 }
 [data-reveal="image"] {
   opacity: 1;
@@ -297,13 +342,52 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
-  [data-reveal], [data-reveal="image"] {
+  [data-reveal],
+  [data-reveal="image"] {
     opacity: 1;
     transform: none;
     clip-path: none;
+  }
+}
+
+@keyframes product-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+.product-motion {
+  animation: product-drift 12s var(--ease-luxe) infinite alternate;
+}
+.product-motion:hover {
+  animation-play-state: paused;
+}
+@media (min-width: 1280px) {
+  .display-xl {
+    font-size: 12rem;
+  }
+}
+@media (max-width: 767px) {
+  .display-xl {
+    font-size: 3.75rem;
+  }
+  .display-lg {
+    font-size: 2.25rem;
+  }
+  .display-md {
+    font-size: 1.5rem;
+  }
+  .statement {
+    font-size: 2rem;
   }
 }

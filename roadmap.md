@@ -6,8 +6,16 @@
 - [x] Imagery — REDO again to match user refs (images.jpeg, woman-long-hair webp): natural, deep shadows, texture
 - [x] Feature Vasken's Instagram reel (C53heKTChc3) on his page
 - [x] Use real Salon Today photos (vasken1..5)
-- [ ] Luxury slowed cinematic salon video (ref: instagram.com/p/DQSNzxXjaJG) — BLOCKED: workspace lacks credits for AI video; using slow cinematic crossfade of salon images in hero instead
+- [x] Incorporate supplied native salon, client and founder films; create a slowed salon cut
 - [x] Client Films section embedding Instagram posts DQSNzxXjaJG, DYP7n28NdQ8, reel C53heKTChc3
 - [x] Philosophy section: salon as fashion, art and a luxury level of care
 - [x] Refine original VASKEN | SALON logo (same design, crafted lockup) in header/footer
 - [x] Verify + commit
+- [x] Restore missing product collection and luxury edits of original product photos
+- [x] Add individual profiles with official specialties and schedules for all six artists (official pages contain no longer biographies)
+- [x] Add linked gift, policy and new-client consultation pages
+- [x] Replace invented hair images with supplied salon work and untouched Vasken hands
+- [x] Add separate blurred silk background, never silk inside photographs
+- [x] Place three supplied reviews verbatim immediately under location map
+- [x] Verify all pages, films, booking links and mobile layout; commit
+- [x] Restore previously crafted Vasken Salon logo rather than the red official image

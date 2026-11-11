@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { salonStatus } from "./salon";
+import { salonStatus, GIFT_URL, POLICY_RULES, ARTISTS, PRODUCT_LINES } from "./salon";
 
 // Local Date constructor: (year, monthIndex, day, hour, minute). Nov 2026: 9 = Mon, 10 = Tue, 11 = Wed, 15 = Sun.
 describe("salon opening hours", () => {
@@ -16,5 +16,36 @@ describe("salon opening hours", () => {
   it("opens at 10 am on Sunday", () => {
     expect(salonStatus(new Date(2026, 10, 15, 9, 30)).text).toBe("Opens at 10 am");
     expect(salonStatus(new Date(2026, 10, 15, 10, 0)).open).toBe(true);
+  });
+});
+
+describe("salon services and official links", () => {
+  it("uses the requested official gift ordering page", () => {
+    expect(GIFT_URL).toBe("https://na0.meevo.com/EgiftApp/order?tenantId=103139");
+  });
+  it("includes all six non-founder artists", () => {
+    expect(ARTISTS.map((a) => a.slug)).toEqual([
+      "alinda",
+      "arta",
+      "aysen",
+      "lisa",
+      "mauro",
+      "unal",
+    ]);
+  });
+  it("includes all four product houses", () => {
+    expect(PRODUCT_LINES.map((p) => p.slug)).toEqual(["loreal", "kerastase", "oribe", "k18"]);
+  });
+  it("requires 24 hours cancellation notice", () => {
+    expect(POLICY_RULES.cancellationHours).toBe(24);
+  });
+  it("charges 50 percent for late cancellation or no-show", () => {
+    expect(POLICY_RULES.cancellationPercent).toBe(50);
+  });
+  it("accepts adjustment inquiries within two weeks", () => {
+    expect(POLICY_RULES.adjustmentDays).toBe(14);
+  });
+  it("accepts cash gratuity only", () => {
+    expect(POLICY_RULES.tipsCashOnly).toBe(true);
   });
 });
