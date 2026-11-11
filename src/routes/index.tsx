@@ -16,7 +16,7 @@ import { FilmPlayer } from "@/components/site/FilmPlayer";
 import { Collections } from "@/components/site/Collections";
 import { SalonWork } from "@/components/site/SalonWork";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
-import { SilkMotion } from "@/components/site/SilkMotion";
+import { ArtMotion } from "@/components/site/ArtMotion";
 import salonFilm from "@/assets/salon-slow.mp4.asset.json";
 import salonPoster from "@/assets/salon-film-poster.jpg.asset.json";
 import clientFilm from "@/assets/client-film.mp4.asset.json";
@@ -186,8 +186,8 @@ function Home() {
       </section>
 
       {/* PHILOSOPHY */}
-      <section className="silk-layer grain relative overflow-hidden bg-oxblood">
-        <SilkMotion />
+      <section className="art-layer grain relative overflow-hidden bg-oxblood">
+        <ArtMotion />
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-40">
           <Reveal className="max-w-4xl">
@@ -466,8 +466,8 @@ function Home() {
       </section>
 
       {/* CTA */}
-      <section className="silk-layer relative overflow-hidden bg-oxblood text-primary-foreground">
-        <SilkMotion />
+      <section className="art-layer relative overflow-hidden bg-oxblood text-primary-foreground">
+        <ArtMotion />
         <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-10 px-6 py-24 md:flex-row md:items-end md:px-10 md:py-32">
           <Reveal>
             <p className="eyebrow">Reserve your chair</p>

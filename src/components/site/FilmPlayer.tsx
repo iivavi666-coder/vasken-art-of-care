@@ -1,28 +1,24 @@
 import { useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX, Maximize } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SilkMotion } from "./SilkMotion";
 
 export function FilmPlayer({
   src,
   poster,
   title,
   subtitle,
-  silk = false,
 }: {
   src: string;
   poster: string;
   title: string;
   subtitle?: string;
-  silk?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [error, setError] = useState(false);
   return (
-    <section className="silk-layer film-black relative overflow-hidden bg-cinema">
-      {silk && <SilkMotion />}
+    <section className="film-black relative overflow-hidden bg-cinema">
       <video
         ref={video}
         src={src}

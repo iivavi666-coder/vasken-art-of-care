@@ -1,4 +1,5 @@
 # Vasken Salon rebuild
+- [x] Replace all visible silk with animated reference-inspired abstract art and remove remaining wine-colored surfaces; verify desktop/mobile
 - [x] Replace rejected silk image; make artist/founder profiles dark and founder film pure black without silk
 - [x] Balance true red with near-black red; replace solid red header with scroll-edge blur
 - [x] Add separate animated red silk treatments and native supplied films only

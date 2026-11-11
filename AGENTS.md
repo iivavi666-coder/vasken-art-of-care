@@ -38,4 +38,5 @@ use the editor.
 - Gift purchases and consultation submissions use the salon’s official external services; do not collect sensitive client data in a nonfunctional local form.
 - Reuse VisitAndReviews on home and salon pages so location details and verbatim reviews stay consistent; preserve the existing Google Maps embed.
 - Keep pointer-reactive photo motion in TouchPhoto and global CSS with reduced-motion support, so galleries and collections share the same interaction.
-- FilmPlayer uses native uploaded footage and a black default stage, with optional silk only where explicitly requested, to avoid external embeds and keep film presentation consistent.
+- FilmPlayer uses native uploaded footage and a pure-black stage without decorative artwork, to avoid external embeds and keep film presentation consistent.
+- Keep decorative background artwork in ArtMotion and its animation in global CSS with reduced-motion support, so shared backgrounds stay consistent and separate from photography.
