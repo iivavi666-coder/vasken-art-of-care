@@ -4,6 +4,7 @@ import vaskenAsset from "@/assets/vasken-demirjian-at-work.jpg.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
+import { ArtMotion } from "@/components/site/ArtMotion";
 import { ARTIST_PORTRAITS } from "@/lib/salon-media";
 import { ARTISTS } from "@/lib/salon";
 
@@ -38,7 +39,8 @@ function ArtistsPage() {
         alt="The styling floor at Vasken Salon"
       />
 
-      <section className="bg-ink">
+      <section className="art-layer relative overflow-hidden bg-ink">
+        <ArtMotion />
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <Reveal variant="image" className="overflow-hidden md:col-span-5">
             <img
@@ -68,7 +70,8 @@ function ArtistsPage() {
         </div>
       </section>
 
-      <section className="bg-background">
+      <section className="art-layer relative overflow-hidden bg-background">
+        <ArtMotion />
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {ARTISTS.map((a, i) => (

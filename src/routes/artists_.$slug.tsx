@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ARTISTS } from "@/lib/salon";
 import { ARTIST_PORTRAITS } from "@/lib/salon-media";
 import { BookButton } from "@/components/site/BookButton";
+import { ArtMotion } from "@/components/site/ArtMotion";
 export const Route = createFileRoute("/artists_/$slug")({
   loader: ({ params }) => {
     const artist = ARTISTS.find((a) => a.slug === params.slug);
@@ -32,7 +33,8 @@ function ArtistPage() {
   const { artist: a } = Route.useLoaderData();
   const portrait = ARTIST_PORTRAITS[a.slug];
   return (
-    <section className="bg-ink">
+    <section className="art-layer relative overflow-hidden bg-ink">
+      <ArtMotion />
       <div className="mx-auto grid min-h-[90svh] max-w-[1400px] items-center gap-12 px-6 pb-24 pt-36 md:grid-cols-2 md:px-10">
         <div>
           {portrait ? (
