@@ -1,0 +1,96 @@
+import { createFileRoute } from "@tanstack/react-router";
+import shampoo from "@/assets/salon-shampoo-ritual.jpg";
+import colorist from "@/assets/colorist-hands.jpg";
+import comb from "@/assets/hair-color-macro.jpg";
+import { PageHero } from "@/components/site/PageHero";
+import { Reveal } from "@/components/site/Reveal";
+import { BookButton } from "@/components/site/BookButton";
+import { COLOR_SERVICES, HAIR_SERVICES, PHONE_DISPLAY, PHONE_HREF, type Service } from "@/lib/salon";
+
+export const Route = createFileRoute("/services")({
+  head: () => ({
+    meta: [
+      { title: "Hair Color & Hair Services | Vasken Salon, White Plains" },
+      { name: "description", content: "Balayage, highlights, color correction, precision cuts, blowouts, Brazilian blowouts, keratin and Kérastase rituals — with a complimentary color consultation." },
+      { property: "og:title", content: "Color & Hair Services — Vasken Salon" },
+      { property: "og:description", content: "Personalized color and master styling in White Plains, New York." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: ServicesPage,
+});
+
+function ServiceList({ items }: { items: Service[] }) {
+  return (
+    <ul className="border-t border-hairline">
+      {items.map((s, i) => (
+        <Reveal as="li" key={s.name} delay={(i % 4) * 60} className="group grid gap-2 border-b border-hairline py-6 md:grid-cols-12 md:items-baseline">
+          <span className="eyebrow text-cream-dim md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+          <span className="font-serif text-2xl text-cream transition-colors duration-500 group-hover:text-primary md:col-span-4 md:text-[1.75rem]">{s.name}</span>
+          <span className="text-cream/70 md:col-span-7">{s.note}</span>
+        </Reveal>
+      ))}
+    </ul>
+  );
+}
+
+function ServicesPage() {
+  return (
+    <>
+      <PageHero eyebrow="Services" title="Color, cut & ritual." image={shampoo} alt="The softly lit shampoo lounge at Vasken Salon">
+        <p className="text-lg text-cream/85">Every service begins with listening. Color begins with a complimentary consultation.</p>
+      </PageHero>
+
+      <section id="color" className="bg-night">
+        <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+          <div className="md:col-span-4">
+            <div className="md:sticky md:top-28">
+              <Reveal>
+                <p className="eyebrow text-primary">I — Personalized Color</p>
+                <h2 className="display-md mt-6 text-cream">The colorist's art.</h2>
+                <p className="prose-luxe mt-6 text-cream/80">Schedule a complimentary consultation and experience a singular approach to your color — designed around your lifestyle, preferences and the health of your hair.</p>
+              </Reveal>
+              <Reveal variant="image" className="mt-10 overflow-hidden">
+                <img src={colorist} alt="Balayage being painted by hand" loading="lazy" className="img-grade aspect-[4/5] w-full object-cover" />
+              </Reveal>
+            </div>
+          </div>
+          <div className="md:col-span-8"><ServiceList items={COLOR_SERVICES} /></div>
+        </div>
+      </section>
+
+      <section id="hair" className="bg-background">
+        <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+          <div className="md:order-2 md:col-span-4">
+            <div className="md:sticky md:top-28">
+              <Reveal>
+                <p className="eyebrow text-primary">II — Cut, Style & More</p>
+                <h2 className="display-md mt-6 text-cream">Master styling.</h2>
+                <p className="prose-luxe mt-6 text-cream/80">Beyond precision cuts and blowouts, we offer Brazilian Blowouts, keratin and Kérastase treatments. Let our experts do the work.</p>
+              </Reveal>
+              <Reveal variant="image" className="mt-10 overflow-hidden">
+                <img src={comb} alt="Long healthy hair being combed in warm light" loading="lazy" className="img-grade aspect-[4/5] w-full object-cover" />
+              </Reveal>
+            </div>
+          </div>
+          <div className="md:order-1 md:col-span-8"><ServiceList items={HAIR_SERVICES} /></div>
+        </div>
+      </section>
+
+      <section className="bg-paper text-primary">
+        <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-3 md:px-10">
+          <div>
+            <p className="eyebrow">Pricing</p>
+            <p className="mt-4 font-serif text-xl">For pricing, please contact our front desk at <a href={PHONE_HREF} className="underline underline-offset-4">{PHONE_DISPLAY}</a>.</p>
+          </div>
+          <div>
+            <p className="eyebrow">Gratuity</p>
+            <p className="mt-4 font-serif text-xl">Tips are accepted in cash only — please note this when booking online.</p>
+          </div>
+          <div className="flex items-end"><BookButton /></div>
+        </div>
+      </section>
+    </>
+  );
+}

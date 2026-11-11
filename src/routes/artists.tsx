@@ -1,0 +1,76 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import island from "@/assets/salon-island.jpg";
+import vaskenAsset from "@/assets/vasken-demirjian-at-work.jpg.asset.json";
+import { PageHero } from "@/components/site/PageHero";
+import { Reveal } from "@/components/site/Reveal";
+import { BookButton } from "@/components/site/BookButton";
+import { ARTISTS } from "@/lib/salon";
+
+export const Route = createFileRoute("/artists")({
+  head: () => ({
+    meta: [
+      { title: "The Artists — Colorists & Master Stylists | Vasken Salon" },
+      { name: "description", content: "Meet Vasken Salon's colorists and master stylists: Alinda, Arta, Aysen, Lisa, Mauro and Unal, led by master colorist Vasken Demirjian." },
+      { property: "og:title", content: "The Artists of Vasken Salon" },
+      { property: "og:description", content: "Colorists and master stylists in White Plains, New York." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: ArtistsPage,
+});
+
+function ArtistsPage() {
+  return (
+    <>
+      <PageHero eyebrow="The Artists" title="Specialists, by hand." image={island} alt="The styling floor at Vasken Salon" />
+
+      <section className="bg-night">
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+          <Reveal variant="image" className="overflow-hidden md:col-span-5">
+            <img src={vaskenAsset.url} alt="Vasken Demirjian at work" loading="lazy" className="aspect-[4/5] w-full object-cover object-[55%_center] [filter:grayscale(0.3)_contrast(1.05)_brightness(0.85)_sepia(0.12)]" />
+          </Reveal>
+          <div className="flex flex-col justify-end md:col-span-6 md:col-start-7">
+            <Reveal>
+              <p className="eyebrow text-primary">Founder · Master Colorist</p>
+              <h2 className="display-lg mt-6 text-cream">Vasken Demirjian</h2>
+              <p className="prose-luxe mt-8 max-w-lg text-cream/80">The first American awarded the L'Oréal Colour Specialist Degree. A former antiquities dealer whose eye for color was shaped by travels across the world — specialising in hair color and hair health.</p>
+              <div className="mt-10 flex flex-wrap gap-6">
+                <BookButton label="Book with Vasken" />
+                <Link to="/vasken" className="link-luxe self-center text-cream">His story</Link>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-background">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
+          <div className="grid gap-px bg-hairline md:grid-cols-2 lg:grid-cols-3">
+            {ARTISTS.map((a, i) => (
+              <Reveal key={a.slug} delay={(i % 3) * 100} className="group flex min-h-[26rem] flex-col justify-between bg-background p-8 transition-colors duration-700 hover:bg-oxblood md:p-10">
+                <div className="flex items-start justify-between">
+                  <span className="eyebrow text-cream-dim">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-serif text-7xl font-light leading-none text-primary/70 transition-colors duration-700 group-hover:text-primary">{a.name[0]}</span>
+                </div>
+                <div>
+                  <h3 className="display-md text-cream">{a.name}</h3>
+                  <p className="eyebrow mt-3 text-primary">{a.role}</p>
+                  <p className="mt-4 text-cream/75">{a.specialty}</p>
+                  {a.days.length > 0 && (
+                    <ul className="mt-6 space-y-1 border-t border-hairline pt-4 text-sm text-cream-dim">
+                      {a.days.map((d) => (
+                        <li key={d.days} className="flex justify-between gap-4"><span>{d.days}</span><span>{d.hours}</span></li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-16 flex justify-center"><BookButton /></Reveal>
+        </div>
+      </section>
+    </>
+  );
+}

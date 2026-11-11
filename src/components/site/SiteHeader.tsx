@@ -1,0 +1,98 @@
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { BOOKING_URL, PHONE_DISPLAY, PHONE_HREF, newYorkNow, salonStatus } from "@/lib/salon";
+import { cn } from "@/lib/utils";
+import { Logo } from "./Logo";
+
+const NAV = [
+  { to: "/vasken", label: "The Founder" },
+  { to: "/services", label: "Services" },
+  { to: "/artists", label: "Artists" },
+  { to: "/salon", label: "The Salon" },
+] as const;
+
+export function SiteHeader() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    setStatus(salonStatus(newYorkNow()).text);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  return (
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-all duration-700",
+          scrolled ? "bg-ink/80 backdrop-blur-md" : "bg-transparent",
+        )}
+      >
+        <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between border-b border-hairline px-6 md:px-10">
+          <Link to="/" className="text-cream" aria-label="Vasken Salon, home">
+            <Logo />
+          </Link>
+
+          <nav className="hidden items-center gap-10 lg:flex">
+            {NAV.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                className="eyebrow text-cream/80 transition-colors hover:text-cream"
+                activeProps={{ className: "eyebrow text-primary" }}
+              >
+                {n.label}
+              </Link>
+            ))}
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="eyebrow border border-primary px-5 py-3 text-cream transition-colors duration-500 hover:bg-primary">
+              Book
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex flex-col items-end gap-1.5 lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            <span className={cn("block h-px w-8 bg-cream transition-transform duration-500", open && "translate-y-[3.5px] rotate-45")} />
+            <span className={cn("block h-px w-8 bg-cream transition-transform duration-500", open && "-translate-y-[3.5px] -rotate-45")} />
+          </button>
+        </div>
+      </header>
+
+      <div
+        className={cn(
+          "fixed inset-0 z-40 flex flex-col justify-between bg-ink px-6 pb-10 pt-28 transition-all duration-700 lg:hidden",
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
+        )}
+      >
+        <nav className="flex flex-col gap-6">
+          {NAV.map((n) => (
+            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="display-md text-cream">
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="space-y-6">
+          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="eyebrow block bg-primary px-6 py-4 text-center text-primary-foreground">
+            Book an appointment
+          </a>
+          <div className="flex justify-between text-cream-dim">
+            <a href={PHONE_HREF} className="eyebrow">{PHONE_DISPLAY}</a>
+            {status && <span className="eyebrow">{status}</span>}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
