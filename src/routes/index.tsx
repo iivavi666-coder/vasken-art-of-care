@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/salon-hero-evening.jpg";
 import island from "@/assets/salon-island.jpg";
 import reception from "@/assets/salon-reception.jpg";
+import pendant from "@/assets/salon-red-pendant.jpg";
 import station from "@/assets/salon-station.jpg";
 import shampoo from "@/assets/salon-shampoo-ritual.jpg";
 import combAsset from "@/assets/hair-golden.jpeg.asset.json";
