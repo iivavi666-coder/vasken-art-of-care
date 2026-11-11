@@ -45,7 +45,7 @@ function fmt(h: number) {
 
 /** Salon status at a given moment in salon-local time (pass a Date already in New York time). */
 export function salonStatus(now: Date): { open: boolean; text: string } {
-  const day = HOURS[now.getDay()];
+  const day = HOURS[now.getDay()] as DayHours;
   const hour = now.getHours() + now.getMinutes() / 60;
   if ("closed" in day) return { open: false, text: "Closed today" };
   if (hour >= day.open && hour < day.close) return { open: true, text: `Open until ${fmt(day.close)}` };

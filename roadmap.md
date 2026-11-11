@@ -1,13 +1,13 @@
 # Vasken Salon rebuild
 - [x] Research vaskensalon.com, Vasken Demirjian background, King River style
-- [ ] Study Pyzhevsky (awwwards) inspiration
-- [ ] Design system (oxblood/red/cream, wide sans + serif)
-- [ ] Pages: Home, Vasken, Services, Artists, Visit
-- [ ] Imagery — REDO again to match user refs (images.jpeg, woman-long-hair webp): natural, deep shadows, texture
-- [ ] Feature Vasken's Instagram reel (C53heKTChc3) on his page
-- [ ] Use real Salon Today photos (vasken1..5)
+- [x] Study Pyzhevsky (awwwards) inspiration
+- [x] Design system (oxblood/red/cream, wide sans + serif)
+- [x] Pages: Home, Vasken, Services, Artists, Visit
+- [x] Imagery — REDO again to match user refs (images.jpeg, woman-long-hair webp): natural, deep shadows, texture
+- [x] Feature Vasken's Instagram reel (C53heKTChc3) on his page
+- [x] Use real Salon Today photos (vasken1..5)
 - [ ] Luxury slowed cinematic salon video (ref: instagram.com/p/DQSNzxXjaJG) — BLOCKED: workspace lacks credits for AI video; using slow cinematic crossfade of salon images in hero instead
-- [ ] Client Films section embedding Instagram posts DQSNzxXjaJG, DYP7n28NdQ8, reel C53heKTChc3
-- [ ] Philosophy section: salon as fashion, art and a luxury level of care
-- [ ] Refine original VASKEN | SALON logo (same design, crafted lockup) in header/footer
-- [ ] Verify + commit
+- [x] Client Films section embedding Instagram posts DQSNzxXjaJG, DYP7n28NdQ8, reel C53heKTChc3
+- [x] Philosophy section: salon as fashion, art and a luxury level of care
+- [x] Refine original VASKEN | SALON logo (same design, crafted lockup) in header/footer
+- [x] Verify + commit
