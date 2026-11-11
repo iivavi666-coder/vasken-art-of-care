@@ -1,0 +1,11 @@
+# Vasken Salon rebuild
+- [x] Research vaskensalon.com, Vasken Demirjian background, King River style
+- [ ] Study Pyzhevsky (awwwards) inspiration
+- [ ] Design system (oxblood/red/cream, wide sans + serif)
+- [ ] Pages: Home, Vasken, Services, Artists, Visit
+- [ ] Imagery — REDO all 7 images: professional, deep texture, luxury (user request)
+- [ ] Feature Vasken's Instagram reel (C53heKTChc3) on his page
+- [ ] Use real Salon Today photos (vasken1..5)
+- [ ] Luxury slowed cinematic salon video (ref: instagram.com/p/DQSNzxXjaJG) — BLOCKED: workspace lacks credits for AI video; using slow cinematic crossfade of salon images in hero instead
+- [ ] Client Films section embedding Instagram posts DQSNzxXjaJG, DYP7n28NdQ8, reel C53heKTChc3
+- [ ] Verify + commit
