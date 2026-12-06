@@ -3,6 +3,7 @@ import gift from "@/assets/gift-love.jpg";
 import { GIFT_URL, PHONE_HREF, PHONE_DISPLAY } from "@/lib/salon";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/gifts")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Give Vasken — Salon Gift Cards" },

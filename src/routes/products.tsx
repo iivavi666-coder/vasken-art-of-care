@@ -3,6 +3,7 @@ import kerastase from "@/assets/kerastase-collection.jpg";
 import { PageHero } from "@/components/site/PageHero";
 import { Collections } from "@/components/site/Collections";
 export const Route = createFileRoute("/products")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "The Hair Care Collection | Vasken Salon" },

@@ -15,6 +15,7 @@ import { NEW_FOUNDER_FILMS } from "@/lib/salon-media";
 import { AWARDS } from "@/lib/salon";
 
 export const Route = createFileRoute("/vasken")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Vasken Demirjian — Master Colorist & Founder | Vasken Salon" },

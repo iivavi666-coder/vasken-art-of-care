@@ -9,6 +9,7 @@ import { ARTIST_PORTRAITS } from "@/lib/salon-media";
 import { ARTISTS } from "@/lib/salon";
 
 export const Route = createFileRoute("/artists")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "The Artists — Colorists & Master Stylists | Vasken Salon" },

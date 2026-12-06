@@ -4,6 +4,7 @@ import { ARTIST_PORTRAITS } from "@/lib/salon-media";
 import { BookButton } from "@/components/site/BookButton";
 import { ArtMotion } from "@/components/site/ArtMotion";
 export const Route = createFileRoute("/artists_/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const artist = ARTISTS.find((a) => a.slug === params.slug);
     if (!artist) throw notFound();

@@ -25,6 +25,7 @@ import { ARTISTS, AWARDS, PARTNERS, PHONE_DISPLAY, PHONE_HREF } from "@/lib/salo
 import { NEW_CLIENT_FILM } from "@/lib/salon-media";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Vasken Salon — Where Hair Meets Artistry | White Plains, NY" },

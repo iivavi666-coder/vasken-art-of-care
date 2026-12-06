@@ -10,6 +10,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 
 export const Route = createFileRoute("/salon")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "The Salon & Visit — 12 City Place, White Plains | Vasken Salon" },

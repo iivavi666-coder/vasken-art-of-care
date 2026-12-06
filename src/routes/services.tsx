@@ -17,6 +17,7 @@ import {
 } from "@/lib/salon";
 
 export const Route = createFileRoute("/services")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Hair Color & Hair Services | Vasken Salon, White Plains" },

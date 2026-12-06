@@ -6,6 +6,7 @@ import { BookButton } from "@/components/site/BookButton";
 import { Button } from "@/components/ui/button";
 import { CONSULTATION, CONSULTATION_URL } from "@/lib/salon";
 export const Route = createFileRoute("/consultation")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "New Client Hair Consultation | Vasken Salon" },

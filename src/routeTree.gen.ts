@@ -18,6 +18,7 @@ import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as SalonRouteImport } from './routes/salon'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VaskenRouteImport } from './routes/vasken'
 import { Route as ArtistsSlugRouteImport } from './routes/artists_.$slug'
 
@@ -66,6 +67,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VaskenRoute = VaskenRouteImport.update({
   id: '/vasken',
   path: '/vasken',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/products': typeof ProductsRoute
   '/salon': typeof SalonRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vasken': typeof VaskenRoute
   '/artists/$slug': typeof ArtistsSlugRoute
 }
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRoute
   '/salon': typeof SalonRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vasken': typeof VaskenRoute
   '/artists/$slug': typeof ArtistsSlugRoute
 }
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/products': typeof ProductsRoute
   '/salon': typeof SalonRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vasken': typeof VaskenRoute
   '/artists_/$slug': typeof ArtistsSlugRoute
 }
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/salon'
     | '/services'
+    | '/sitemap.xml'
     | '/vasken'
     | '/artists/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/salon'
     | '/services'
+    | '/sitemap.xml'
     | '/vasken'
     | '/artists/$slug'
   id:
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/salon'
     | '/services'
+    | '/sitemap.xml'
     | '/vasken'
     | '/artists_/$slug'
   fileRoutesById: FileRoutesById
@@ -169,6 +181,7 @@ export interface RootRouteChildren {
   ProductsRoute: typeof ProductsRoute
   SalonRoute: typeof SalonRoute
   ServicesRoute: typeof ServicesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VaskenRoute: typeof VaskenRoute
   ArtistsSlugRoute: typeof ArtistsSlugRoute
 }
@@ -238,6 +251,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vasken': {
       id: '/vasken'
       path: '/vasken'
@@ -265,6 +285,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsRoute: ProductsRoute,
   SalonRoute: SalonRoute,
   ServicesRoute: ServicesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   VaskenRoute: VaskenRoute,
   ArtistsSlugRoute: ArtistsSlugRoute,
 }

@@ -9,6 +9,7 @@ import { CONTACT_EMAIL, CONTACT_FORM_URL, PHONE_DISPLAY, PHONE_HREF, ADDRESS_LIN
 import { contactSchema } from "@/lib/contact-schema";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Contact Vasken Salon | White Plains, New York" },
     { name: "description", content: "Contact Vasken Salon for hair enquiries, appointments and personalized care at 12 City Place, White Plains." },
