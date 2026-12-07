@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { salonStatus, GIFT_URL, POLICY_RULES, ARTISTS, PRODUCT_LINES, TREATMENT_SERVICES, CONTACT_EMAIL, CONTACT_FORM_URL } from "./salon";
+import { salonStatus, GIFT_URL, POLICY_RULES, ARTISTS, PRODUCT_LINES, TREATMENT_SERVICES, CONTACT_EMAIL, CONTACT_FORM_URL, SOCIAL, SOCIAL_LINKS } from "./salon";
 
 // Local Date constructor: (year, monthIndex, day, hour, minute). Nov 2026: 9 = Mon, 10 = Tue, 11 = Wed, 15 = Sun.
 describe("salon opening hours", () => {
@@ -59,5 +59,14 @@ describe("salon services and official links", () => {
   });
   it("accepts cash gratuity only", () => {
     expect(POLICY_RULES.tipsCashOnly).toBe(true);
+  });
+  it("links to the salon's own Facebook page", () => {
+    expect(SOCIAL.facebook).toBe("https://www.facebook.com/VaskenSalon");
+  });
+  it("links to Vasken's YouTube channel", () => {
+    expect(SOCIAL.youtube).toBe("https://www.youtube.com/@VaskenTheExplorer");
+  });
+  it("shows Instagram, Facebook, YouTube and Yelp in that order", () => {
+    expect(SOCIAL_LINKS.map((s) => s.label)).toEqual(["Instagram", "Facebook", "YouTube", "Yelp"]);
   });
 });

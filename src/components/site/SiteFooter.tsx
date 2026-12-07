@@ -7,7 +7,7 @@ import {
   PARKING,
   PHONE_DISPLAY,
   PHONE_HREF,
-  SOCIAL,
+  SOCIAL_LINKS,
 } from "@/lib/salon";
 import { BookButton } from "./BookButton";
 import { Logo } from "./Logo";
@@ -59,23 +59,21 @@ export function SiteFooter() {
                 <li key={p}>{p}</li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-col gap-2">
-              <a
-                href={SOCIAL.facebook}
-                target="_blank"
-                rel="noreferrer"
-                className="link-luxe self-start"
-              >
-                Facebook
-              </a>
-              <a
-                href={SOCIAL.yelp}
-                target="_blank"
-                rel="noreferrer"
-                className="link-luxe self-start"
-              >
-                Yelp
-              </a>
+            <div className="mt-10">
+              <p className="eyebrow text-cream-dim">Follow</p>
+              <div className="mt-4 flex flex-col gap-2.5">
+                {SOCIAL_LINKS.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-luxe self-start hover:text-primary"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>

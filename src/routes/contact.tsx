@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ArtMotion } from "@/components/site/ArtMotion";
-import { CONTACT_EMAIL, CONTACT_FORM_URL, PHONE_DISPLAY, PHONE_HREF, ADDRESS_LINE_1, ADDRESS_LINE_2, HOURS_DISPLAY, MAPS_URL } from "@/lib/salon";
+import { CONTACT_EMAIL, CONTACT_FORM_URL, PHONE_DISPLAY, PHONE_HREF, ADDRESS_LINE_1, ADDRESS_LINE_2, HOURS_DISPLAY, MAPS_URL, SOCIAL_LINKS } from "@/lib/salon";
 import { contactSchema } from "@/lib/contact-schema";
 
 export const Route = createFileRoute("/contact")({
@@ -43,6 +43,14 @@ function ContactPage() {
           <ul className="mt-12 border-t border-hairline">
             {HOURS_DISPLAY.map(h => <li key={h.days} className="flex flex-wrap justify-between gap-3 border-b border-hairline py-3"><span>{h.days}</span><span>{h.hours}</span></li>)}
           </ul>
+          <div className="mt-12">
+            <p className="eyebrow">Follow</p>
+            <div className="mt-6 flex flex-wrap gap-x-10 gap-y-5">
+              {SOCIAL_LINKS.map(s => (
+                <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="link-luxe hover:text-primary">{s.label}</a>
+              ))}
+            </div>
+          </div>
         </div>
         <form action={CONTACT_FORM_URL} method="POST" className="space-y-7" onSubmit={event => {
           const data = new FormData(event.currentTarget);

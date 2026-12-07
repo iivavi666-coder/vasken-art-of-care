@@ -14,8 +14,17 @@ export const MAPS_EMBED =
 export const SOCIAL = {
   instagram: "https://www.instagram.com/vaskensalon/",
   facebook: "https://www.facebook.com/VaskenSalon",
+  youtube: "https://www.youtube.com/@VaskenTheExplorer",
   yelp: "https://www.yelp.com/biz/vasken-demirjian-salon-white-plains",
 };
+
+/** Display order for the social links shown in the footer and on the contact page. */
+export const SOCIAL_LINKS = [
+  { label: "Instagram", url: SOCIAL.instagram },
+  { label: "Facebook", url: SOCIAL.facebook },
+  { label: "YouTube", url: SOCIAL.youtube },
+  { label: "Yelp", url: SOCIAL.yelp },
+] as const;
 
 /** Opening hours, keyed by JS day index (0 = Sunday). Hours are 24h numbers. */
 export type DayHours =
