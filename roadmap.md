@@ -1,4 +1,5 @@
 # Vasken Salon rebuild
+- [x] Repair contact submissions with verified FormSubmit responses and in-page feedback; real enquiry confirmed the pending-activation block
 - [x] Add email, Google and Lovable sign-up/sign-in, confirmation, recovery and session-aware account access; tests and phone/desktop checks passed
 - [ ] Verify real account sign-up confirmation and signed-in flow — test-account creation was declined
 - [x] Add router-derived public sitemap, artist profiles and robots.txt reference; verify search discovery
@@ -6,7 +7,7 @@
 - [x] Add three client photos, one client film and two founder films
 - [x] Restore official treatment starting prices and verify price tests
 - [x] Add contact page through FormSubmit to info@vaskendemirjian.com; test accepted by FormSubmit
-- [ ] Confirm FormSubmit inbox delivery and complete activation if requested — requires owner mailbox access
+- [ ] Confirm FormSubmit inbox delivery — owner must click the Activate Form link in info@vaskendemirjian.com; the real test requested activation
 - [x] Replace all visible silk with animated reference-inspired abstract art and remove remaining wine-colored surfaces; verify desktop/mobile
 - [x] Replace rejected silk image; make artist/founder profiles dark and founder film pure black without silk
 - [x] Balance true red with near-black red; replace solid red header with scroll-edge blur

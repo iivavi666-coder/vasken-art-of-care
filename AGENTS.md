@@ -42,5 +42,5 @@ use the editor.
 - Keep pointer-reactive photo motion in TouchPhoto and global CSS with reduced-motion support, so galleries and collections share the same interaction.
 - FilmPlayer uses native uploaded footage and a pure-black stage without decorative artwork, to avoid external embeds and keep film presentation consistent.
 - Keep decorative background artwork in ArtMotion and its animation in global CSS with reduced-motion support, so shared backgrounds stay consistent and separate from photography.
-- Contact enquiries submit directly to the owner-selected FormSubmit relay with client schema validation and provider-side processing; do not add storage or managed email without a new request.
+- Contact enquiries submit directly to the owner-selected FormSubmit AJAX relay with client schema validation; show acceptance only after a positive provider response and retain inputs on failure, so visitors can retry without losing their message. Do not add storage or managed email without a new request.
 - Derive sitemap static URLs from required route-level staticData.sitemap decisions and artist URLs from the shared public artist collection; omit lastmod without authoritative page-specific content dates so discovery stays current and truthful.
