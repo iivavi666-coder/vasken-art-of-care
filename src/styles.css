@@ -86,6 +86,9 @@
   --hairline: oklch(0.95 0.014 55 / 0.1);
   --input: oklch(0.95 0.014 55 / 0.2);
   --ring: var(--primary);
+  --google-background: #131314;
+  --google-border: #8e918f;
+  --google-foreground: #e3e3e3;
 
   --gradient-veil: linear-gradient(
     180deg,
@@ -229,6 +232,17 @@
 }
 
 /* ---------- Links & buttons ---------- */
+.google-sign-in {
+  background: var(--google-background);
+  border-color: var(--google-border);
+  color: var(--google-foreground);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  gap: 10px;
+  padding-inline: 12px;
+}
+.google-sign-in:hover { background: var(--google-background); color: var(--google-foreground); }
 @utility link-luxe {
   position: relative;
   display: inline-flex;

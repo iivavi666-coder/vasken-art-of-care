@@ -4,6 +4,8 @@ import { BOOKING_URL, PHONE_DISPLAY, PHONE_HREF, newYorkNow, salonStatus } from 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
+import { UserRound } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 const NAV = [
   { to: "/vasken", label: "The Founder" },
@@ -18,6 +20,7 @@ const NAV = [
 ] as const;
 
 export function SiteHeader() {
+  const { user, loading } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
@@ -87,6 +90,10 @@ export function SiteHeader() {
             </a>
           </nav>
 
+          <div className="flex items-center gap-3">
+          <Button asChild variant="ghost" size="icon" className="shrink-0 text-cream" title={user ? "Your account" : "Sign in"}>
+            <Link to="/auth" aria-label={loading ? "Account" : user ? "Your account" : "Sign in"} onClick={() => setOpen(false)}><UserRound /></Link>
+          </Button>
           <Button
             variant="ghost"
             type="button"
@@ -108,6 +115,7 @@ export function SiteHeader() {
               )}
             />
           </Button>
+          </div>
         </div>
       </header>
 

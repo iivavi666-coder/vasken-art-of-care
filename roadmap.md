@@ -1,4 +1,5 @@
 # Vasken Salon rebuild
+- [ ] Add email, Google and Lovable sign-up/sign-in, confirmation, recovery and session-aware account access; verify
 - [x] Add router-derived public sitemap, artist profiles and robots.txt reference; verify search discovery
 - [x] Make artist information 50% transparent over artwork; add supplied founder artwork once
 - [x] Add three client photos, one client film and two founder films
