@@ -20,17 +20,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let identityChanged = false;
     setRecovery(new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery");
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY") { setRecovery(true); setUser(session?.user ?? null); setLoading(false); return; }
+      if (event === "PASSWORD_RECOVERY") {
+        if (session?.user) sessionStorage.setItem("vasken-recovery-user", session.user.id);
+        setRecovery(true); setUser(session?.user ?? null); setLoading(false); return;
+      }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       identityChanged = true;
       setUser(session?.user ?? null);
       setLoading(false);
-      if (event === "SIGNED_OUT") setRecovery(false);
+      if (event === "SIGNED_OUT") { setRecovery(false); sessionStorage.removeItem("vasken-recovery-user"); }
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
     void supabase.auth.getUser().then(({ data }) => {
-      if (active && !identityChanged) { setUser(data.user); setLoading(false); }
+      if (active && !identityChanged) {
+        setUser(data.user);
+        if (data.user && sessionStorage.getItem("vasken-recovery-user") === data.user.id) setRecovery(true);
+        setLoading(false);
+      }
     }).catch(() => { if (active && !identityChanged) { setUser(null); setLoading(false); } });
     return () => { active = false; subscription.unsubscribe(); };
   }, [router, queryClient]);

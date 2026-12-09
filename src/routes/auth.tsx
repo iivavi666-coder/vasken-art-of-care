@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowUpRight, LogOut, LoaderCircle } from "lucide-react";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { lovable } from "@/integrations/lovable";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArtMotion } from "@/components/site/ArtMotion";
@@ -45,6 +46,11 @@ function AuthPage() {
     try {
       const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/auth` });
       if (result.error) throw result.error;
+      if (!result.redirected) {
+        const { data, error: sessionError } = await supabase.auth.getUser();
+        if (sessionError) throw sessionError;
+        if (!data.user) throw new Error("Sign-in could not be completed. Please try again.");
+      }
     } catch (e) { setError(e instanceof Error ? e.message : "Sign-in could not be completed. Please try again."); }
     finally { setBusy(false); }
   };

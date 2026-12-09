@@ -69,7 +69,7 @@ export function SiteHeader() {
             <Logo />
           </Link>
 
-          <nav className="hidden items-center gap-3 xl:flex">
+          <nav className="hidden items-center gap-3 2xl:flex">
             {NAV.map((n) => (
               <Link
                 key={n.to}
@@ -98,7 +98,7 @@ export function SiteHeader() {
             variant="ghost"
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex flex-col items-end gap-1.5 xl:hidden"
+            className="flex flex-col items-end gap-1.5 2xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -122,7 +122,7 @@ export function SiteHeader() {
       <div
         inert={!open}
         className={cn(
-          "fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-ink px-6 pb-10 pt-28 transition-all duration-700 xl:hidden",
+          "fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-ink px-6 pb-10 pt-28 transition-all duration-700 2xl:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
       >
