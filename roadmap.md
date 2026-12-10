@@ -1,7 +1,6 @@
 # Vasken Salon rebuild
 - [x] Repair contact submissions with verified FormSubmit responses and in-page feedback; real enquiry confirmed the pending-activation block
-- [x] Add email, Google and Lovable sign-up/sign-in, confirmation, recovery and session-aware account access; tests and phone/desktop checks passed
-- [ ] Verify real account sign-up confirmation and signed-in flow — test-account creation was declined
+- [x] Remove member login, signup, account navigation and recovery screens at owner request; redirect former account URLs to the public homepage
 - [x] Add router-derived public sitemap, artist profiles and robots.txt reference; verify search discovery
 - [x] Make artist information 50% transparent over artwork; add supplied founder artwork once
 - [x] Add three client photos, one client film and two founder films

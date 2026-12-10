@@ -30,8 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Keep one root-mounted AuthProvider for app-owned account state and identity-transition cache invalidation; leave salon pages public and use Cloud Auth without extra profile storage unless profile fields are requested.
-- Keep email signup confirmation and password recovery in shared auth actions; sign-out must cancel queries, clear cached data, end the session, then replace navigation to /auth.
+- Keep former account URLs as redirect-only routes to the public homepage, so old account links remain usable without reintroducing member screens.
 - Salon facts (hours, team, services, booking link) live only in `src/lib/salon.ts`; pages read from it so details change in one place.
 - Shared site chrome (header, footer, logo, reveal motion) lives in `src/components/site/`; all styling uses tokens/utilities in `src/styles.css`.
 
