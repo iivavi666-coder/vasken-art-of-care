@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://vaskensalon.shop/sitemap.xml
+Sitemap: https://www.vaskensalon.com/sitemap.xml

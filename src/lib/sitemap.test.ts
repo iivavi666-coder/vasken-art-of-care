@@ -52,14 +52,14 @@ describe("Vasken public sitemap", () => {
   });
 
   it("uses the salon public domain and omits invented modification dates", () => {
-    const xml = sitemapXML("https://vaskensalon.shop", [
+    const xml = sitemapXML("https://www.vaskensalon.com", [
       { path: "/" },
       { path: "/contact" },
       { path: "/" },
     ]);
     expect(xml.match(/<loc>/g)).toHaveLength(2);
-    expect(xml).toContain("<loc>https://vaskensalon.shop/</loc>");
-    expect(xml).toContain("<loc>https://vaskensalon.shop/contact</loc>");
+    expect(xml).toContain("<loc>https://www.vaskensalon.com/</loc>");
+    expect(xml).toContain("<loc>https://www.vaskensalon.com/contact</loc>");
     expect(xml).not.toContain("<lastmod>");
   });
 
@@ -95,14 +95,14 @@ describe("Vasken public sitemap", () => {
   it.each(["//other.example/", "/contact?email=test", "/contact#form", "/../private", "/%ZZ"])(
     "rejects unsafe sitemap path %s",
     (path) => {
-      expect(() => sitemapXML("https://vaskensalon.shop", [{ path }])).toThrow(
+      expect(() => sitemapXML("https://www.vaskensalon.com", [{ path }])).toThrow(
         "Invalid sitemap path",
       );
     },
   );
 
   it("escapes XML and preserves only explicitly supplied page timestamps", () => {
-    const xml = sitemapXML("https://vaskensalon.shop", [{ path: "/a&b", lastmod: "2026-11-11" }]);
+    const xml = sitemapXML("https://www.vaskensalon.com", [{ path: "/a&b", lastmod: "2026-11-11" }]);
     expect(xml).toContain("/a&amp;b</loc>");
     expect(xml).toContain("<lastmod>2026-11-11</lastmod>");
   });

@@ -137,7 +137,6 @@ function ServicesPage() {
           <p className="eyebrow text-primary">III — Hair Treatments</p>
           <h2 className="display-md mt-6 mb-12">Treatment & ritual.</h2>
           <ServiceList items={TREATMENT_SERVICES} />
-          <a className="link-luxe mt-8 text-primary" href="https://www.vaskensalon.com/services/hair-services/treatments/" target="_blank" rel="noreferrer">Official treatment prices ↗</a>
         </div>
       </section>
 

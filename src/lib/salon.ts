@@ -283,7 +283,7 @@ export const INSTAGRAM_FILMS = [
 ] as const;
 
 export const GIFT_URL = "https://na0.meevo.com/EgiftApp/order?tenantId=103139";
-export const CONSULTATION_URL = "https://www.vaskensalon.com/new-client-consultation-hair/";
+export const SITE_URL = "https://www.vaskensalon.com";
 export const POLICY_RULES = {
   cancellationHours: 24,
   cancellationPercent: 50,
