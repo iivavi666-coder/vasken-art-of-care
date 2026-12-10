@@ -39,4 +39,4 @@
 - [x] Place three supplied reviews verbatim immediately under location map
 - [x] Verify all pages, films, booking links and mobile layout; commit
 - [x] Restore previously crafted Vasken Salon logo rather than the red official image
-- [x] Redirect old site addresses, repair First Visit and treatment price links, point sitemap/robots to www.vaskensalon.com (publish needed to go live; First Visit destination awaits owner answer, Contact page used meanwhile)
+- [x] Redirect old site addresses, repair First Visit and treatment price links, point sitemap/robots to www.vaskensalon.com (publish needed to go live; owner confirmed First Visit opens the Contact page)
