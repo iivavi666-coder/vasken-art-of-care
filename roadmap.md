@@ -1,5 +1,8 @@
 # Vasken Salon rebuild
 
+- [x] Soften gray shading in the new product photos while preserving packaging colors and labels
+- [x] Replace four product photos with plain white, subtle-red settings without marble; verify product page and homepage on desktop/mobile
+
 - [x] Improve homepage LCP: preload opening photo, defer hidden stills, retain fixed-size crossfades with pause/reduced-motion controls; desktop/mobile and 67 tests pass; real-visitor improvement awaits publishing and new readings
 - [x] Measure database running credits, queries, indexes and scheduled work: 0.131 requested database credits for Nov 28–Dec 11; no application tables/indexes, reported slow queries or schedules; no justified schema or resource change
 - [x] Polish social handle, services, American spelling, reviewer names and homepage wording; retain 2008 supported by 2010 reporting and founder profile
