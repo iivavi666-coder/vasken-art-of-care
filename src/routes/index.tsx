@@ -36,6 +36,7 @@ import { NEW_CLIENT_FILM } from "@/lib/salon-media";
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "preload", as: "image", href: hero, fetchPriority: "high" }],
     meta: [
       { title: "Vasken Salon — Where Hair Meets Artistry | White Plains, NY" },
       {

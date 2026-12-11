@@ -1,5 +1,7 @@
 # Vasken Salon rebuild
 
+- [x] Improve homepage LCP: preload opening photo, defer hidden stills, retain fixed-size crossfades with pause/reduced-motion controls; desktop/mobile and 67 tests pass; real-visitor improvement awaits publishing and new readings
+- [x] Measure database running credits, queries, indexes and scheduled work: 0.131 requested database credits for Nov 28–Dec 11; no application tables/indexes, reported slow queries or schedules; no justified schema or resource change
 - [x] Polish social handle, services, American spelling, reviewer names and homepage wording; retain 2008 supported by 2010 reporting and founder profile
 - [x] Replace Lori on the homepage with Wendy’s exact owner-supplied review; omit stars because no rating was supplied
 - [x] Repair contact submissions with verified FormSubmit responses and in-page feedback; real enquiry confirmed the pending-activation block
