@@ -1,5 +1,7 @@
 # Vasken Salon rebuild
 
+- [x] Restore natural product colors and increase restrained true-red background accents; verified desktop/mobile and homepage
+
 - [x] Restore a photo-led Products opening section and mute product-photo colors; verified desktop/mobile
 
 - [x] Soften shading on product packaging itself without removing recognizable labels

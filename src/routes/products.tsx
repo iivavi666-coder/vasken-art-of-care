@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import kerastase from "@/assets/kerastase-quiet.webp.asset.json";
+import kerastase from "@/assets/kerastase-color.webp.asset.json";
 import { Collections } from "@/components/site/Collections";
 export const Route = createFileRoute("/products")({
   staticData: { sitemap: true },
