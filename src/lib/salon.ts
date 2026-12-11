@@ -285,8 +285,15 @@ export const REVIEWS = [
   },
 ];
 
-/** Keep the supplied review intact on the salon page, but omit it from the homepage selection. */
-export const HOME_REVIEWS = REVIEWS.filter((review) => review.name !== "Lori Brescia");
+/** Preserve the salon selection; replace Lori on the homepage with the owner's supplied review. */
+export const HOME_REVIEWS = [
+  ...REVIEWS.filter((review) => review.name !== "Lori Brescia"),
+  {
+    quote:
+      "Vasken- Thank you for getting my hair color so beautifully perfect. It’s only been 2 days and I’ve already had 3 compliments on the color!! Just needed to tell you that you are a true artist who makes me feel so good!",
+    name: "Wendy",
+  },
+];
 
 export const INSTAGRAM_FILMS = [
   { id: "C53heKTChc3", kind: "reel", title: "The Colorist" },

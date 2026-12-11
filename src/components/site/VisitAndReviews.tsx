@@ -13,7 +13,11 @@ import {
 } from "@/lib/salon";
 import { BookButton } from "./BookButton";
 
-export function VisitAndReviews({ reviews = REVIEWS }: { reviews?: typeof REVIEWS }) {
+export function VisitAndReviews({
+  reviews = REVIEWS,
+}: {
+  reviews?: { quote: string; name: string; rating?: number }[];
+}) {
   return (
     <>
       <section id="visit" className="fresh-surface scroll-mt-24">
@@ -100,17 +104,21 @@ export function VisitAndReviews({ reviews = REVIEWS }: { reviews?: typeof REVIEW
           <div className="mt-12 grid gap-10 lg:grid-cols-2 xl:grid-cols-3">
             {reviews.map((r) => (
               <blockquote key={r.name} className="border-t-2 border-primary pt-7">
-                <div
-                  className="mb-6 flex gap-1 text-primary"
-                  aria-label={`${r.rating} out of 5 stars`}
-                >
-                  {Array.from({ length: r.rating }, (_, i) => (
-                    <Star key={i} className="size-4 fill-current" />
-                  ))}
-                </div>
+                {r.rating !== undefined && (
+                  <div
+                    className="mb-6 flex gap-1 text-primary"
+                    aria-label={`${r.rating} out of 5 stars`}
+                  >
+                    {Array.from({ length: r.rating }, (_, i) => (
+                      <Star key={i} className="size-4 fill-current" />
+                    ))}
+                  </div>
+                )}
                 <p className="font-serif text-xl leading-relaxed">{r.quote}</p>
                 <footer className="mt-7">
-                  <p className="eyebrow text-primary">{r.rating} / 5 Stars</p>
+                  {r.rating !== undefined && (
+                    <p className="eyebrow text-primary">{r.rating} / 5 Stars</p>
+                  )}
                   <p className="mt-2 font-serif text-xl">{r.name}</p>
                 </footer>
               </blockquote>
