@@ -11,15 +11,11 @@ import {
 } from "@/lib/salon";
 import { BookButton } from "./BookButton";
 import { Logo } from "./Logo";
-import { InstagramLink } from "./InstagramLink";
 
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden bg-ink text-cream">
       <div className="mx-auto max-w-[1600px] px-6 pt-24 md:px-10">
-        <div className="mb-16">
-          <InstagramLink />
-        </div>
         <div className="grid gap-16 border-b border-hairline pb-20 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="eyebrow text-primary">Your chair awaits</p>
@@ -66,15 +62,15 @@ export function SiteFooter() {
             <div className="mt-10">
               <p className="eyebrow text-cream-dim">Follow</p>
               <div className="mt-4 flex flex-col gap-2.5">
-                {SOCIAL_LINKS.filter((s) => s.label !== "Instagram").map((s) => (
+                {SOCIAL_LINKS.map((s) => (
                   <a
-                    key={s.label}
+                    key={s.label === "Instagram" ? "Instagram · @vaskensalon" : s.label}
                     href={s.url}
                     target="_blank"
                     rel="noreferrer"
                     className="link-luxe self-start hover:text-primary"
                   >
-                    {s.label}
+                    {s.label === "Instagram" ? "Instagram · @vaskensalon" : s.label}
                   </a>
                 ))}
               </div>
