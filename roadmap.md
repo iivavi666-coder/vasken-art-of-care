@@ -1,5 +1,7 @@
 # Vasken Salon rebuild
 
+- [x] Recompose four product photos with silent, expensive-looking perspective and interesting depth; verified desktop/mobile and homepage
+
 - [x] Restore natural product colors and increase restrained true-red background accents; verified desktop/mobile and homepage
 
 - [x] Restore a photo-led Products opening section and mute product-photo colors; verified desktop/mobile
