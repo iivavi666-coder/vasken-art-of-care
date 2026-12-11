@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ArtMotion } from "@/components/site/ArtMotion";
+import { InstagramLink } from "@/components/site/InstagramLink";
 import {
   CONTACT_EMAIL,
   CONTACT_FORM_URL,
@@ -88,8 +89,11 @@ function ContactPage() {
             </ul>
             <div className="mt-12">
               <p className="eyebrow">Follow</p>
+              <div className="mt-6">
+                <InstagramLink />
+              </div>
               <div className="mt-6 flex flex-wrap gap-x-10 gap-y-5">
-                {SOCIAL_LINKS.map((s) => (
+                {SOCIAL_LINKS.filter((s) => s.label !== "Instagram").map((s) => (
                   <a
                     key={s.label}
                     href={s.url}
