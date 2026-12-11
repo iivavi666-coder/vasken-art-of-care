@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { salonStatus, GIFT_URL, POLICY_RULES, ARTISTS, PRODUCT_LINES, TREATMENT_SERVICES, CONTACT_EMAIL, CONTACT_FORM_URL, SOCIAL, SOCIAL_LINKS } from "./salon";
+import {
+  salonStatus,
+  GIFT_URL,
+  POLICY_RULES,
+  ARTISTS,
+  PRODUCT_LINES,
+  TREATMENT_SERVICES,
+  HAIR_SERVICES,
+  CONTACT_EMAIL,
+  CONTACT_FORM_URL,
+  SOCIAL,
+  SOCIAL_LINKS,
+} from "./salon";
 
 // Local Date constructor: (year, monthIndex, day, hour, minute). Nov 2026: 9 = Mon, 10 = Tue, 11 = Wed, 15 = Sun.
 describe("salon opening hours", () => {
@@ -25,12 +37,26 @@ describe("salon services and official links", () => {
     expect(CONTACT_FORM_URL).toBe("https://formsubmit.co/info@vaskendemirjian.com");
   });
   it.each([
-    ["Keratin Treatment", 350], ["Express Keratin Treatment", 150],
-    ["Chronologiste Treatment", 75], ["Kerastase Discipline Treatment", 150],
-    ["Fusio-Dose Treatment", 3], ["Kerastase Delux Treatment", 45],
-    ["Kerastase Masque", 30], ["Scalp Treatment", 85],
+    ["Keratin Treatment", 350],
+    ["Express Keratin Treatment", 150],
+    ["Chronologiste Treatment", 75],
+    ["Kérastase Discipline Treatment", 150],
+    ["Fusio-Dose Treatment", 3],
+    ["Kérastase Delux Treatment", 45],
+    ["Kérastase Masque", 30],
+    ["Scalp Treatment", 85],
   ])("preserves the official %s starting price", (name, price) => {
-    expect(TREATMENT_SERVICES.find(s => s.name === name)?.startingPrice).toBe(price);
+    expect(TREATMENT_SERVICES.find((s) => s.name === name)?.startingPrice).toBe(price);
+  });
+  it("lists Express Keratin once, with its $150 treatment price", () => {
+    const entries = [...HAIR_SERVICES, ...TREATMENT_SERVICES].filter((service) =>
+      /express keratin/i.test(service.name),
+    );
+    expect(entries).toHaveLength(1);
+    expect(entries[0]?.startingPrice).toBe(150);
+  });
+  it("links to the salon Instagram account", () => {
+    expect(SOCIAL.instagram).toBe("https://www.instagram.com/vaskensalon/");
   });
   it("uses the requested official gift ordering page", () => {
     expect(GIFT_URL).toBe("https://na0.meevo.com/EgiftApp/order?tenantId=103139");

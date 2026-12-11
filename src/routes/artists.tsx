@@ -56,9 +56,9 @@ function ArtistsPage() {
               <p className="eyebrow text-primary">Founder · Master Colorist</p>
               <h2 className="display-lg mt-6 text-cream">Vasken Demirjian</h2>
               <p className="prose-luxe mt-8 max-w-lg text-cream/80">
-                The first American awarded the L'Oréal Colour Specialist Degree. A former
-                antiquities dealer whose eye for color was shaped by travels across the world —
-                specialising in hair color and hair health.
+                The first American awarded the L'Oréal Color Specialist Degree. A former antiquities
+                dealer whose eye for color was shaped by travels across the world — specializing in
+                hair color and hair health.
               </p>
               <div className="mt-10 flex flex-wrap gap-6">
                 <BookButton label="Book with Vasken" />

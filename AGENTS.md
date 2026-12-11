@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project rules
+
 - Keep former account URLs as redirect-only routes to the public homepage, so old account links remain usable without reintroducing member screens.
 - Salon facts (hours, team, services, booking link) live only in `src/lib/salon.ts`; pages read from it so details change in one place.
 - Shared site chrome (header, footer, logo, reveal motion) lives in `src/components/site/`; all styling uses tokens/utilities in `src/styles.css`.
@@ -37,7 +40,7 @@ use the editor.
 - Original media pointers and shared salon-work imagery are centralized in `src/lib/salon-media.ts`; shared film and collection presentation lives in `src/components/site/` to keep all pages consistent.
 - Artist profiles use `artists_.$slug.tsx` as a separate detail route so they do not render inside the team index.
 - Gift purchases and consultation submissions use the salon’s official external services; do not collect sensitive client data in a nonfunctional local form.
-- Reuse VisitAndReviews on home and salon pages so location details and verbatim reviews stay consistent; preserve the existing Google Maps embed.
+- Reuse VisitAndReviews on home and salon pages with review selections from salon.ts; preserve verbatim review text and the existing Google Maps embed so each page can curate reviews without duplicating presentation.
 - Keep pointer-reactive photo motion in TouchPhoto and global CSS with reduced-motion support, so galleries and collections share the same interaction.
 - FilmPlayer uses native uploaded footage and a pure-black stage without decorative artwork, to avoid external embeds and keep film presentation consistent.
 - Keep decorative background artwork in ArtMotion and its animation in global CSS with reduced-motion support, so shared backgrounds stay consistent and separate from photography.

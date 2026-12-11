@@ -1,5 +1,6 @@
 export const BOOKING_URL =
   "https://na0.meevo.com/CustomerPortal/onlinebooking/booking/guestinfo?tenantId=103139&locationId=106065";
+export const ESTABLISHED_YEAR = 2008;
 export const PHONE_DISPLAY = "(914) 285-0800";
 export const PHONE_HREF = "tel:+19142850800";
 export const CONTACT_EMAIL = "info@vaskendemirjian.com";
@@ -82,7 +83,7 @@ export const PARTNERS = ["L'Oréal Professionnel", "Kérastase", "Oribe", "K18"]
 export const AWARDS = [
   { title: "Salon of the Year", by: "Salon Today Magazine" },
   { title: "Best Salon, North America", by: "NAHA / Professional Beauty Association" },
-  { title: "Colour Specialist Degree — First American", by: "L'Oréal, London" },
+  { title: "Color Specialist Degree — First American", by: "L'Oréal, London" },
   { title: "Vision of Color Award", by: "L'Oréal" },
   { title: "Rising Star in Retail", by: "Fashion Group International, 2012" },
 ];
@@ -167,11 +168,23 @@ export type Service = { name: string; note: string; startingPrice?: number };
 export const TREATMENT_SERVICES: Service[] = [
   { name: "Keratin Treatment", note: "Smoothing care for manageable hair.", startingPrice: 350 },
   { name: "Express Keratin Treatment", note: "A shorter smoothing treatment.", startingPrice: 150 },
-  { name: "Chronologiste Treatment", note: "Revitalizing care for hair and scalp.", startingPrice: 75 },
-  { name: "Kerastase Discipline Treatment", note: "Care for smoothness and control.", startingPrice: 150 },
-  { name: "Fusio-Dose Treatment", note: "Published price; please confirm with the front desk.", startingPrice: 3 },
-  { name: "Kerastase Delux Treatment", note: "Personalized nourishing care.", startingPrice: 45 },
-  { name: "Kerastase Masque", note: "Deeply nourishing conditioning.", startingPrice: 30 },
+  {
+    name: "Chronologiste Treatment",
+    note: "Revitalizing care for hair and scalp.",
+    startingPrice: 75,
+  },
+  {
+    name: "Kérastase Discipline Treatment",
+    note: "Care for smoothness and control.",
+    startingPrice: 150,
+  },
+  {
+    name: "Fusio-Dose Treatment",
+    note: "Published price; please confirm with the front desk.",
+    startingPrice: 3,
+  },
+  { name: "Kérastase Delux Treatment", note: "Personalized nourishing care.", startingPrice: 45 },
+  { name: "Kérastase Masque", note: "Deeply nourishing conditioning.", startingPrice: 30 },
   { name: "Scalp Treatment", note: "Targeted care for the scalp.", startingPrice: 85 },
 ];
 
@@ -233,10 +246,6 @@ export const HAIR_SERVICES: Service[] = [
     note: "Frizz dissolved into smooth, manageable, mirror-like shine.",
   },
   {
-    name: "Express Keratin",
-    note: "Smooth, glossy hair in a fraction of the time, with lasting results.",
-  },
-  {
     name: "Kérastase Rituals",
     note: "Nourishing, transformative treatments that reveal ultimate shine.",
   },
@@ -271,10 +280,13 @@ export const REVIEWS = [
   {
     quote:
       "Look no further- Vasken Salon is your one stop shop for color, cut, style, eyebrows, products and more. Vasken has lived and continues to study color all over the world, bringing new and cutting edge techniques and ideas back to his stylists and straight to the clients of Vasken Salon. The salon is located in City Center in White Plains NY, a prime location...",
-    name: "valerie constantino",
+    name: "Valerie Constantino",
     rating: 5,
   },
 ];
+
+/** Keep the supplied review intact on the salon page, but omit it from the homepage selection. */
+export const HOME_REVIEWS = REVIEWS.filter((review) => review.name !== "Lori Brescia");
 
 export const INSTAGRAM_FILMS = [
   { id: "C53heKTChc3", kind: "reel", title: "The Colorist" },

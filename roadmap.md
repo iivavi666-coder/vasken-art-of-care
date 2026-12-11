@@ -1,4 +1,7 @@
 # Vasken Salon rebuild
+
+- [x] Polish social handle, services, American spelling, reviewer names and homepage wording; retain 2008 supported by 2010 reporting and founder profile
+- [ ] Replace Lori with a genuine Google review — Google Maps exposes a limited view without review text; waiting for owner screenshot or exact review and name (Lori hidden on homepage)
 - [x] Repair contact submissions with verified FormSubmit responses and in-page feedback; real enquiry confirmed the pending-activation block
 - [x] Remove member login, signup, account navigation and recovery screens at owner request; redirect former account URLs to the public homepage
 - [x] Add router-derived public sitemap, artist profiles and robots.txt reference; verify search discovery

@@ -64,13 +64,13 @@ export function SiteFooter() {
               <div className="mt-4 flex flex-col gap-2.5">
                 {SOCIAL_LINKS.map((s) => (
                   <a
-                    key={s.label}
+                    key={s.label === "Instagram" ? "Instagram · @vaskensalon" : s.label}
                     href={s.url}
                     target="_blank"
                     rel="noreferrer"
                     className="link-luxe self-start hover:text-primary"
                   >
-                    {s.label}
+                    {s.label === "Instagram" ? "Instagram · @vaskensalon" : s.label}
                   </a>
                 ))}
               </div>
@@ -104,7 +104,9 @@ export function SiteFooter() {
             <Link to="/policies" className="eyebrow hover:text-cream">
               Policies
             </Link>
-            <Link to="/contact" className="eyebrow hover:text-cream">Contact</Link>
+            <Link to="/contact" className="eyebrow hover:text-cream">
+              Contact
+            </Link>
           </nav>
           <p className="eyebrow">
             © {new Date().getFullYear()} Vasken Salon · White Plains, New York

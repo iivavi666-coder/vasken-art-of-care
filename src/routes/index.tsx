@@ -21,7 +21,16 @@ import salonFilm from "@/assets/salon-slow.mp4.asset.json";
 import salonPoster from "@/assets/salon-film-poster.jpg.asset.json";
 import clientFilm from "@/assets/client-film.mp4.asset.json";
 import clientPoster from "@/assets/client-film-poster.jpg.asset.json";
-import { ARTISTS, AWARDS, PARTNERS, PHONE_DISPLAY, PHONE_HREF } from "@/lib/salon";
+import {
+  ARTISTS,
+  AWARDS,
+  ESTABLISHED_YEAR,
+  HOME_REVIEWS,
+  HAIR_SERVICES,
+  PARTNERS,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+} from "@/lib/salon";
 import { NEW_CLIENT_FILM } from "@/lib/salon-media";
 
 export const Route = createFileRoute("/")({
@@ -59,7 +68,7 @@ const TIERS = [
     link: "Explore color",
   },
   {
-    badge: "15",
+    badge: String(HAIR_SERVICES.length),
     badgeLabel: "Hair services",
     title: "Cut & Style",
     by: "by our master stylists",
@@ -122,7 +131,9 @@ function Home() {
             style={{ animationDelay: "1100ms" }}
           >
             <span className="eyebrow">12 City Place · White Plains, New York</span>
-            <span className="eyebrow hidden md:inline">Master Colorist · Est. 2008</span>
+            <span className="eyebrow hidden md:inline">
+              Master Colorist · Est. {ESTABLISHED_YEAR}
+            </span>
             <BookButton tone="solid" label="Book now" />
           </div>
         </div>
@@ -133,7 +144,7 @@ function Home() {
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <Reveal className="md:col-span-4">
             <p className="eyebrow text-primary">
-              Est. 2008
+              Est. {ESTABLISHED_YEAR}
               <br />
               White Plains, New York
             </p>
@@ -194,7 +205,7 @@ function Home() {
               {
                 n: "I",
                 t: "Fashion",
-                d: "Hair as the finishing line of how you dress, move and present yourself — current, considered, never generic. Recognised by Fashion Group International, not only by the hair world.",
+                d: "Hair as the finishing line of how you dress, move and present yourself — current, considered, never generic. Recognized by Fashion Group International, not only by the hair world.",
               },
               {
                 n: "II",
@@ -278,7 +289,7 @@ function Home() {
           <Reveal className="max-w-2xl">
             <p className="eyebrow text-cream">Conception to color</p>
             <p className="statement mt-8 text-cream">
-              A former antiquities dealer. The first American awarded L'Oréal's Colour Specialist
+              A former antiquities dealer. The first American awarded L'Oréal's Color Specialist
               Degree.
             </p>
             <Link to="/vasken" className="link-luxe mt-10 text-cream">
@@ -292,8 +303,8 @@ function Home() {
       <section className="bg-paper text-primary">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="display-lg max-w-3xl">Recognised by the industry's highest.</h2>
-            <p className="eyebrow">Honours & distinctions</p>
+            <h2 className="display-lg max-w-3xl">Recognized by the industry's highest.</h2>
+            <p className="eyebrow">Honors & distinctions</p>
           </Reveal>
           <ul className="mt-16 border-t border-primary/25">
             {AWARDS.map((a, i) => (
@@ -320,9 +331,10 @@ function Home() {
               <p className="eyebrow text-primary">The Salon</p>
               <h2 className="display-md mt-6 text-cream">A clean white sheet of paper.</h2>
               <p className="prose-luxe mt-8 text-cream/80">
-                The salon was built never to over-design. Thousands of tubular lampshades hang overhead,
-                softening sound into calm. Valentino-red linen drums glow above every station. White
-                Corian, Spanish porcelain — and nothing to distract from the work.
+                Thoughtfully designed so nothing distracts from the work. Thousands of tubular
+                lampshades hang overhead, softening sound into calm. Valentino-red linen drums glow
+                above every station. White Corian, Spanish porcelain — and nothing to distract from
+                the work.
               </p>
               <Link to="/salon" className="link-luxe mt-10 text-primary">
                 Visit the salon
@@ -418,7 +430,7 @@ function Home() {
       />
       <Collections compact />
       <FilmPlayer {...NEW_CLIENT_FILM} subtitle="The client · A color transformation" />
-      <VisitAndReviews />
+      <VisitAndReviews reviews={HOME_REVIEWS} />
       <section className="bg-paper text-ink">
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-3 md:px-10">
           <div>

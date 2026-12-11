@@ -12,7 +12,7 @@ import founderFilm from "@/assets/founder-film.mp4.asset.json";
 import founderPoster from "@/assets/founder-film-poster.jpg.asset.json";
 import additionalArt from "@/assets/founder-mineral-art.jpg.asset.json";
 import { NEW_FOUNDER_FILMS } from "@/lib/salon-media";
-import { AWARDS } from "@/lib/salon";
+import { AWARDS, ESTABLISHED_YEAR } from "@/lib/salon";
 
 export const Route = createFileRoute("/vasken")({
   staticData: { sitemap: true },
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/vasken")({
       {
         name: "description",
         content:
-          "Former London antiquities dealer and the first American awarded L'Oréal's Colour Specialist Degree. Meet Vasken Demirjian, founder of Vasken Salon.",
+          "Former London antiquities dealer and the first American awarded L'Oréal's Color Specialist Degree. Meet Vasken Demirjian, founder of Vasken Salon.",
       },
       { property: "og:title", content: "Vasken Demirjian — Master Colorist & Founder" },
       {
@@ -44,14 +44,14 @@ const TIMELINE = [
   },
   {
     year: "1991",
-    text: "Opens his own practice dealing Classical Greek and Roman antiquities, specialising in the early Bronze Age, between Geneva, London and New York.",
+    text: "Opens his own practice dealing Classical Greek and Roman antiquities, specializing in the early Bronze Age, between Geneva, London and New York.",
   },
   {
     year: "London",
-    text: "Trains in New York and London; becomes the first American awarded the L'Oréal Colour Specialist Degree — the PhD of hair — and the L'Oréal Vision of Color Award.",
+    text: "Trains in New York and London; becomes the first American awarded the L'Oréal Color Specialist Degree — the PhD of hair — and the L'Oréal Vision of Color Award.",
   },
   {
-    year: "2008",
+    year: String(ESTABLISHED_YEAR),
     text: "Opens his eponymous salon at 12 City Place, White Plains — a boutique built around a colorist's ideals.",
   },
   { year: "2012", text: "Named a Rising Star in Retail by Fashion Group International." },
@@ -137,7 +137,7 @@ function VaskenPage() {
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
             <Reveal>
-              <p className="eyebrow text-primary">A life in colour</p>
+              <p className="eyebrow text-primary">A life in color</p>
               <h2 className="display-md mt-6 text-cream">From bronze to balayage.</h2>
             </Reveal>
             <ol className="mt-12 border-t border-hairline">
@@ -164,7 +164,9 @@ function VaskenPage() {
         subtitle="The founder · In his own words"
       />
 
-      {NEW_FOUNDER_FILMS.map((film) => <FilmPlayer key={film.src} {...film} subtitle="Vasken · Original salon film" />)}
+      {NEW_FOUNDER_FILMS.map((film) => (
+        <FilmPlayer key={film.src} {...film} subtitle="Vasken · Original salon film" />
+      ))}
 
       <section className="bg-paper text-primary">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
