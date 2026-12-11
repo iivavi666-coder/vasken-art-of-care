@@ -1,5 +1,10 @@
 # Vasken Salon rebuild
 
+- [x] Restore a photo-led Products opening section and mute product-photo colors; verified desktop/mobile
+
+- [x] Soften shading on product packaging itself without removing recognizable labels
+- [x] Refine product photos with understated white tabletops, quiet-luxury styling, and very light shadows
+
 - [x] Soften gray shading in the new product photos while preserving packaging colors and labels
 - [x] Replace four product photos with plain white, subtle-red settings without marble; verify product page and homepage on desktop/mobile
 
