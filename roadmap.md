@@ -81,3 +81,7 @@
 - [x] Refine Services into cinematic reading chapters with supplied film backgrounds; verified readable prices, playback, pause, reduced motion and layouts at 1280/1021/390; 72 tests pass.
 
 - [x] Reformat Products films into darker cinematic backdrops with clean reading areas and unchanged photos; verified all four films, pause, reduced motion and layouts at 1280/1021/390.
+
+- [x] Match Products photo backgrounds to dark red/black/white; verified all brand images and opening, desktop/mobile playback and layout.
+
+- [x] Make Products animated brand lettering clearer and hair-film backgrounds quieter; verified 28% film opacity, lettering motion, pause and reduced motion at 1280/1334/1021/390.

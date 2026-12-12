@@ -4,6 +4,10 @@ import loreal from "@/assets/loreal-glass.webp.asset.json";
 import kerastase from "@/assets/kerastase-studio.webp.asset.json";
 import oribe from "@/assets/oribe-glass.webp.asset.json";
 import k18 from "@/assets/k18-glass.webp.asset.json";
+import darkLoreal from "@/assets/collection-loreal-dark.webp.asset.json";
+import darkKerastase from "@/assets/collection-kerastase-dark.webp.asset.json";
+import darkOribe from "@/assets/collection-oribe-dark.webp.asset.json";
+import darkK18 from "@/assets/collection-k18-dark.webp.asset.json";
 import { PRODUCT_LINES } from "@/lib/salon";
 import { Reveal } from "./Reveal";
 import { TouchPhoto } from "./TouchPhoto";
@@ -11,6 +15,7 @@ import { MediaBackdrop } from "./MediaBackdrop";
 import { EDITORIAL_FILMS, EDITORIAL_PHOTOS } from "@/lib/salon-media";
 
 const images = { loreal, kerastase, oribe, k18 };
+const cinemaImages = { loreal: darkLoreal, kerastase: darkKerastase, oribe: darkOribe, k18: darkK18 };
 const backgrounds = { loreal: EDITORIAL_FILMS.care, kerastase: EDITORIAL_FILMS.flow, oribe: EDITORIAL_FILMS.sculptural, k18: EDITORIAL_FILMS.waves };
 const number = (i: number) => String(i + 1).padStart(2, "0");
 const altFor = (name: string) =>
@@ -134,10 +139,10 @@ function CollectionIndex() {
               <Reveal variant="image" className={i % 2 === 1 ? "md:order-2" : ""}>
                 <TouchPhoto className="collection-photo overflow-hidden">
                   <img
-                      src={images[p.slug].url}
-                      alt={altFor(p.name)}
-                      width={1024}
-                      height={1024}
+                      src={cinemaImages[p.slug].url}
+                      alt={`${p.name} products with charcoal glass and restrained red highlights`}
+                      width={1254}
+                      height={1254}
                       loading="lazy"
                       className="product-motion aspect-square w-full object-cover"
                   />

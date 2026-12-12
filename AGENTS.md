@@ -53,4 +53,4 @@ use the editor.
 - Keep supplied editorial media separate from confirmed salon work in salon-media; place it only through MediaBackdrop behind existing sections, reusing MotionFilm for deferred, muted visibility-driven playback, pause and reduced motion so motion never competes with the opening image.
 - Services uses shared MediaBackdrop films in its reading chapters with protected text panels and scoped styling, so cinematic motion never obscures service details or prices.
 
-- Products uses scoped collection-cinema styles for wide dark film backdrops and white reading panels; keep the compact homepage collection unchanged.
+- Products uses scoped collection-cinema styles, dark-palette photo pointers, quieter films and high-contrast animated lettering; preserve original compact homepage photographs separately.
