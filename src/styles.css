@@ -554,6 +554,17 @@ main { transition: filter 600ms var(--ease-luxe); }
   -webkit-text-stroke: 1px color-mix(in srgb, var(--primary) 24%, transparent);
   animation: collection-editorial-drift 10s ease-in-out infinite alternate;
 }
+.collection-editorial[data-brand="ORIBE"]::before {
+  left: auto;
+  right: 3%;
+  top: calc(34% + var(--chapter-shift));
+  font-size: clamp(3.25rem, 8vw, 7rem);
+  animation-name: collection-oribe-from-right;
+}
+@keyframes collection-oribe-from-right {
+  from { transform: translate3d(12%, -0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--primary) 60%, transparent); }
+  to { transform: translate3d(-6%, 0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+}
 .collection-editorial::after {
   content: "";
   position: absolute;
@@ -599,6 +610,7 @@ main { transition: filter 600ms var(--ease-luxe); }
   .collection-editorial:hover .collection-chapter-number { transform: none; }
   .collection-rule { transform: none; }
   .collection-editorial::before,
+  .collection-editorial[data-brand="ORIBE"]::before,
   .collection-editorial::after { animation: none; }
 }
 
