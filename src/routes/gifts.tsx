@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import gift from "@/assets/gift-love.jpg";
+import gift from "@/assets/gift-refined.webp.asset.json";
 import { GIFT_URL, PHONE_HREF, PHONE_DISPLAY } from "@/lib/salon";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/gifts")({
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/gifts")({
     <>
       <section className="fresh-surface relative flex min-h-[88svh] items-end overflow-hidden">
         <img
-          src={gift}
+          src={gift.url}
           alt="A Vasken gift card with a red ribbon and white calla lily"
           width={1536}
           height={1024}
