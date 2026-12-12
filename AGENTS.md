@@ -53,4 +53,4 @@ use the editor.
 - Keep supplied editorial media separate from confirmed salon work in salon-media; place it only through MediaBackdrop behind existing sections, reusing MotionFilm for deferred, muted visibility-driven playback, pause and reduced motion so motion never competes with the opening image.
 - Services uses shared MediaBackdrop films in its reading chapters with protected text panels and scoped styling, so cinematic motion never obscures service details or prices.
 
-- Products uses the original fresh-surface white chapters with shared white-background product photos and collection-editorial motion; do not reintroduce the rejected dark cinematic layout.
+- Products uses the original fresh-surface white chapters with shared white-background product photos and collection-editorial motion; do not reintroduce the rejected dark cinematic layout. Use scoped CSS light motion with pause and reduced-motion support instead of hair videos, so Products does not change shared film presentation.

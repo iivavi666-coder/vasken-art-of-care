@@ -634,6 +634,34 @@ main { transition: filter 600ms var(--ease-luxe); }
 .collection-editorial.backdrop-surface::before, .collection-editorial.backdrop-surface::after { z-index: 1; }
 .collection-editorial.backdrop-surface > :not(.media-backdrop) { z-index: 2; }
 
+/* Products only: drifting neutral light, never hair footage or tinted imagery. */
+.collection-light-backdrop { --collection-light-gray: oklch(0.82 0 0); overflow: hidden; background: var(--paper); }
+.collection-light-backdrop > span {
+  position: absolute; inset: -35%; border-radius: 50%;
+  background: radial-gradient(ellipse at 30% 40%, color-mix(in srgb, var(--collection-light-gray) 28%, transparent), transparent 55%);
+  animation: collection-light-drift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.collection-light-backdrop > span + span {
+  background: radial-gradient(ellipse at 70% 65%, color-mix(in srgb, var(--collection-light-gray) 20%, transparent), transparent 48%);
+  animation-duration: 24s; animation-direction: alternate-reverse;
+}
+@keyframes collection-light-drift {
+  from { transform: translate3d(-8%, -4%, 0) rotate(-8deg); }
+  to { transform: translate3d(8%, 6%, 0) rotate(8deg); }
+}
+.collection-light-control {
+  display: block; margin-top: 1.5rem; min-height: 44px; padding: 0.6rem 0.8rem;
+  border: 1px solid currentColor; color: inherit; cursor: pointer;
+  font-family: var(--font-display); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.collection-light-control:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+.collection-light[data-motion-paused="true"] .collection-light-backdrop > span { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .collection-light-backdrop > span { animation: none; transform: none; }
+  .collection-light-control { display: none; }
+}
+
 /* Cinematic Services chapters: motion is visible, reading stays uninterrupted. */
 .service-chapter-nav { display: flex; justify-content: space-between; gap: 1.5rem; padding: 2rem max(1.5rem, calc((100vw - 1520px) / 2)); border-bottom: 1px solid var(--hairline); }
 .service-chapter-nav a { display: flex; align-items: center; gap: 1rem; font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 250ms; }

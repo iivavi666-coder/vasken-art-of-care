@@ -85,3 +85,5 @@
 - [x] Match Products photo backgrounds to dark red/black/white; verified all brand images and opening, desktop/mobile playback and layout.
 
 - [x] Make Products animated brand lettering clearer and hair-film backgrounds quieter; verified 28% film opacity, lettering motion, pause and reduced motion at 1280/1334/1021/390.
+
+- [x] Replace Products hair backgrounds with soft white-and-gray abstract light motion; verified all four chapters, pause/resume, reduced motion and desktop/phone layouts.
