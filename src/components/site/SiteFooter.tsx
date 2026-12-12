@@ -62,7 +62,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="border-b border-hairline py-12 md:py-16">
+        <div className="border-b border-hairline py-6">
           <SocialLinks />
         </div>
 

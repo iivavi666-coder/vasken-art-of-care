@@ -1,6 +1,6 @@
 # Current tasks
 
-- [x] Refine social links in the shared footer and Contact page; desktop, tablet and phone checks passed, original destinations retained, and all 71 tests passed.
+- [x] Replace oversized social cards with small icon-and-name links in the footer and Contact page; desktop, tablet and phone checks passed, with unchanged destinations and keyboard access.
 
 - [x] Clarify homepage local services and visit information; add matching HairSalon search details. Desktop and phone checks, independent review and 71 tests passed; publication is still needed.
 
