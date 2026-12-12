@@ -705,5 +705,5 @@ main { transition: filter 600ms var(--ease-luxe); }
 .service-chapter.backdrop-dark .media-backdrop-film > video { opacity: 0.12; }
 .service-chapter .service-reading-panel { background: color-mix(in srgb, var(--ink) 96%, transparent); border-top-color: var(--oxblood); }
 
-/* Shared neutral editorial grading keeps staff portraits visually coordinated. */
-.artist-portrait { filter: grayscale(1) contrast(0.94) brightness(0.96); }
+/* Gentle color grading coordinates staff portraits without removing natural color. */
+.artist-portrait { filter: saturate(0.92) contrast(0.96) brightness(0.98); }

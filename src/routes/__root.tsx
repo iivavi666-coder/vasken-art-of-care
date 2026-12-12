@@ -91,6 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Vasken Salon, the award-winning color and hair atelier of master colorist Vasken Demirjian at 12 City Place, White Plains, New York.",
       },
       { name: "author", content: "Vasken Salon" },
+      { name: "google-site-verification", content: "_wI_mTAZRYsrqt-2Ovi_FtcwYv6HCRpatZbyl9qwc3M" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
