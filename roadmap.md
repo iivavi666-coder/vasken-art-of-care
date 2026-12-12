@@ -1,5 +1,7 @@
 # Vasken Salon rebuild
 
+- [x] Refine Products brand typography, spacing and consistent lettering motion; verified desktop, phone and reduced motion.
+
 - [x] Restyle four brand photos with reference-led serum, cream and foam sculptures; verified Products at 1280/998/390 and homepage
 
 - [x] Elevate all four individual product photographs to match the premium opening image; verified Products at 1280/998/390 and shared homepage

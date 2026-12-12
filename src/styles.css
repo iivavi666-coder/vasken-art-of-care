@@ -526,11 +526,16 @@ main { transition: filter 600ms var(--ease-luxe); }
 }
 [data-visible="true"] .collection-rule { transform: scaleX(1); }
 /* Shared brand lettering and motion; product photography stays untouched. */
+.collection-chapters {
+  display: grid;
+  gap: clamp(4rem, 8vw, 8rem);
+}
 .collection-editorial {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(1rem, 3vw, 3rem);
+  gap: clamp(2rem, 4vw, 3.5rem);
   --chapter-shift: 0px;
 }
 .collection-editorial > * {
@@ -548,11 +553,11 @@ main { transition: filter 600ms var(--ease-luxe); }
   font-family: var(--font-display);
   font-size: clamp(5rem, 14vw, 13rem);
   line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.025em;
   white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: 1px color-mix(in srgb, var(--primary) 24%, transparent);
-  animation: collection-editorial-drift 10s ease-in-out infinite alternate;
+  animation: collection-editorial-drift 14s ease-in-out infinite alternate;
 }
 .collection-editorial[data-brand="ORIBE"]::before {
   left: auto;
@@ -561,8 +566,8 @@ main { transition: filter 600ms var(--ease-luxe); }
   animation-name: collection-oribe-from-right;
 }
 @keyframes collection-oribe-from-right {
-  from { transform: translate3d(12%, -0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--primary) 60%, transparent); }
-  to { transform: translate3d(-6%, 0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+  from { transform: translate3d(12%, -0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--primary) 38%, transparent); }
+  to { transform: translate3d(-6%, 0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--ink) 26%, transparent); }
 }
 .collection-editorial::after {
   content: "";
@@ -594,11 +599,34 @@ main { transition: filter 600ms var(--ease-luxe); }
 }
 .collection-editorial h2 {
   overflow-wrap: normal;
-  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: 0.015em;
+  margin-top: 1.25rem;
+  text-wrap: balance;
+}
+.collection-copy .collection-chapter-number {
+  font-size: clamp(3.25rem, 5vw, 4.5rem);
+}
+.collection-copy .collection-chip {
+  margin-top: 1.5rem;
+  font-size: 0.625rem;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+}
+.collection-copy .collection-rule {
+  margin-top: 1.75rem;
+}
+.collection-copy .prose-luxe {
+  margin-top: 1.75rem;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.8;
+  max-width: 36ch;
+  text-align: left;
 }
 @keyframes collection-editorial-drift {
-  from { transform: translate3d(-5%, -0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--primary) 30%, transparent); }
-  to { transform: translate3d(5%, 0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--ink) 20%, transparent); }
+  from { transform: translate3d(-5%, -0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--primary) 38%, transparent); }
+  to { transform: translate3d(5%, 0.5rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--ink) 26%, transparent); }
 }
 @keyframes collection-editorial-line {
   from { transform: translate3d(-8vw, 0, 0); }
@@ -641,7 +669,7 @@ main { transition: filter 600ms var(--ease-luxe); }
 .backdrop-dark .media-backdrop-film { background: transparent; }
 .backdrop-dark .media-backdrop-film > video { opacity: 0.1; }
 .backdrop-dark .motion-film-control { background: var(--ink); color: var(--paper); border-color: var(--hairline); }
-.collection-editorial.backdrop-surface { padding-bottom: 4.5rem; }
+.collection-editorial.backdrop-surface { padding-bottom: clamp(2rem, 4vw, 4rem); }
 .collection-editorial.backdrop-surface::before, .collection-editorial.backdrop-surface::after { z-index: 1; }
 .collection-editorial.backdrop-surface > :not(.media-backdrop) { z-index: 2; }
 

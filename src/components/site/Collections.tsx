@@ -121,13 +121,13 @@ function CollectionIndex() {
             ))}
           </ol>
         </nav>
-        <div className="min-w-0 space-y-24 md:space-y-36">
+        <div className="collection-chapters min-w-0">
           {PRODUCT_LINES.map((p, i) => (
             <article
               key={p.slug}
               id={p.slug}
               data-brand={p.name.toUpperCase()}
-              className="collection-editorial backdrop-surface grid scroll-mt-28 items-center gap-10 md:grid-cols-2 md:gap-16"
+              className="collection-editorial backdrop-surface grid scroll-mt-28 items-center md:grid-cols-2"
             >
               <Reveal variant="image" className={i % 2 === 1 ? "md:order-2" : ""}>
                 <TouchPhoto className="collection-photo overflow-hidden">
@@ -141,7 +141,7 @@ function CollectionIndex() {
                   />
                 </TouchPhoto>
               </Reveal>
-              <Reveal delay={150}>
+              <Reveal delay={150} className="collection-copy">
                 <p aria-hidden="true" className="collection-chapter-number font-serif leading-none text-primary">
                   {number(i)}
                 </p>
