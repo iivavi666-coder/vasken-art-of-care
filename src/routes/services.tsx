@@ -1,9 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import shampoo from "@/assets/salon-shampoo-ritual.jpg";
-import handsAsset from "@/assets/hands-original.jpeg.asset.json";
-const colorist = handsAsset.url;
-import combAsset from "@/assets/hair-golden.jpeg.asset.json";
-const comb = combAsset.url;
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
@@ -97,14 +93,6 @@ function ServicesPage() {
                   color — designed around your lifestyle, preferences and the health of your hair.
                 </p>
               </Reveal>
-              <Reveal variant="image" className="service-detail-photo mt-10 overflow-hidden">
-                <img
-                  src={colorist}
-                  alt="Vasken Demirjian’s hands applying hair color"
-                  loading="lazy"
-                  className="img-grade aspect-[16/9] w-full object-cover"
-                />
-              </Reveal>
             </div>
           </div>
           <div className="service-reading-panel md:col-span-8">
@@ -125,14 +113,6 @@ function ServicesPage() {
                   Beyond precision cuts and blowouts, we offer Brazilian Blowouts, keratin and
                   Kérastase treatments. Let our experts do the work.
                 </p>
-              </Reveal>
-              <Reveal variant="image" className="service-detail-photo mt-10 overflow-hidden">
-                <img
-                  src={comb}
-                  alt="Golden blonde waves from Vasken Salon"
-                  loading="lazy"
-                  className="img-grade aspect-[16/9] w-full object-cover"
-                />
               </Reveal>
             </div>
           </div>
