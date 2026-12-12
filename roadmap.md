@@ -1,5 +1,8 @@
 # Vasken Salon rebuild
 
+- [x] Make the salon room noticeably lighter with soft neutral tones and no L’Oréal additions; verified all shared views and homepage preload at desktop/phone widths, 72 tests pass.
+- [x] Discard the rejected L’Oréal photo additions; retain the original interior without new bottles or wall branding.
+
 - [x] Push all six salon images even deeper and darker, soften fine detail and simplify visible light detail; verified shared replacements and homepage preload at desktop/phone widths, all 72 tests pass.
 
 - [x] Regenerate six salon interior images with natural minimal detail; inspected all six and verified affected pages on desktop/phone, homepage preload and all 72 tests.

@@ -31,12 +31,12 @@ import brunetteEditorial from "@/assets/editorial-brunette.webp.asset.json";
 import hairDetailEditorial from "@/assets/editorial-hair-detail.webp.asset.json";
 import blackHairEditorial from "@/assets/editorial-black-hair.webp.asset.json";
 import wavesEditorial from "@/assets/editorial-waves.webp.asset.json";
-import interiorHero from "@/assets/salon-deep-hero.webp.asset.json";
-import interiorIsland from "@/assets/salon-deep-island.webp.asset.json";
-import interiorReception from "@/assets/salon-deep-reception.webp.asset.json";
-import interiorPendant from "@/assets/salon-deep-pendant.webp.asset.json";
-import interiorStation from "@/assets/salon-deep-station.webp.asset.json";
-import interiorShampoo from "@/assets/salon-deep-shampoo.webp.asset.json";
+import interiorHero from "@/assets/salon-lighter-hero.webp.asset.json";
+import interiorIsland from "@/assets/salon-lighter-island.webp.asset.json";
+import interiorReception from "@/assets/salon-lighter-reception.webp.asset.json";
+import interiorPendant from "@/assets/salon-lighter-pendant.webp.asset.json";
+import interiorStation from "@/assets/salon-lighter-station.webp.asset.json";
+import interiorShampoo from "@/assets/salon-lighter-shampoo.webp.asset.json";
 
 /** AI-refined interior references, not unedited documentary photographs. */
 export const SALON_INTERIOR = {
