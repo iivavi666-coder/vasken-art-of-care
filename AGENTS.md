@@ -53,6 +53,6 @@ use the editor.
 - Product chapters share `.collection-editorial` motion with lettering from `data-brand`, scroll-derived `--chapter-shift`, and reduced-motion support; styled product images use real supplied packaging references so all brands have one consistent presentation.
 - Scope Products typography and chapter spacing to collection classes; use shared lettering size, timing and stroke strength while preserving Oribe's right-origin motion, so brand treatments remain consistent without changing the homepage collection.
 - Keep supplied editorial media separate from confirmed salon work in salon-media; place it only through MediaBackdrop behind existing sections, reusing MotionFilm for deferred, muted visibility-driven playback, pause and reduced motion so motion never competes with the opening image.
-- Do not render the rejected editorial hair-video backgrounds on home or Services; keep original salon, founder and client films separate from decorative media.
+- Keep rejected editorial hair-video backgrounds absent except for the very faint fluid film in Services’ Color chapter; scope its opacity to #color and preserve shared playback controls.
 
 - Products uses the original fresh-surface white chapters with shared white-background product photos and collection-editorial motion; do not reintroduce the rejected dark cinematic layout. Keep Products chapter backgrounds pure white without hair films or abstract light layers; background-film opacity is scoped separately from main film players.

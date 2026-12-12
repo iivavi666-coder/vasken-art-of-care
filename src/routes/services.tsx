@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
-import { SALON_INTERIOR } from "@/lib/salon-media";
+import { MediaBackdrop } from "@/components/site/MediaBackdrop";
+import { EDITORIAL_FILMS, SALON_INTERIOR } from "@/lib/salon-media";
 import {
   COLOR_SERVICES,
   HAIR_SERVICES,
@@ -81,6 +82,7 @@ function ServicesPage() {
       </nav>
 
       <section id="color" aria-labelledby="color-heading" className="service-chapter bg-night backdrop-surface backdrop-dark">
+        <MediaBackdrop film={EDITORIAL_FILMS.flow} />
         <div className="service-chapter-layout mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
             <div className="md:sticky md:top-28">

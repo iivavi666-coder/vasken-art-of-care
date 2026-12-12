@@ -699,3 +699,6 @@ main { transition: filter 600ms var(--ease-luxe); }
   .service-reading-panel { padding: 1.5rem; }
   .service-chapter-layout { gap: 3rem; }
 }
+
+/* Color-only motion stays a faint texture beneath the reading layer. */
+#color.service-chapter .media-backdrop-film > video { opacity: 0.12; }
