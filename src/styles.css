@@ -558,7 +558,6 @@ main { transition: filter 600ms var(--ease-luxe); }
   left: auto;
   right: 3%;
   top: calc(34% + var(--chapter-shift));
-  font-size: clamp(3.25rem, 8vw, 7rem);
   animation-name: collection-oribe-from-right;
 }
 @keyframes collection-oribe-from-right {
