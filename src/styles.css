@@ -525,19 +525,20 @@ main { transition: filter 600ms var(--ease-luxe); }
   transition: transform 1.6s var(--ease-luxe) 300ms;
 }
 [data-visible="true"] .collection-rule { transform: scaleX(1); }
-/* Kérastase: original photography over a restrained animated editorial backdrop. */
-.kerastase-editorial {
+/* Shared brand lettering and motion; product photography stays untouched. */
+.collection-editorial {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(1rem, 3vw, 3rem);
 }
-.kerastase-editorial > * {
+.collection-editorial > * {
+  min-width: 0;
   position: relative;
   z-index: 1;
 }
-.kerastase-editorial::before {
-  content: "KÉRASTASE";
+.collection-editorial::before {
+  content: attr(data-brand);
   position: absolute;
   z-index: 0;
   top: 34%;
@@ -550,9 +551,9 @@ main { transition: filter 600ms var(--ease-luxe); }
   white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: 1px color-mix(in srgb, var(--primary) 24%, transparent);
-  animation: kerastase-editorial-drift 16s ease-in-out infinite alternate;
+  animation: collection-editorial-drift 16s ease-in-out infinite alternate;
 }
-.kerastase-editorial::after {
+.collection-editorial::after {
   content: "";
   position: absolute;
   z-index: 0;
@@ -563,26 +564,26 @@ main { transition: filter 600ms var(--ease-luxe); }
   pointer-events: none;
   background: var(--primary);
   opacity: 0.14;
-  animation: kerastase-editorial-line 12s ease-in-out infinite alternate;
+  animation: collection-editorial-line 12s ease-in-out infinite alternate;
 }
 .kerastase-originals,
 .kerastase-originals img {
   background: var(--paper);
 }
-.kerastase-editorial h2 {
-  overflow-wrap: normal;
+.collection-editorial h2 {
+  overflow-wrap: anywhere;
   font-size: clamp(2.25rem, 4vw, 4rem);
 }
-@keyframes kerastase-editorial-drift {
+@keyframes collection-editorial-drift {
   from { transform: translate3d(-3%, 0, 0); }
   to { transform: translate3d(3%, 0, 0); }
 }
-@keyframes kerastase-editorial-line {
+@keyframes collection-editorial-line {
   from { transform: translate3d(-8vw, 0, 0); }
   to { transform: translate3d(8vw, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .collection-rule { transform: none; }
-  .kerastase-editorial::before,
-  .kerastase-editorial::after { animation: none; }
+  .collection-editorial::before,
+  .collection-editorial::after { animation: none; }
 }
