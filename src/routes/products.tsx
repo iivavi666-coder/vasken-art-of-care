@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import kerastase from "@/assets/kerastase-perspective.webp.asset.json";
+import collectionOpening from "@/assets/collection-neutral-opening.webp.asset.json";
 import { Collections } from "@/components/site/Collections";
 export const Route = createFileRoute("/products")({
   staticData: { sitemap: true },
@@ -22,20 +22,20 @@ export const Route = createFileRoute("/products")({
   }),
   component: () => (
     <>
-      <section className="relative flex min-h-[88vh] items-end overflow-hidden bg-paper">
+      <section className="relative flex min-h-[75vh] items-end overflow-hidden bg-paper md:min-h-[min(88vh,900px)]">
           <img
-            src={kerastase.url}
-            alt="Kérastase collection in a minimal white studio setting"
-            width={1024}
+            src={collectionOpening.url}
+            alt="L’Oréal Professionnel, Kérastase, Oribe and K18 in a luxury white studio composition"
+            width={1536}
             height={1024}
             fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain pb-40 md:object-cover md:pb-0"
           />
-        <div className="veil absolute inset-0" />
+        <div className="veil absolute inset-0 hidden md:block" />
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 pt-40 md:px-10 md:pb-24">
-          <p className="eyebrow text-cream">Professional hair care</p>
-          <h1 className="display-lg mt-6 max-w-5xl text-cream">The Vasken collection</h1>
-          <div className="mt-12 h-px bg-cream/30" />
+          <p className="eyebrow text-ink md:text-cream">Professional hair care</p>
+          <h1 className="display-lg mt-6 max-w-5xl text-ink md:text-cream">The Vasken collection</h1>
+          <div className="mt-12 h-px bg-ink/30 md:bg-cream/30" />
         </div>
       </section>
       <Collections />

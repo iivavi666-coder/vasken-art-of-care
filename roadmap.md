@@ -1,5 +1,8 @@
 # Vasken Salon rebuild
 
+- [x] Push product photography to pronounced low-angle perspective and diagonal depth; verified collection and homepage on desktop/mobile
+- [x] Create a distinct luxury Products opening photograph featuring all four brands together, with neutral-colored bottles and sculptural polished perspective reflecting the owner’s $500 customer experience; verified desktop/mobile
+
 - [x] Recompose four product photos with silent, expensive-looking perspective and interesting depth; verified desktop/mobile and homepage
 
 - [x] Restore natural product colors and increase restrained true-red background accents; verified desktop/mobile and homepage
