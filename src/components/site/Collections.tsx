@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import loreal from "@/assets/loreal-premium.webp.asset.json";
-import kerastase from "@/assets/kerastase-premium.webp.asset.json";
-import oribe from "@/assets/oribe-premium.webp.asset.json";
-import k18 from "@/assets/k18-premium.webp.asset.json";
+import loreal from "@/assets/loreal-textures.webp.asset.json";
+import kerastase from "@/assets/kerastase-textures.webp.asset.json";
+import oribe from "@/assets/oribe-textures.webp.asset.json";
+import k18 from "@/assets/k18-textures.webp.asset.json";
 import { PRODUCT_LINES } from "@/lib/salon";
 import { Reveal } from "./Reveal";
 import { TouchPhoto } from "./TouchPhoto";
@@ -31,7 +31,7 @@ export function Collections({ compact = false }: { compact?: boolean }) {
               <TouchPhoto className="group overflow-hidden">
                 <img
                   src={images[p.slug].url}
-                  alt={`${p.name} product collection on a plain white background`}
+                  alt={`${p.name} product collection with sculptural serum and cream textures`}
                   width={1024}
                   height={1024}
                   loading="lazy"

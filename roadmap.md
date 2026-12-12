@@ -1,5 +1,7 @@
 # Vasken Salon rebuild
 
+- [x] Restyle four brand photos with reference-led serum, cream and foam sculptures; verified Products at 1280/998/390 and homepage
+
 - [x] Elevate all four individual product photographs to match the premium opening image; verified Products at 1280/998/390 and shared homepage
 
 - [x] Push product photography to pronounced low-angle perspective and diagonal depth; verified collection and homepage on desktop/mobile
