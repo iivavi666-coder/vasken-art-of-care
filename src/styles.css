@@ -636,10 +636,6 @@ main { transition: filter 600ms var(--ease-luxe); }
 
 /* Wide, dark editorial film backdrops; white product studies overlap the stage. */
 .collection-cinema { background: var(--cinema); color: var(--paper); }
-.collection-opening { background: var(--cinema); color: var(--paper); }
-.collection-opening-veil { background: linear-gradient(0deg, var(--cinema), color-mix(in srgb, var(--cinema) 85%, transparent), transparent); }
-.collection-opening-rule { background: color-mix(in srgb, var(--paper) 30%, transparent); }
-.collection-cinema-chapter .collection-photo { background: var(--cinema); border-color: color-mix(in srgb, var(--paper) 15%, transparent); }
 .collection-cinema .collection-index { background: var(--cinema); border-top: 1px solid var(--primary); backdrop-filter: none; }
 .collection-cinema-chapter { padding-top: clamp(8rem, 16vw, 12rem); border-top: 1px solid color-mix(in srgb, var(--paper) 20%, transparent); }
 .collection-cinema-chapter > .media-backdrop { bottom: auto; height: 70%; }
