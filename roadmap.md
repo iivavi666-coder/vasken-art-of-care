@@ -63,3 +63,9 @@
 - [x] Verify all pages, films, booking links and mobile layout; commit
 - [x] Restore previously crafted Vasken Salon logo rather than the red official image
 - [x] Redirect old site addresses, repair First Visit and treatment price links, point sitemap/robots to www.vaskensalon.com (publish needed to go live; owner confirmed First Visit opens the Contact page)
+- [x] Products: red/white/black-only photos (no orange) and Hair Mag-style numbered index layout with scroll motion
+- [x] Products photos: only real existing bottles in original colors; red/white limited to foam and gel
+- [x] Product photo textures: one reference-style texture per photo (no foam+gel mix), red or white only
+- [x] Brand photos: three real products each
+- [x] Brand photos: playful rich perspective like reference, three real neutral-colored products, no yellow
+- [x] All brand photos share the Absolut Repair Molecular glassy-lobe texture

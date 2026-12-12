@@ -485,3 +485,46 @@ main { transition: filter 600ms var(--ease-luxe); }
     font-size: 2rem;
   }
 }
+
+/* Products page: numbered index that follows the scroll */
+.collection-index {
+  background: color-mix(in oklab, var(--ink) 88%, transparent);
+  color: var(--paper);
+  padding: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+.collection-index-link {
+  opacity: 0.45;
+  transition: opacity 500ms var(--ease-luxe), transform 500ms var(--ease-luxe);
+}
+.collection-index-link:hover,
+.collection-index-link:focus-visible,
+.collection-index-link[data-active="true"] {
+  opacity: 1;
+}
+.collection-index-number {
+  font-size: 1.5rem;
+  transition: font-size 500ms var(--ease-luxe), color 500ms var(--ease-luxe);
+}
+.collection-index-link[data-active="true"] .collection-index-number {
+  font-size: 2.75rem;
+  color: var(--primary);
+}
+.collection-chapter-number { font-size: 4.5rem; }
+.collection-chip {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.collection-rule {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease-luxe) 300ms;
+}
+[data-visible="true"] .collection-rule { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .collection-rule { transform: none; }
+}
