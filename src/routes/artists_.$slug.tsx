@@ -42,7 +42,7 @@ function ArtistPage() {
             <img
               src={portrait}
               alt={`${a.name}, ${a.role} at Vasken Salon`}
-              className="aspect-[4/5] w-full object-cover"
+              className="artist-portrait aspect-[4/5] w-full object-cover"
             />
           ) : (
             <div className="flex aspect-[4/5] items-center justify-center border border-hairline">

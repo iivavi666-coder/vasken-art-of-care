@@ -56,3 +56,5 @@ use the editor.
 - Services uses faint films in all three reading chapters on blackened true-red backgrounds; scope film visibility to service chapters and preserve controls, leaving other pages without editorial hair backgrounds.
 
 - Products uses the original fresh-surface white chapters with shared white-background product photos and collection-editorial motion; do not reintroduce the rejected dark cinematic layout. Keep Products chapter backgrounds pure white without hair films or abstract light layers; background-film opacity is scoped separately from main film players.
+
+- Apply the shared artist-portrait grading to team cards and staff profiles so portrait tones stay consistent without altering original source photographs.

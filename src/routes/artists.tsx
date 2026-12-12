@@ -49,7 +49,7 @@ function ArtistsPage() {
               src={vaskenAsset.url}
               alt="Vasken Demirjian at work"
               loading="lazy"
-              className="aspect-[4/5] w-full object-cover object-[55%_center] [filter:grayscale(0.3)_contrast(1.05)_brightness(0.85)_sepia(0.12)]"
+              className="aspect-[4/5] w-full object-cover object-[55%_center] artist-portrait"
             />
           </Reveal>
           <div className="flex flex-col justify-end bg-artist-glass p-8 md:col-span-6 md:col-start-7">
@@ -88,7 +88,7 @@ function ArtistsPage() {
                       src={ARTIST_PORTRAITS[a.slug]}
                       alt={`${a.name} at Vasken Salon`}
                       loading="lazy"
-                      className="mb-8 aspect-[4/5] w-full object-cover"
+                      className="artist-portrait mb-8 aspect-[4/5] w-full object-cover"
                     />
                   </Link>
                 )}

@@ -1,5 +1,7 @@
 # Vasken Salon rebuild
 
+- [x] Harmonize worker portrait colors with soft neutral monochrome across team cards and individual profiles; verified desktop/phone.
+
 - [x] Darken Services chapter backgrounds and extend faint films across all three chapters; verified desktop/phone film sources, opacity, background colors and pause controls.
 
 - [x] Remove recently supplied editorial hair-video backgrounds everywhere; original films preserved and home/services verified on desktop and phone.
