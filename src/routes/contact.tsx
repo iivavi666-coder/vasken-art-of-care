@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ArtMotion } from "@/components/site/ArtMotion";
+import { SocialLinks } from "@/components/site/SocialLinks";
 import {
   CONTACT_EMAIL,
   CONTACT_FORM_URL,
@@ -14,7 +15,6 @@ import {
   ADDRESS_LINE_2,
   HOURS_DISPLAY,
   MAPS_URL,
-  SOCIAL_LINKS,
 } from "@/lib/salon";
 import { contactSchema } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact-submit";
@@ -87,20 +87,7 @@ function ContactPage() {
               ))}
             </ul>
             <div className="mt-12">
-              <p className="eyebrow">Follow</p>
-              <div className="mt-6 flex flex-wrap gap-x-10 gap-y-5">
-                {SOCIAL_LINKS.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-luxe hover:text-primary"
-                  >
-                    {s.label}
-                  </a>
-                ))}
-              </div>
+              <SocialLinks compact />
             </div>
           </div>
           <form

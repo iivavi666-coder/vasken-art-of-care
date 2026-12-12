@@ -7,10 +7,10 @@ import {
   PARKING,
   PHONE_DISPLAY,
   PHONE_HREF,
-  SOCIAL_LINKS,
 } from "@/lib/salon";
 import { BookButton } from "./BookButton";
 import { Logo } from "./Logo";
+import { SocialLinks } from "./SocialLinks";
 
 export function SiteFooter() {
   return (
@@ -59,23 +59,11 @@ export function SiteFooter() {
                 <li key={p}>{p}</li>
               ))}
             </ul>
-            <div className="mt-10">
-              <p className="eyebrow text-cream-dim">Follow</p>
-              <div className="mt-4 flex flex-col gap-2.5">
-                {SOCIAL_LINKS.map((s) => (
-                  <a
-                    key={s.label === "Instagram" ? "Instagram · @vaskensalon" : s.label}
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-luxe self-start hover:text-primary"
-                  >
-                    {s.label === "Instagram" ? "Instagram · @vaskensalon" : s.label}
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
+        </div>
+
+        <div className="border-b border-hairline py-12 md:py-16">
+          <SocialLinks />
         </div>
 
         <div className="flex flex-col gap-4 py-8 text-cream-dim md:flex-row md:items-center md:justify-between">

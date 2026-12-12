@@ -61,3 +61,4 @@ use the editor.
 - Keep social titles and descriptions on content routes, not the root layout, so shared links describe the specific page without inherited generic copy.
 - Give each public content page one visible descriptive h1; keep decorative brand lettering separate so the page subject stays clear without losing editorial presentation.
 - Generate homepage HairSalon JSON-LD in salon-seo from shared salon address, phone and hours; keep it on the homepage to avoid duplicating business entities across routes.
+- Render social account lists through SocialLinks in the footer and Contact page, reading URLs from salon.ts so both presentations stay aligned.

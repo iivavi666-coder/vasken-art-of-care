@@ -128,6 +128,95 @@
   }
 }
 
+/* ---------- Social links ---------- */
+.social-links-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.social-links-caption {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  opacity: 0.75;
+}
+.social-links-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.social-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  min-height: 9rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+  transition: border-color 250ms ease, background-color 250ms ease;
+}
+.social-link-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+.social-link-arrow {
+  justify-self: end;
+  transition: transform 250ms var(--ease-luxe);
+}
+.social-link-copy {
+  grid-column: 1 / -1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.social-link-name {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.social-link-detail {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  opacity: 0.75;
+}
+.social-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.social-link:focus-visible,
+.social-link:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+}
+.social-link:focus-visible .social-link-arrow,
+.social-link:hover .social-link-arrow {
+  transform: translate(2px, -2px);
+}
+@media (min-width: 1024px) {
+  .social-links:not(.social-links--compact) .social-links-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-link, .social-link-arrow { transition: none; }
+  .social-link:hover .social-link-arrow,
+  .social-link:focus-visible .social-link-arrow { transform: none; }
+}
+
 /* ---------- Typography ---------- */
 @utility font-wide {
   font-family: var(--font-display);
