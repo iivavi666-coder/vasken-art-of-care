@@ -65,7 +65,7 @@ function VaskenPage() {
         <img
           src={vaskenAsset.url}
           alt="Vasken Demirjian cutting a client's hair in his salon"
-          className="animate-kenburns absolute inset-0 h-full w-full object-cover object-[60%_30%] [filter:grayscale(0.35)_contrast(1.08)_brightness(0.7)_sepia(0.15)]"
+          className="animate-kenburns absolute inset-0 h-full w-full object-cover object-[60%_30%] artist-portrait"
         />
         <div className="veil absolute inset-0" />
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 md:px-10 md:pb-24">
