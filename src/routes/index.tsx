@@ -15,6 +15,8 @@ import { HeroFilm } from "@/components/site/HeroFilm";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
 import { Collections } from "@/components/site/Collections";
 import { SalonWork } from "@/components/site/SalonWork";
+import { MediaBackdrop } from "@/components/site/MediaBackdrop";
+import { EDITORIAL_FILMS, EDITORIAL_PHOTOS } from "@/lib/salon-media";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 import { ArtMotion } from "@/components/site/ArtMotion";
 import salonFilm from "@/assets/salon-slow.mp4.asset.json";
@@ -141,7 +143,8 @@ function Home() {
       </section>
 
       {/* INTRO */}
-      <section className="fresh-surface relative">
+      <section className="fresh-surface backdrop-surface">
+        <MediaBackdrop photo={EDITORIAL_PHOTOS[0]} />
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <Reveal className="md:col-span-4">
             <p className="eyebrow text-primary">
@@ -372,7 +375,8 @@ function Home() {
       </section>
 
       {/* ARTISTS */}
-      <section className="bg-background">
+      <section className="bg-background backdrop-surface backdrop-dark">
+        <MediaBackdrop film={EDITORIAL_FILMS.styling} />
         <div className="mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-36">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>

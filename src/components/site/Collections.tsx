@@ -7,8 +7,11 @@ import k18 from "@/assets/k18-glass.webp.asset.json";
 import { PRODUCT_LINES } from "@/lib/salon";
 import { Reveal } from "./Reveal";
 import { TouchPhoto } from "./TouchPhoto";
+import { MediaBackdrop } from "./MediaBackdrop";
+import { EDITORIAL_FILMS, EDITORIAL_PHOTOS } from "@/lib/salon-media";
 
 const images = { loreal, kerastase, oribe, k18 };
+const backgrounds = { loreal: EDITORIAL_FILMS.care, kerastase: EDITORIAL_FILMS.flow, oribe: EDITORIAL_FILMS.sculptural, k18: EDITORIAL_FILMS.waves };
 const number = (i: number) => String(i + 1).padStart(2, "0");
 const altFor = (name: string) =>
   name === "Kérastase"
@@ -22,7 +25,8 @@ export function Collections({ compact = false }: { compact?: boolean }) {
 /** Homepage summary: four brands in a simple grid. */
 function CollectionGrid() {
   return (
-    <section className="fresh-surface">
+    <section className="fresh-surface backdrop-surface">
+      <MediaBackdrop photo={EDITORIAL_PHOTOS[3]} />
       <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -124,8 +128,9 @@ function CollectionIndex() {
               key={p.slug}
               id={p.slug}
               data-brand={p.name.toUpperCase()}
-              className="collection-editorial grid scroll-mt-28 items-center gap-10 md:grid-cols-2 md:gap-16"
+              className="collection-editorial backdrop-surface grid scroll-mt-28 items-center gap-10 md:grid-cols-2 md:gap-16"
             >
+              <MediaBackdrop film={backgrounds[p.slug]} />
               <Reveal variant="image" className={i % 2 === 1 ? "md:order-2" : ""}>
                 <TouchPhoto className="collection-photo overflow-hidden">
                   <img

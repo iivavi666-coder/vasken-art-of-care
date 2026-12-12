@@ -7,6 +7,8 @@ const comb = combAsset.url;
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
+import { MediaBackdrop } from "@/components/site/MediaBackdrop";
+import { EDITORIAL_PHOTOS } from "@/lib/salon-media";
 import {
   COLOR_SERVICES,
   HAIR_SERVICES,
@@ -132,7 +134,8 @@ function ServicesPage() {
         </div>
       </section>
 
-      <section className="fresh-surface">
+      <section className="fresh-surface backdrop-surface">
+        <MediaBackdrop photo={EDITORIAL_PHOTOS[2]} />
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
           <p className="eyebrow text-primary">III — Hair Treatments</p>
           <h2 className="display-md mt-6 mb-12">Treatment & ritual.</h2>

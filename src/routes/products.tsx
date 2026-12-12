@@ -38,7 +38,7 @@ export const Route = createFileRoute("/products")({
           <div className="mt-12 h-px bg-ink/30" />
         </div>
       </section>
-      <Collections />
+       <Collections />
       <div className="bg-paper px-6 py-16 text-center text-ink">
         <p className="font-serif text-2xl">
           Your stylist will prescribe the right care for your hair. Available at the salon.

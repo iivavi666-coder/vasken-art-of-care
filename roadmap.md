@@ -75,3 +75,5 @@
 - [x] Add a Hair Mag-inspired animated background to the Kérastase section; verified reduced-motion support
 
 - [x] Add richer collection motion and create one Kérastase photo from the supplied real-product references, matching the other brands; verified desktop/mobile, hover and reduced motion
+
+- [x] Use all five uploaded films and four images only as extra backgrounds inside existing sections; removed Hair in motion galleries and standalone Products film section; verified playback, pause, reduced motion and layouts at 1280/1021/390

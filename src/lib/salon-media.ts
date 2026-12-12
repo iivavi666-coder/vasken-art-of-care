@@ -17,6 +17,35 @@ import confidence from "@/assets/founder-confidence.mp4.asset.json";
 import confidencePoster from "@/assets/founder-confidence-poster.jpg.asset.json";
 import technique from "@/assets/founder-color-technique.mp4.asset.json";
 import techniquePoster from "@/assets/founder-color-technique-poster.jpg.asset.json";
+import hairFlow from "@/assets/hair-flow.mp4.asset.json";
+import hairFlowPoster from "@/assets/hair-flow-poster.webp.asset.json";
+import glossyWaves from "@/assets/glossy-waves.mp4.asset.json";
+import glossyWavesPoster from "@/assets/glossy-waves-poster.webp.asset.json";
+import careMotion from "@/assets/care-in-motion.mp4.asset.json";
+import careMotionPoster from "@/assets/care-in-motion-poster.webp.asset.json";
+import sculptural from "@/assets/sculptural-hair.mp4.asset.json";
+import sculpturalPoster from "@/assets/sculptural-hair-poster.webp.asset.json";
+import styling from "@/assets/styling-ritual.mp4.asset.json";
+import stylingPoster from "@/assets/styling-ritual-poster.webp.asset.json";
+import brunetteEditorial from "@/assets/editorial-brunette.webp.asset.json";
+import hairDetailEditorial from "@/assets/editorial-hair-detail.webp.asset.json";
+import blackHairEditorial from "@/assets/editorial-black-hair.webp.asset.json";
+import wavesEditorial from "@/assets/editorial-waves.webp.asset.json";
+
+/** Supplied editorial references, intentionally separate from confirmed salon work. */
+export const EDITORIAL_FILMS = {
+  flow: { src: hairFlow.url, poster: hairFlowPoster.url, title: "Fluid movement" },
+  waves: { src: glossyWaves.url, poster: glossyWavesPoster.url, title: "The shape of shine" },
+  care: { src: careMotion.url, poster: careMotionPoster.url, title: "Care in motion" },
+  sculptural: { src: sculptural.url, poster: sculpturalPoster.url, title: "Sculptural movement" },
+  styling: { src: styling.url, poster: stylingPoster.url, title: "The styling ritual" },
+};
+export const EDITORIAL_PHOTOS = [
+  { src: brunetteEditorial.url, alt: "Editorial study of smooth brunette hair" },
+  { src: hairDetailEditorial.url, alt: "Editorial close-up of flowing brunette hair" },
+  { src: blackHairEditorial.url, alt: "Editorial study of sculptural black hair" },
+  { src: wavesEditorial.url, alt: "Editorial close-up of glossy dark waves" },
+] as const;
 export const NEW_CLIENT_FILM = { src: fiery.url, poster: fieryPoster.url, title: "From blonde to fiery red" };
 export const NEW_FOUNDER_FILMS = [
   { src: confidence.url, poster: confidencePoster.url, title: "Confidence, at the chair" },

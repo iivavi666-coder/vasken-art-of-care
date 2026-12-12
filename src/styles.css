@@ -601,3 +601,35 @@ main { transition: filter 600ms var(--ease-luxe); }
   .collection-editorial::before,
   .collection-editorial::after { animation: none; }
 }
+
+/* Supplied editorial films: black cinematic stages, original colors, restrained controls. */
+.motion-film { position: relative; isolation: isolate; overflow: hidden; background: var(--cinema); color: var(--paper); }
+.motion-film > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.motion-film-control {
+  position: absolute; bottom: 1rem; right: 1rem; z-index: 20;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: color-mix(in srgb, var(--cinema) 75%, transparent);
+  color: var(--paper); border: 1px solid color-mix(in srgb, var(--paper) 45%, transparent);
+  min-height: 44px; padding: 0.65rem 0.9rem;
+  font-family: var(--font-display); font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer;
+}
+.motion-film-control:hover { background: var(--cinema); }
+.motion-film-control:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+.backdrop-surface { position: relative; isolation: isolate; overflow: hidden; }
+.backdrop-surface > :not(.media-backdrop) { position: relative; z-index: 1; }
+.backdrop-surface > .media-backdrop { position: absolute; inset: 0; z-index: auto; min-width: 0; pointer-events: none; }
+.media-backdrop-film { position: absolute; inset: 0; isolation: auto; overflow: visible; background: transparent; }
+.media-backdrop-film > video { z-index: 0; opacity: 0.12; object-position: center; }
+.media-backdrop-photo { width: 100%; height: 100%; object-fit: cover; opacity: 0.08; }
+.media-backdrop-film .motion-film-control {
+  pointer-events: auto; bottom: 0.5rem; right: 0.5rem;
+  background: var(--paper); color: var(--ink); border-color: var(--ink);
+}
+.media-backdrop-film .motion-film-control:focus-visible { outline-color: var(--primary); }
+.backdrop-dark .media-backdrop-film { background: transparent; }
+.backdrop-dark .media-backdrop-film > video { opacity: 0.2; }
+.backdrop-dark .motion-film-control { background: var(--ink); color: var(--paper); border-color: var(--hairline); }
+.collection-editorial.backdrop-surface { padding-bottom: 4.5rem; }
+.collection-editorial.backdrop-surface::before, .collection-editorial.backdrop-surface::after { z-index: 1; }
+.collection-editorial.backdrop-surface > :not(.media-backdrop) { z-index: 2; }
