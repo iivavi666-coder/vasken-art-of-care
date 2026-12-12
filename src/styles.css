@@ -634,30 +634,6 @@ main { transition: filter 600ms var(--ease-luxe); }
 .collection-editorial.backdrop-surface::before, .collection-editorial.backdrop-surface::after { z-index: 1; }
 .collection-editorial.backdrop-surface > :not(.media-backdrop) { z-index: 2; }
 
-/* Wide, dark editorial film backdrops; white product studies overlap the stage. */
-.collection-cinema { background: var(--cinema); color: var(--paper); }
-.collection-cinema .collection-index { background: var(--cinema); border-top: 1px solid var(--primary); backdrop-filter: none; }
-.collection-cinema-chapter { padding-top: clamp(8rem, 16vw, 12rem); border-top: 1px solid color-mix(in srgb, var(--paper) 20%, transparent); }
-.collection-cinema-chapter > .media-backdrop { bottom: auto; height: 70%; }
-.collection-cinema-chapter .media-backdrop-film > video { opacity: 0.28; object-position: center 40%; }
-.collection-cinema-chapter .media-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--cinema) 25%, transparent), color-mix(in srgb, var(--cinema) 10%, transparent) 45%, var(--cinema)); }
-.collection-cinema-chapter .motion-film-control { top: 1rem; bottom: auto; right: 1rem; }
-.collection-cinema-chapter .collection-reading { padding: clamp(1.5rem, 3vw, 3rem); }
-.collection-cinema-chapter::before { top: 1.25rem; font-size: clamp(2rem, 5.8vw, 6rem); left: 3%; letter-spacing: 0.015em; -webkit-text-stroke-width: 1.5px; animation-name: collection-cinema-lettering; }
-.collection-cinema-chapter[data-brand="L’ORÉAL PROFESSIONNEL"]::before { font-size: clamp(1.4rem, 3.5vw, 3.75rem); }
-@keyframes collection-cinema-lettering {
-  from { transform: translate3d(-1%, 0, 0); -webkit-text-stroke-color: var(--primary); }
-  to { transform: translate3d(1%, 0.35rem, 0); -webkit-text-stroke-color: color-mix(in srgb, var(--paper) 75%, transparent); }
-}
-.collection-cinema-chapter::after { opacity: 0.35; }
-@media (max-width: 767px) {
-  .collection-cinema-chapter { padding-top: 9rem; }
-  .collection-cinema-chapter[data-brand="L’ORÉAL PROFESSIONNEL"]::before { font-size: 1rem; }
-  .collection-cinema-chapter .motion-film-control { top: 4rem; }
-  .collection-cinema-chapter > .media-backdrop { height: 55%; }
-  .collection-cinema-chapter .collection-reading { margin-top: -1rem; }
-}
-
 /* Cinematic Services chapters: motion is visible, reading stays uninterrupted. */
 .service-chapter-nav { display: flex; justify-content: space-between; gap: 1.5rem; padding: 2rem max(1.5rem, calc((100vw - 1520px) / 2)); border-bottom: 1px solid var(--hairline); }
 .service-chapter-nav a { display: flex; align-items: center; gap: 1rem; font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 250ms; }
