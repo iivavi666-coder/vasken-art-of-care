@@ -640,10 +640,10 @@ main { transition: filter 600ms var(--ease-luxe); }
 .service-chapter-nav a:hover { color: var(--primary); }
 .service-chapter-nav span { color: var(--primary); }
 .service-chapter { scroll-margin-top: 6rem; border-bottom: 1px solid var(--hairline); }
-.service-chapter .media-backdrop-film > video { opacity: 0.6; object-position: 20% center; }
-.service-chapter .media-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 65%, transparent), color-mix(in srgb, var(--ink) 25%, transparent) 38%, var(--ink) 76%); }
-.service-chapter-light .media-backdrop-film > video { opacity: 0.4; }
-.service-chapter-light .media-backdrop::after { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 80%, transparent), color-mix(in srgb, var(--paper) 55%, transparent) 38%, var(--paper) 76%); }
+.service-chapter .media-backdrop-film > video { opacity: 0.75; object-position: 20% center; }
+.service-chapter .media-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent), color-mix(in srgb, var(--ink) 20%, transparent) 38%, var(--ink) 76%); }
+.service-chapter-light .media-backdrop-film > video { opacity: 0.55; }
+.service-chapter-light .media-backdrop::after { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 70%, transparent), color-mix(in srgb, var(--paper) 45%, transparent) 38%, var(--paper) 76%); }
 .service-chapter .motion-film-control { top: 1.25rem; bottom: auto; right: 1.5rem; z-index: 25; }
 .service-chapter-layout { align-items: start; }
 .service-chapter-title { font-size: clamp(2.25rem, 3.2vw, 3.8rem); overflow-wrap: normal; }
@@ -655,8 +655,8 @@ main { transition: filter 600ms var(--ease-luxe); }
 .service-detail-photo { max-width: 280px; border: 1px solid var(--hairline); }
 @media (max-width: 767px) {
   .service-chapter-nav { flex-direction: column; gap: 1.25rem; }
-  .service-chapter .media-backdrop::after { background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 60%, transparent), var(--ink) 650px); }
-  .service-chapter-light .media-backdrop::after { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 82%, transparent), var(--paper) 650px); }
+  .service-chapter .media-backdrop::after { background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 50%, transparent), var(--ink) 650px); }
+  .service-chapter-light .media-backdrop::after { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 72%, transparent), var(--paper) 650px); }
   .service-reading-panel { padding: 1.5rem; }
   .service-chapter-layout { gap: 3rem; }
 }
