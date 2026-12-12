@@ -28,10 +28,12 @@ export const Route = createFileRoute("/consultation")({
     <>
       <PageHero
         eyebrow="New client consultation — Hair"
-        title="It begins with you."
+        title="Your first hair consultation."
         image={blonde.url}
         alt="A real Vasken Salon client's long blonde hair"
-      />
+      >
+        <p className="text-lg text-cream/85">It begins with you.</p>
+      </PageHero>
       <section className="fresh-surface">
         <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-24 md:grid-cols-2 md:px-10">
           <h2 className="display-md text-primary">{CONSULTATION.title}</h2>

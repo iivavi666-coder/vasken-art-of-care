@@ -32,8 +32,8 @@ export const Route = createFileRoute("/gifts")({
           className="absolute inset-0 h-full w-full object-cover object-[65%_center] md:object-center"
         />
         <div className="relative mx-auto w-full max-w-[1600px] bg-paper/95 px-6 py-10 md:bg-transparent md:px-10 md:pb-20 md:pt-0">
-          <p className="eyebrow text-primary">For someone you love</p>
-          <h1 className="display-lg mt-6">Give Vasken.</h1>
+          <p className="eyebrow text-primary">Give Vasken · For someone you love</p>
+          <h1 className="display-lg mt-6">Vasken Salon gift cards.</h1>
           <p className="mt-8 max-w-xl font-serif text-2xl">
             For the women you love. A moment entirely hers.
           </p>

@@ -75,13 +75,13 @@ function VaskenPage() {
             style={{ animationDelay: "150ms" }}
           >
             Vasken
-          </h1>
-          <p
-            className="font-wide animate-rise mt-2 text-lg text-cream/80 md:text-2xl"
+          <span
+            className="font-wide animate-rise mt-2 block text-lg text-cream/80 md:text-2xl"
             style={{ animationDelay: "250ms" }}
           >
             Demirjian
-          </p>
+          </span>
+          </h1>
           <div className="animate-line mt-12 h-px bg-cream/30" />
         </div>
       </section>

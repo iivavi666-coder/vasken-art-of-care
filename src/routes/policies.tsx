@@ -28,7 +28,7 @@ export const Route = createFileRoute("/policies")({
     <>
       <PageHero
         eyebrow="Before your visit"
-        title="Salon policies."
+        title="Vasken Salon appointment policies."
         image={station}
         alt="Vasken Salon styling station"
       />

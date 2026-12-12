@@ -52,10 +52,12 @@ function SalonPage() {
     <>
       <PageHero
         eyebrow="The Salon"
-        title="An ultimate workshop for the artistry of hair."
+        title="Visit Vasken Salon in White Plains."
         image={hero}
         alt="The long styling floor at Vasken Salon"
-      />
+      >
+        <p className="text-lg text-cream/85">An ultimate workshop for the artistry of hair.</p>
+      </PageHero>
 
       <section className="fresh-surface backdrop-surface">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">

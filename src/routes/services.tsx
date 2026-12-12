@@ -66,12 +66,12 @@ function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Color, cut & ritual."
+        title="Hair color, cuts & treatments."
         image={shampoo}
         alt="The softly lit shampoo lounge at Vasken Salon"
       >
         <p className="text-lg text-cream/85">
-          Every service begins with listening. Color begins with a complimentary consultation.
+          Color, cut & ritual. Every service begins with listening. Color begins with a complimentary consultation.
         </p>
       </PageHero>
 

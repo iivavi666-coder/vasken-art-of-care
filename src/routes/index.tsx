@@ -107,10 +107,10 @@ function Home() {
 
         <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-8 md:px-10">
           <div className="relative">
-            <p className="eyebrow animate-rise mb-6 text-cream" style={{ animationDelay: "200ms" }}>
-              Where hair meets artistry
-            </p>
-            <h1 aria-label="Vasken" className="display-xl relative z-10 text-cream">
+            <h1 className="eyebrow animate-rise mb-6 text-cream" style={{ animationDelay: "200ms" }}>
+              Vasken Salon — Hair Color & Styling in White Plains
+            </h1>
+            <div aria-hidden="true" className="display-xl relative z-10 text-cream">
               {"VASKEN".split("").map((l, i) => (
                 <span
                   key={i}
@@ -120,7 +120,7 @@ function Home() {
                   {l}
                 </span>
               ))}
-            </h1>
+            </div>
           </div>
           <div className="animate-line mt-8 h-px bg-cream/30" style={{ animationDelay: "900ms" }} />
           <div

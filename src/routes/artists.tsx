@@ -36,10 +36,12 @@ function ArtistsPage() {
     <>
       <PageHero
         eyebrow="The Artists"
-        title="Specialists, by hand."
+        title="Our colorists & master stylists."
         image={island}
         alt="The styling floor at Vasken Salon"
-      />
+      >
+        <p className="text-lg text-cream/85">Specialists, by hand.</p>
+      </PageHero>
 
       <section className="artist-art art-layer relative overflow-hidden bg-ink">
         <ArtMotion />

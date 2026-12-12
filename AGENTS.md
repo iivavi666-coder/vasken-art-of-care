@@ -59,3 +59,4 @@ use the editor.
 
 - Apply the shared artist-portrait grading to team cards and staff profiles so portrait tones stay consistent without altering original source photographs.
 - Keep social titles and descriptions on content routes, not the root layout, so shared links describe the specific page without inherited generic copy.
+- Give each public content page one visible descriptive h1; keep decorative brand lettering separate so the page subject stays clear without losing editorial presentation.

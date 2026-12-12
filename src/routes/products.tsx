@@ -34,7 +34,7 @@ export const Route = createFileRoute("/products")({
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-3/5 bg-linear-to-t from-paper via-paper/85 to-transparent md:block" />
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 pt-40 md:px-10 md:pb-24">
           <p className="collection-chip inline-block">Professional hair care</p>
-          <h1 className="display-lg mt-6 max-w-5xl text-ink">The Vasken collection</h1>
+          <h1 className="display-lg mt-6 max-w-5xl text-ink">The Vasken hair care collection</h1>
           <div className="mt-12 h-px bg-ink/30" />
         </div>
       </section>
