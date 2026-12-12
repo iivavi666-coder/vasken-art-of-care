@@ -73,3 +73,5 @@
 - [x] Explore a more abstract true-red Kérastase background; red-glass composition rejected and discarded before publishing
 - [x] Remove the rejected bubble design and restore the previous Kérastase collection photo
 - [x] Add a Hair Mag-inspired animated background to the Kérastase section; verified reduced-motion support
+
+- [x] Add richer collection motion and create one Kérastase photo from the supplied real-product references, matching the other brands; verified desktop/mobile, hover and reduced motion

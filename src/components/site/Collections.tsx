@@ -1,9 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import loreal from "@/assets/loreal-glass.webp.asset.json";
-import kerastase from "@/assets/kerastase-chronologiste-original.jpeg.asset.json";
-import kerastaseDensifique from "@/assets/kerastase-densifique-original.avif.asset.json";
-import kerastasePremiere from "@/assets/kerastase-premiere-original.png.asset.json";
+import kerastase from "@/assets/kerastase-studio.webp.asset.json";
 import oribe from "@/assets/oribe-glass.webp.asset.json";
 import k18 from "@/assets/k18-glass.webp.asset.json";
 import { PRODUCT_LINES } from "@/lib/salon";
@@ -14,42 +12,8 @@ const images = { loreal, kerastase, oribe, k18 };
 const number = (i: number) => String(i + 1).padStart(2, "0");
 const altFor = (name: string) =>
   name === "Kérastase"
-    ? "Kérastase Chronologiste original product photograph"
+    ? "Kérastase Densifique, Première and Chronologiste products in a glossy studio composition"
     : `${name} products among glossy translucent serum shapes on a white background`;
-
-/** Owner-supplied Kérastase photography, presented without generated edits. */
-function KerastaseOriginals() {
-  return (
-    <div className="kerastase-originals">
-      <img
-        src={kerastase.url}
-        alt="Kérastase Chronologiste Huile de Parfum, Bain Régénérant and Masque Intense Régénérant"
-        width={700}
-        height={700}
-        loading="lazy"
-        className="aspect-square w-full object-contain"
-      />
-      <div className="grid grid-cols-2 gap-3">
-        <img
-          src={kerastaseDensifique.url}
-          alt="Kérastase Densifique Bain Densité Homme original product photograph"
-          width={730}
-          height={730}
-          loading="lazy"
-          className="aspect-square w-full object-contain"
-        />
-        <img
-          src={kerastasePremiere.url}
-          alt="Kérastase Première Bain Décalcifiant Réparateur original product photograph"
-          width={679}
-          height={679}
-          loading="lazy"
-          className="aspect-square w-full object-contain"
-        />
-      </div>
-    </div>
-  );
-}
 
 export function Collections({ compact = false }: { compact?: boolean }) {
   return compact ? <CollectionGrid /> : <CollectionIndex />;
@@ -105,7 +69,12 @@ function CollectionIndex() {
       let current: string = PRODUCT_LINES[0].slug;
       for (const p of PRODUCT_LINES) {
         const el = document.getElementById(p.slug);
-        if (el && el.getBoundingClientRect().top <= line) current = p.slug;
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= line) current = p.slug;
+          const progress = Math.max(-1, Math.min(1, (window.innerHeight * 0.5 - rect.top - rect.height * 0.5) / window.innerHeight));
+          el.style.setProperty("--chapter-shift", `${progress * 36}px`);
+        }
       }
       setActive(current);
     }
@@ -158,19 +127,15 @@ function CollectionIndex() {
               className="collection-editorial grid scroll-mt-28 items-center gap-10 md:grid-cols-2 md:gap-16"
             >
               <Reveal variant="image" className={i % 2 === 1 ? "md:order-2" : ""}>
-                <TouchPhoto className="overflow-hidden">
-                  {p.slug === "kerastase" ? (
-                    <KerastaseOriginals />
-                  ) : (
-                    <img
+                <TouchPhoto className="collection-photo overflow-hidden">
+                  <img
                       src={images[p.slug].url}
                       alt={altFor(p.name)}
                       width={1024}
                       height={1024}
                       loading="lazy"
                       className="product-motion aspect-square w-full object-cover"
-                    />
-                  )}
+                  />
                 </TouchPhoto>
               </Reveal>
               <Reveal delay={150}>
