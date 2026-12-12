@@ -87,3 +87,5 @@
 - [x] Make Products animated brand lettering clearer and hair-film backgrounds quieter; verified 28% film opacity, lettering motion, pause and reduced motion at 1280/1334/1021/390.
 
 - [x] Replace Products hair backgrounds with soft white-and-gray abstract light motion; verified all four chapters, pause/resume, reduced motion and desktop/phone layouts.
+
+- [x] Make Products backgrounds pure white and reduce decorative hair-film visibility across the site; verified Products, home and Services, phone/desktop and film controls.

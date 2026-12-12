@@ -620,7 +620,7 @@ main { transition: filter 600ms var(--ease-luxe); }
 .backdrop-surface > :not(.media-backdrop) { position: relative; z-index: 1; }
 .backdrop-surface > .media-backdrop { position: absolute; inset: 0; z-index: auto; min-width: 0; pointer-events: none; }
 .media-backdrop-film { position: absolute; inset: 0; isolation: auto; overflow: visible; background: transparent; }
-.media-backdrop-film > video { z-index: 0; opacity: 0.12; object-position: center; }
+.media-backdrop-film > video { z-index: 0; opacity: 0.06; object-position: center; }
 .media-backdrop-photo { width: 100%; height: 100%; object-fit: cover; opacity: 0.08; }
 .media-backdrop-film .motion-film-control {
   pointer-events: auto; bottom: 0.5rem; right: 0.5rem;
@@ -628,39 +628,11 @@ main { transition: filter 600ms var(--ease-luxe); }
 }
 .media-backdrop-film .motion-film-control:focus-visible { outline-color: var(--primary); }
 .backdrop-dark .media-backdrop-film { background: transparent; }
-.backdrop-dark .media-backdrop-film > video { opacity: 0.2; }
+.backdrop-dark .media-backdrop-film > video { opacity: 0.1; }
 .backdrop-dark .motion-film-control { background: var(--ink); color: var(--paper); border-color: var(--hairline); }
 .collection-editorial.backdrop-surface { padding-bottom: 4.5rem; }
 .collection-editorial.backdrop-surface::before, .collection-editorial.backdrop-surface::after { z-index: 1; }
 .collection-editorial.backdrop-surface > :not(.media-backdrop) { z-index: 2; }
-
-/* Products only: drifting neutral light, never hair footage or tinted imagery. */
-.collection-light-backdrop { --collection-light-gray: oklch(0.82 0 0); overflow: hidden; background: var(--paper); }
-.collection-light-backdrop > span {
-  position: absolute; inset: -35%; border-radius: 50%;
-  background: radial-gradient(ellipse at 30% 40%, color-mix(in srgb, var(--collection-light-gray) 28%, transparent), transparent 55%);
-  animation: collection-light-drift 18s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-.collection-light-backdrop > span + span {
-  background: radial-gradient(ellipse at 70% 65%, color-mix(in srgb, var(--collection-light-gray) 20%, transparent), transparent 48%);
-  animation-duration: 24s; animation-direction: alternate-reverse;
-}
-@keyframes collection-light-drift {
-  from { transform: translate3d(-8%, -4%, 0) rotate(-8deg); }
-  to { transform: translate3d(8%, 6%, 0) rotate(8deg); }
-}
-.collection-light-control {
-  display: block; margin-top: 1.5rem; min-height: 44px; padding: 0.6rem 0.8rem;
-  border: 1px solid currentColor; color: inherit; cursor: pointer;
-  font-family: var(--font-display); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase;
-}
-.collection-light-control:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
-.collection-light[data-motion-paused="true"] .collection-light-backdrop > span { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .collection-light-backdrop > span { animation: none; transform: none; }
-  .collection-light-control { display: none; }
-}
 
 /* Cinematic Services chapters: motion is visible, reading stays uninterrupted. */
 .service-chapter-nav { display: flex; justify-content: space-between; gap: 1.5rem; padding: 2rem max(1.5rem, calc((100vw - 1520px) / 2)); border-bottom: 1px solid var(--hairline); }
@@ -668,9 +640,9 @@ main { transition: filter 600ms var(--ease-luxe); }
 .service-chapter-nav a:hover { color: var(--primary); }
 .service-chapter-nav span { color: var(--primary); }
 .service-chapter { scroll-margin-top: 6rem; border-bottom: 1px solid var(--hairline); }
-.service-chapter .media-backdrop-film > video { opacity: 0.75; object-position: 20% center; }
+.service-chapter .media-backdrop-film > video { opacity: 0.35; object-position: 20% center; }
 .service-chapter .media-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent), color-mix(in srgb, var(--ink) 20%, transparent) 38%, var(--ink) 76%); }
-.service-chapter-light .media-backdrop-film > video { opacity: 0.55; }
+.service-chapter-light .media-backdrop-film > video { opacity: 0.25; }
 .service-chapter-light .media-backdrop::after { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 70%, transparent), color-mix(in srgb, var(--paper) 45%, transparent) 38%, var(--paper) 76%); }
 .service-chapter .motion-film-control { top: 1.25rem; bottom: auto; right: 1.5rem; z-index: 25; }
 .service-chapter-layout { align-items: start; }

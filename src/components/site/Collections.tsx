@@ -62,7 +62,6 @@ function CollectionGrid() {
 /** Products page: numbered index that follows the scroll beside one chapter per brand. */
 function CollectionIndex() {
   const [active, setActive] = useState<string>(PRODUCT_LINES[0].slug);
-  const [motionPaused, setMotionPaused] = useState(false);
 
   useEffect(() => {
     let frame = 0;
@@ -102,7 +101,7 @@ function CollectionIndex() {
   }
 
   return (
-    <section className="fresh-surface collection-light" data-motion-paused={motionPaused}>
+    <section className="fresh-surface">
       <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
         <nav aria-label="Product brands" className="collection-index min-w-0 lg:sticky lg:top-32 lg:self-start">
           <ol className="flex gap-6 overflow-x-auto lg:block lg:space-y-6 lg:overflow-visible">
@@ -121,9 +120,6 @@ function CollectionIndex() {
               </li>
             ))}
           </ol>
-          <button type="button" className="collection-light-control" aria-pressed={motionPaused} onClick={() => setMotionPaused((paused) => !paused)}>
-            {motionPaused ? "Resume background motion" : "Pause background motion"}
-          </button>
         </nav>
         <div className="min-w-0 space-y-24 md:space-y-36">
           {PRODUCT_LINES.map((p, i) => (
@@ -133,7 +129,6 @@ function CollectionIndex() {
               data-brand={p.name.toUpperCase()}
               className="collection-editorial backdrop-surface grid scroll-mt-28 items-center gap-10 md:grid-cols-2 md:gap-16"
             >
-              <div className="media-backdrop collection-light-backdrop" aria-hidden="true"><span /><span /></div>
               <Reveal variant="image" className={i % 2 === 1 ? "md:order-2" : ""}>
                 <TouchPhoto className="collection-photo overflow-hidden">
                   <img
