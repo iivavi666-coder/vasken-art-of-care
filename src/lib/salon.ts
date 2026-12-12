@@ -5,8 +5,15 @@ export const PHONE_DISPLAY = "(914) 285-0800";
 export const PHONE_HREF = "tel:+19142850800";
 export const CONTACT_EMAIL = "info@vaskendemirjian.com";
 export const CONTACT_FORM_URL = `https://formsubmit.co/${CONTACT_EMAIL}`;
-export const ADDRESS_LINE_1 = "12 City Place";
-export const ADDRESS_LINE_2 = "White Plains, NY 10601";
+export const SALON_ADDRESS = {
+  streetAddress: "12 City Place",
+  addressLocality: "White Plains",
+  addressRegion: "NY",
+  postalCode: "10601",
+  addressCountry: "US",
+} as const;
+export const ADDRESS_LINE_1 = SALON_ADDRESS.streetAddress;
+export const ADDRESS_LINE_2 = `${SALON_ADDRESS.addressLocality}, ${SALON_ADDRESS.addressRegion} ${SALON_ADDRESS.postalCode}`;
 export const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Vasken%20Salon%2012%20City%20Place%2C%20White%20Plains%2C%20NY%2010601";
 export const MAPS_EMBED =

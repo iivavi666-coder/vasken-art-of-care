@@ -16,7 +16,10 @@ import salonFilm from "@/assets/salon-slow.mp4.asset.json";
 import salonPoster from "@/assets/salon-film-poster.jpg.asset.json";
 import clientFilm from "@/assets/client-film.mp4.asset.json";
 import clientPoster from "@/assets/client-film-poster.jpg.asset.json";
+import { salonStructuredData } from "@/lib/salon-seo";
 import {
+  ADDRESS_LINE_1,
+  ADDRESS_LINE_2,
   ARTISTS,
   AWARDS,
   ESTABLISHED_YEAR,
@@ -34,21 +37,22 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "preload", as: "image", href: hero, fetchPriority: "high" }],
     meta: [
-      { title: "Vasken Salon — Where Hair Meets Artistry | White Plains, NY" },
+      { title: "Hair Color, Cuts & Treatments in White Plains | Vasken Salon" },
       {
         name: "description",
         content:
-          "Award-winning color and hair atelier of master colorist Vasken Demirjian. Personalized color, precision cuts and Kérastase rituals at 12 City Place, White Plains.",
+          "Visit Vasken Salon at 12 City Place, White Plains for balayage, highlights, precision cuts and hair treatments. Book online or plan a complimentary color consultation.",
       },
-      { property: "og:title", content: "Vasken Salon — Where Hair Meets Artistry" },
+      { property: "og:title", content: "Vasken Salon — Hair Color, Cuts & Treatments in White Plains" },
       {
         property: "og:description",
         content:
-          "Master colorist Vasken Demirjian's award-winning salon in White Plains, New York.",
+          "Explore personalized color, cuts and treatments at 12 City Place in White Plains. Plan your visit or book a complimentary color consultation.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(salonStructuredData()) }],
   }),
   component: Home,
 });
@@ -127,7 +131,7 @@ function Home() {
             className="animate-rise flex flex-wrap items-center justify-between gap-4 pt-5 text-cream"
             style={{ animationDelay: "1100ms" }}
           >
-            <span className="eyebrow">12 City Place · White Plains, New York</span>
+            <span className="eyebrow">{ADDRESS_LINE_1} · {ADDRESS_LINE_2}</span>
             <span className="eyebrow hidden md:inline">
               Master Colorist · Est. {ESTABLISHED_YEAR}
             </span>
@@ -161,9 +165,10 @@ function Home() {
               </Reveal>
               <Reveal delay={200}>
                 <p className="prose-luxe text-cream/85">
-                  Our specialists partner with L'Oréal Professionnel, Kérastase, Oribe and K18 to
-                  deliver color, cuts and treatments of uncompromising quality — in a salon designed
-                  as a clean white sheet of paper, the perfect backdrop for the work.
+                  Visit our White Plains salon for hand-painted balayage, highlights, color
+                  correction, precision cuts and hair treatments. Our specialists work with
+                  L'Oréal Professionnel, Kérastase, Oribe and K18, beginning each color service
+                  with a complimentary consultation.
                 </p>
               </Reveal>
             </div>
@@ -179,6 +184,9 @@ function Home() {
               </Link>
               <Link to="/salon" className="link-luxe text-cream">
                 Explore the salon
+              </Link>
+              <Link to="/services" className="link-luxe text-cream">
+                View hair services
               </Link>
             </Reveal>
           </div>
@@ -332,6 +340,11 @@ function Home() {
                 lampshades hang overhead, softening sound into calm. Valentino-red linen drums glow
                 above every station. White Corian, Spanish porcelain — and nothing to distract from
                 the work.
+              </p>
+              <p className="prose-luxe mt-6 text-cream/80">
+                Find us at {ADDRESS_LINE_1}, {ADDRESS_LINE_2}. Plan your visit with opening hours,
+                valet and City Center garage parking, and directions below. Book online or call
+                {" "}{PHONE_DISPLAY} to discuss your appointment.
               </p>
               <Link to="/salon" className="link-luxe mt-10 text-primary">
                 Visit the salon

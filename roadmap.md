@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Clarify homepage local services and visit information; add matching HairSalon search details. Desktop and phone checks, independent review and 71 tests passed; publication is still needed.
+
 - [x] Finish Google Search Console setup for www.vaskensalon.com: approved publication confirmed, ownership verified, property added and existing sitemap submitted.
 - [x] Restore natural color with gentle shared grading on team cards, artist profiles and the founder portrait; check desktop and phone views.
 - [ ] Confirm FormSubmit inbox delivery — waits on the owner activating the form in info@vaskendemirjian.com and confirming a genuine message arrives.
