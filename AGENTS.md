@@ -58,3 +58,4 @@ use the editor.
 - Products uses the original fresh-surface white chapters with shared white-background product photos and collection-editorial motion; do not reintroduce the rejected dark cinematic layout. Keep Products chapter backgrounds pure white without hair films or abstract light layers; background-film opacity is scoped separately from main film players.
 
 - Apply the shared artist-portrait grading to team cards and staff profiles so portrait tones stay consistent without altering original source photographs.
+- Keep social titles and descriptions on content routes, not the root layout, so shared links describe the specific page without inherited generic copy.

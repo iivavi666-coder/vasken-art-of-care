@@ -15,7 +15,11 @@ export const Route = createFileRoute("/policies")({
           "Vasken Salon cancellation, payment, gift card, cash gratuity and service adjustment policies.",
       },
       { property: "og:title", content: "Salon Policies — Vasken Salon" },
-      { property: "og:description", content: "Thoughtful appointments and the care you deserve." },
+      {
+        property: "og:description",
+        content:
+          "Before booking at Vasken Salon, review cancellation and no-show charges, payment and gift card policies, cash gratuities and service adjustment guidelines.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -17,7 +17,11 @@ export const Route = createFileRoute("/salon")({
           "A salon designed as a clean white sheet of paper. Find Vasken Salon at 12 City Place, White Plains, NY — hours, valet and garage parking, and directions.",
       },
       { property: "og:title", content: "The Salon — Vasken Salon, White Plains" },
-      { property: "og:description", content: "Architecture, hours, parking and directions." },
+      {
+        property: "og:description",
+        content:
+          "Plan your visit to Vasken Salon at 12 City Place in White Plains: explore the salon, opening hours, valet and garage parking, directions and client reviews.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
