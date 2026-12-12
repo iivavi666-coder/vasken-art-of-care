@@ -102,7 +102,7 @@ function CollectionIndex() {
   }
 
   return (
-    <section className="fresh-surface">
+    <section className="collection-cinema">
       <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
         <nav aria-label="Product brands" className="collection-index min-w-0 lg:sticky lg:top-32 lg:self-start">
           <ol className="flex gap-6 overflow-x-auto lg:block lg:space-y-6 lg:overflow-visible">
@@ -128,7 +128,7 @@ function CollectionIndex() {
               key={p.slug}
               id={p.slug}
               data-brand={p.name.toUpperCase()}
-              className="collection-editorial backdrop-surface grid scroll-mt-28 items-center gap-10 md:grid-cols-2 md:gap-16"
+              className="collection-editorial collection-cinema-chapter backdrop-surface backdrop-dark grid scroll-mt-28 items-center gap-10 md:grid-cols-2 md:gap-16"
             >
               <MediaBackdrop film={backgrounds[p.slug]} />
               <Reveal variant="image" className={i % 2 === 1 ? "md:order-2" : ""}>
@@ -143,7 +143,7 @@ function CollectionIndex() {
                   />
                 </TouchPhoto>
               </Reveal>
-              <Reveal delay={150}>
+              <Reveal delay={150} className="collection-reading fresh-surface">
                 <p aria-hidden="true" className="collection-chapter-number font-serif leading-none text-primary">
                   {number(i)}
                 </p>
