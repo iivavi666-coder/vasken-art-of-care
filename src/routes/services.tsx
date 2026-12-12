@@ -102,7 +102,8 @@ function ServicesPage() {
         </div>
       </section>
 
-      <section id="hair" aria-labelledby="hair-heading" className="service-chapter service-chapter-light fresh-surface backdrop-surface">
+      <section id="hair" aria-labelledby="hair-heading" className="service-chapter bg-night backdrop-surface backdrop-dark">
+        <MediaBackdrop film={EDITORIAL_FILMS.styling} />
         <div className="service-chapter-layout mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
             <div className="md:sticky md:top-28">
@@ -123,6 +124,7 @@ function ServicesPage() {
       </section>
 
       <section id="treatments" aria-labelledby="treatments-heading" className="service-chapter bg-night backdrop-surface backdrop-dark">
+        <MediaBackdrop film={EDITORIAL_FILMS.care} />
         <div className="service-chapter-layout mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
             <Reveal className="md:sticky md:top-28">

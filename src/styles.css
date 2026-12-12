@@ -700,5 +700,7 @@ main { transition: filter 600ms var(--ease-luxe); }
   .service-chapter-layout { gap: 3rem; }
 }
 
-/* Color-only motion stays a faint texture beneath the reading layer. */
-#color.service-chapter .media-backdrop-film > video { opacity: 0.12; }
+/* Services keeps a blackened true-red ground with restrained film texture. */
+.service-chapter { background-color: var(--ink); }
+.service-chapter.backdrop-dark .media-backdrop-film > video { opacity: 0.12; }
+.service-chapter .service-reading-panel { background: color-mix(in srgb, var(--ink) 96%, transparent); border-top-color: var(--oxblood); }
