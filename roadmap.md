@@ -69,3 +69,7 @@
 - [x] Brand photos: three real products each
 - [x] Brand photos: playful rich perspective like reference, three real neutral-colored products, no yellow
 - [x] All brand photos share the Absolut Repair Molecular glassy-lobe texture
+- [x] Display the three uploaded original Kérastase photographs unedited; verified Products at 1280/573/390 and homepage
+- [x] Explore a more abstract true-red Kérastase background; red-glass composition rejected and discarded before publishing
+- [x] Remove the rejected bubble design and restore the previous Kérastase collection photo
+- [x] Add a Hair Mag-inspired animated background to the Kérastase section; verified reduced-motion support
