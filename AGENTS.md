@@ -36,7 +36,7 @@ use the editor.
 - Keep former account URLs as redirect-only routes to the public homepage, so old account links remain usable without reintroducing member screens.
 - Salon facts (hours, team, services, booking link) live only in `src/lib/salon.ts`; pages read from it so details change in one place.
 - Shared site chrome (header, footer, logo, reveal motion) lives in `src/components/site/`; all styling uses tokens/utilities in `src/styles.css`.
-- Preload only the homepage's first slideshow photo in its route head; HeroFilm defers hidden stills until the first photo loads, with pause and reduced-motion support, to avoid competing with LCP.
+- Preload only the homepage opening photo; HeroFilm renders a static first frame without a timer or control, so removing slideshow controls never leaves unstoppable motion.
 
 - Original media pointers and shared salon-work imagery are centralized in `src/lib/salon-media.ts`; shared film and collection presentation lives in `src/components/site/` to keep all pages consistent.
 - Salon interior image URLs live in SALON_INTERIOR in salon-media; reuse them for opening preload, slideshow and all interior sections to keep AI-refined references consistent and distinct from documentary footage.

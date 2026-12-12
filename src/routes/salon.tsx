@@ -2,8 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
-import { MediaBackdrop } from "@/components/site/MediaBackdrop";
-import { EDITORIAL_PHOTOS, SALON_INTERIOR } from "@/lib/salon-media";
+import { SALON_INTERIOR } from "@/lib/salon-media";
 
 const { hero, island, reception, pendant, station, shampoo } = SALON_INTERIOR;
 
@@ -55,7 +54,6 @@ function SalonPage() {
       />
 
       <section className="fresh-surface backdrop-surface">
-        <MediaBackdrop photo={EDITORIAL_PHOTOS[1]} />
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
           <Reveal className="md:col-span-4">
             <p className="eyebrow text-primary">

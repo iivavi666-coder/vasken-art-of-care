@@ -7,8 +7,6 @@ import k18 from "@/assets/k18-glass.webp.asset.json";
 import { PRODUCT_LINES } from "@/lib/salon";
 import { Reveal } from "./Reveal";
 import { TouchPhoto } from "./TouchPhoto";
-import { MediaBackdrop } from "./MediaBackdrop";
-import { EDITORIAL_PHOTOS } from "@/lib/salon-media";
 
 const images = { loreal, kerastase, oribe, k18 };
 const number = (i: number) => String(i + 1).padStart(2, "0");
@@ -25,7 +23,6 @@ export function Collections({ compact = false }: { compact?: boolean }) {
 function CollectionGrid() {
   return (
     <section className="fresh-surface backdrop-surface">
-      <MediaBackdrop photo={EDITORIAL_PHOTOS[3]} />
       <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div>

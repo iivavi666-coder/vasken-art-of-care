@@ -1,5 +1,10 @@
 # Vasken Salon rebuild
 
+- [x] Remove homepage slideshow control and make opening photo static; verified desktop/phone and updated test.
+- [x] Remove recent editorial hair-photo backgrounds from home, salon and compact collection; retained films and real salon work, desktop/phone checks and all 69 tests pass.
+
+- [x] Restore the preceding lighter salon images after rejection of the extra soft/light pass; verified all shared images and homepage preload at desktop/phone widths.
+
 - [x] Make the salon room noticeably lighter with soft neutral tones and no L’Oréal additions; verified all shared views and homepage preload at desktop/phone widths, 72 tests pass.
 - [x] Discard the rejected L’Oréal photo additions; retain the original interior without new bottles or wall branding.
 
