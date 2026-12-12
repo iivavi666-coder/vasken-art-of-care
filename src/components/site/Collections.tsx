@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import loreal from "@/assets/loreal-depth.webp.asset.json";
-import kerastase from "@/assets/kerastase-depth.webp.asset.json";
-import oribe from "@/assets/oribe-depth.webp.asset.json";
-import k18 from "@/assets/k18-depth.webp.asset.json";
+import loreal from "@/assets/loreal-premium.webp.asset.json";
+import kerastase from "@/assets/kerastase-premium.webp.asset.json";
+import oribe from "@/assets/oribe-premium.webp.asset.json";
+import k18 from "@/assets/k18-premium.webp.asset.json";
 import { PRODUCT_LINES } from "@/lib/salon";
 import { Reveal } from "./Reveal";
 import { TouchPhoto } from "./TouchPhoto";

@@ -1,5 +1,7 @@
 # Vasken Salon rebuild
 
+- [x] Elevate all four individual product photographs to match the premium opening image; verified Products at 1280/998/390 and shared homepage
+
 - [x] Push product photography to pronounced low-angle perspective and diagonal depth; verified collection and homepage on desktop/mobile
 - [x] Create a distinct luxury Products opening photograph featuring all four brands together, with neutral-colored bottles and sculptural polished perspective reflecting the owner’s $500 customer experience; verified desktop/mobile
 
