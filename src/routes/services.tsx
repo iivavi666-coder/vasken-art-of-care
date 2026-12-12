@@ -8,7 +8,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { MediaBackdrop } from "@/components/site/MediaBackdrop";
-import { EDITORIAL_PHOTOS } from "@/lib/salon-media";
+import { EDITORIAL_FILMS } from "@/lib/salon-media";
 import {
   COLOR_SERVICES,
   HAIR_SERVICES,
@@ -78,68 +78,82 @@ function ServicesPage() {
         </p>
       </PageHero>
 
-      <section id="color" className="bg-night">
-        <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+      <nav aria-label="Service chapters" className="service-chapter-nav fresh-surface">
+        <a href="#color"><span>01</span> Personalized Color</a>
+        <a href="#hair"><span>02</span> Cut & Style</a>
+        <a href="#treatments"><span>03</span> Treatment & Ritual</a>
+      </nav>
+
+      <section id="color" aria-labelledby="color-heading" className="service-chapter bg-night backdrop-surface backdrop-dark">
+        <MediaBackdrop film={EDITORIAL_FILMS.flow} />
+        <div className="service-chapter-layout mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
             <div className="md:sticky md:top-28">
               <Reveal>
                 <p className="eyebrow text-primary">I — Personalized Color</p>
-                <h2 className="display-md mt-6 text-cream">The colorist's art.</h2>
+                <h2 id="color-heading" className="service-chapter-title display-md mt-6 text-cream">The colorist's art.</h2>
                 <p className="prose-luxe mt-6 text-cream/80">
                   Schedule a complimentary consultation and experience a singular approach to your
                   color — designed around your lifestyle, preferences and the health of your hair.
                 </p>
               </Reveal>
-              <Reveal variant="image" className="mt-10 overflow-hidden">
+              <Reveal variant="image" className="service-detail-photo mt-10 overflow-hidden">
                 <img
                   src={colorist}
                   alt="Vasken Demirjian’s hands applying hair color"
                   loading="lazy"
-                  className="img-grade aspect-[4/5] w-full object-cover"
+                  className="img-grade aspect-[16/9] w-full object-cover"
                 />
               </Reveal>
             </div>
           </div>
-          <div className="md:col-span-8">
+          <div className="service-reading-panel md:col-span-8">
             <ServiceList items={COLOR_SERVICES} />
           </div>
         </div>
       </section>
 
-      <section id="hair" className="bg-background">
-        <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
-          <div className="md:order-2 md:col-span-4">
+      <section id="hair" aria-labelledby="hair-heading" className="service-chapter service-chapter-light fresh-surface backdrop-surface">
+        <MediaBackdrop film={EDITORIAL_FILMS.styling} />
+        <div className="service-chapter-layout mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+          <div className="md:col-span-4">
             <div className="md:sticky md:top-28">
               <Reveal>
                 <p className="eyebrow text-primary">II — Cut, Style & More</p>
-                <h2 className="display-md mt-6 text-cream">Master styling.</h2>
+                <h2 id="hair-heading" className="service-chapter-title display-md mt-6 text-cream">Master styling.</h2>
                 <p className="prose-luxe mt-6 text-cream/80">
                   Beyond precision cuts and blowouts, we offer Brazilian Blowouts, keratin and
                   Kérastase treatments. Let our experts do the work.
                 </p>
               </Reveal>
-              <Reveal variant="image" className="mt-10 overflow-hidden">
+              <Reveal variant="image" className="service-detail-photo mt-10 overflow-hidden">
                 <img
                   src={comb}
                   alt="Golden blonde waves from Vasken Salon"
                   loading="lazy"
-                  className="img-grade aspect-[4/5] w-full object-cover"
+                  className="img-grade aspect-[16/9] w-full object-cover"
                 />
               </Reveal>
             </div>
           </div>
-          <div className="md:order-1 md:col-span-8">
+          <div className="service-reading-panel md:col-span-8">
             <ServiceList items={HAIR_SERVICES} />
           </div>
         </div>
       </section>
 
-      <section className="fresh-surface backdrop-surface">
-        <MediaBackdrop photo={EDITORIAL_PHOTOS[2]} />
-        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
-          <p className="eyebrow text-primary">III — Hair Treatments</p>
-          <h2 className="display-md mt-6 mb-12">Treatment & ritual.</h2>
-          <ServiceList items={TREATMENT_SERVICES} />
+      <section id="treatments" aria-labelledby="treatments-heading" className="service-chapter bg-night backdrop-surface backdrop-dark">
+        <MediaBackdrop film={EDITORIAL_FILMS.care} />
+        <div className="service-chapter-layout mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+          <div className="md:col-span-4">
+            <Reveal className="md:sticky md:top-28">
+              <p className="eyebrow text-primary">III — Hair Treatments</p>
+              <h2 id="treatments-heading" className="service-chapter-title display-md mt-6 text-cream">Treatment & ritual.</h2>
+            </Reveal>
+          </div>
+          <div className="service-reading-panel md:col-span-8">
+            <ServiceList items={TREATMENT_SERVICES} />
+          </div>
         </div>
       </section>
 

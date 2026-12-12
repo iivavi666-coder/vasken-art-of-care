@@ -77,3 +77,5 @@
 - [x] Add richer collection motion and create one Kérastase photo from the supplied real-product references, matching the other brands; verified desktop/mobile, hover and reduced motion
 
 - [x] Use all five uploaded films and four images only as extra backgrounds inside existing sections; removed Hair in motion galleries and standalone Products film section; verified playback, pause, reduced motion and layouts at 1280/1021/390
+
+- [x] Refine Services into cinematic reading chapters with supplied film backgrounds; verified readable prices, playback, pause, reduced motion and layouts at 1280/1021/390; 72 tests pass.

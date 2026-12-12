@@ -633,3 +633,30 @@ main { transition: filter 600ms var(--ease-luxe); }
 .collection-editorial.backdrop-surface { padding-bottom: 4.5rem; }
 .collection-editorial.backdrop-surface::before, .collection-editorial.backdrop-surface::after { z-index: 1; }
 .collection-editorial.backdrop-surface > :not(.media-backdrop) { z-index: 2; }
+
+/* Cinematic Services chapters: motion is visible, reading stays uninterrupted. */
+.service-chapter-nav { display: flex; justify-content: space-between; gap: 1.5rem; padding: 2rem max(1.5rem, calc((100vw - 1520px) / 2)); border-bottom: 1px solid var(--hairline); }
+.service-chapter-nav a { display: flex; align-items: center; gap: 1rem; font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 250ms; }
+.service-chapter-nav a:hover { color: var(--primary); }
+.service-chapter-nav span { color: var(--primary); }
+.service-chapter { scroll-margin-top: 6rem; border-bottom: 1px solid var(--hairline); }
+.service-chapter .media-backdrop-film > video { opacity: 0.6; object-position: 20% center; }
+.service-chapter .media-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 65%, transparent), color-mix(in srgb, var(--ink) 25%, transparent) 38%, var(--ink) 76%); }
+.service-chapter-light .media-backdrop-film > video { opacity: 0.4; }
+.service-chapter-light .media-backdrop::after { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 80%, transparent), color-mix(in srgb, var(--paper) 55%, transparent) 38%, var(--paper) 76%); }
+.service-chapter .motion-film-control { top: 1.25rem; bottom: auto; right: 1.5rem; z-index: 25; }
+.service-chapter-layout { align-items: start; }
+.service-chapter-title { font-size: clamp(2.25rem, 3.2vw, 3.8rem); overflow-wrap: normal; }
+.service-reading-panel { min-width: 0; background: color-mix(in srgb, var(--ink) 94%, transparent); padding: 2rem; border-top: 2px solid var(--primary); }
+.service-chapter-light .service-reading-panel { background: color-mix(in srgb, var(--paper) 96%, transparent); }
+.service-reading-panel > ul { border-top: 0; }
+.service-reading-panel li { transition: border-color 400ms; }
+.service-reading-panel li:hover { border-color: var(--primary); }
+.service-detail-photo { max-width: 280px; border: 1px solid var(--hairline); }
+@media (max-width: 767px) {
+  .service-chapter-nav { flex-direction: column; gap: 1.25rem; }
+  .service-chapter .media-backdrop::after { background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 60%, transparent), var(--ink) 650px); }
+  .service-chapter-light .media-backdrop::after { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 82%, transparent), var(--paper) 650px); }
+  .service-reading-panel { padding: 1.5rem; }
+  .service-chapter-layout { gap: 3rem; }
+}

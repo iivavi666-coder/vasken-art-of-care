@@ -51,3 +51,4 @@ use the editor.
 - The Products page's numbered brand index and chapters live in `Collections.tsx` (non-compact mode) and derive the active brand from scroll position, not IntersectionObserver, because tall screens show two chapters at once.
 - Product chapters share `.collection-editorial` motion with lettering from `data-brand`, scroll-derived `--chapter-shift`, and reduced-motion support; styled product images use real supplied packaging references so all brands have one consistent presentation.
 - Keep supplied editorial media separate from confirmed salon work in salon-media; place it only through MediaBackdrop behind existing sections, reusing MotionFilm for deferred, muted visibility-driven playback, pause and reduced motion so motion never competes with the opening image.
+- Services uses shared MediaBackdrop films in its reading chapters with protected text panels and scoped styling, so cinematic motion never obscures service details or prices.
