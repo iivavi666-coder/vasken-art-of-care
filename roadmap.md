@@ -1,5 +1,7 @@
 # Vasken Salon rebuild
 
+- [x] Remove recently supplied editorial hair-video backgrounds everywhere; original films preserved and home/services verified on desktop and phone.
+
 - [x] Remove homepage slideshow control and make opening photo static; verified desktop/phone and updated test.
 - [x] Remove recent editorial hair-photo backgrounds from home, salon and compact collection; retained films and real salon work, desktop/phone checks and all 69 tests pass.
 

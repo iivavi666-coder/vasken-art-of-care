@@ -9,8 +9,7 @@ import { HeroFilm } from "@/components/site/HeroFilm";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
 import { Collections } from "@/components/site/Collections";
 import { SalonWork } from "@/components/site/SalonWork";
-import { MediaBackdrop } from "@/components/site/MediaBackdrop";
-import { EDITORIAL_FILMS, SALON_INTERIOR, NEW_CLIENT_FILM } from "@/lib/salon-media";
+import { SALON_INTERIOR, NEW_CLIENT_FILM } from "@/lib/salon-media";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 import { ArtMotion } from "@/components/site/ArtMotion";
 import salonFilm from "@/assets/salon-slow.mp4.asset.json";
@@ -370,7 +369,6 @@ function Home() {
 
       {/* ARTISTS */}
       <section className="bg-background backdrop-surface backdrop-dark">
-        <MediaBackdrop film={EDITORIAL_FILMS.styling} />
         <div className="mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-36">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
