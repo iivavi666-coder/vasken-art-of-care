@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import island from "@/assets/salon-island.jpg";
 import vaskenAsset from "@/assets/vasken-demirjian-at-work.jpg.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { ArtMotion } from "@/components/site/ArtMotion";
-import { ARTIST_PORTRAITS } from "@/lib/salon-media";
+import { ARTIST_PORTRAITS, SALON_INTERIOR } from "@/lib/salon-media";
 import { ARTISTS } from "@/lib/salon";
+
+const { island } = SALON_INTERIOR;
 
 export const Route = createFileRoute("/artists")({
   staticData: { sitemap: true },

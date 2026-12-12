@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import vaskenAsset from "@/assets/vasken-demirjian-at-work.jpg.asset.json";
-import reception from "@/assets/salon-reception.jpg";
 import handsAsset from "@/assets/hands-original.jpeg.asset.json";
 const colorist = handsAsset.url;
 import { Reveal } from "@/components/site/Reveal";
@@ -11,8 +10,10 @@ import founderPainting from "@/assets/founder-red-painting.webp.asset.json";
 import founderFilm from "@/assets/founder-film.mp4.asset.json";
 import founderPoster from "@/assets/founder-film-poster.jpg.asset.json";
 import additionalArt from "@/assets/founder-mineral-art.jpg.asset.json";
-import { NEW_FOUNDER_FILMS } from "@/lib/salon-media";
+import { NEW_FOUNDER_FILMS, SALON_INTERIOR } from "@/lib/salon-media";
 import { AWARDS, ESTABLISHED_YEAR } from "@/lib/salon";
+
+const { reception } = SALON_INTERIOR;
 
 export const Route = createFileRoute("/vasken")({
   staticData: { sitemap: true },

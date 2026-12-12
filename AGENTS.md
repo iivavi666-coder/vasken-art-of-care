@@ -39,6 +39,7 @@ use the editor.
 - Preload only the homepage's first slideshow photo in its route head; HeroFilm defers hidden stills until the first photo loads, with pause and reduced-motion support, to avoid competing with LCP.
 
 - Original media pointers and shared salon-work imagery are centralized in `src/lib/salon-media.ts`; shared film and collection presentation lives in `src/components/site/` to keep all pages consistent.
+- Salon interior image URLs live in SALON_INTERIOR in salon-media; reuse them for opening preload, slideshow and all interior sections to keep AI-refined references consistent and distinct from documentary footage.
 - Artist profiles use `artists_.$slug.tsx` as a separate detail route so they do not render inside the team index.
 - Gift purchases and consultation submissions use the salon’s official external services; do not collect sensitive client data in a nonfunctional local form.
 - Reuse VisitAndReviews on home and salon pages with review selections from salon.ts; preserve verbatim review text and the existing Google Maps embed so each page can curate reviews without duplicating presentation.

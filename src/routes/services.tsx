@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import shampoo from "@/assets/salon-shampoo-ritual.jpg";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { MediaBackdrop } from "@/components/site/MediaBackdrop";
-import { EDITORIAL_FILMS } from "@/lib/salon-media";
+import { EDITORIAL_FILMS, SALON_INTERIOR } from "@/lib/salon-media";
 import {
   COLOR_SERVICES,
   HAIR_SERVICES,
@@ -13,6 +12,8 @@ import {
   PHONE_HREF,
   type Service,
 } from "@/lib/salon";
+
+const { shampoo } = SALON_INTERIOR;
 
 export const Route = createFileRoute("/services")({
   staticData: { sitemap: true },

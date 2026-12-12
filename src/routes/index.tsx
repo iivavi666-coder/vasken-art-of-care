@@ -1,10 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import hero from "@/assets/salon-hero-evening.jpg";
-import island from "@/assets/salon-island.jpg";
-import reception from "@/assets/salon-reception.jpg";
-import pendant from "@/assets/salon-red-pendant.jpg";
-import station from "@/assets/salon-station.jpg";
-import shampoo from "@/assets/salon-shampoo-ritual.jpg";
 import combAsset from "@/assets/hair-golden.jpeg.asset.json";
 const comb = combAsset.url;
 import handsAsset from "@/assets/hands-original.jpeg.asset.json";
@@ -16,7 +10,7 @@ import { FilmPlayer } from "@/components/site/FilmPlayer";
 import { Collections } from "@/components/site/Collections";
 import { SalonWork } from "@/components/site/SalonWork";
 import { MediaBackdrop } from "@/components/site/MediaBackdrop";
-import { EDITORIAL_FILMS, EDITORIAL_PHOTOS } from "@/lib/salon-media";
+import { EDITORIAL_FILMS, EDITORIAL_PHOTOS, SALON_INTERIOR, NEW_CLIENT_FILM } from "@/lib/salon-media";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 import { ArtMotion } from "@/components/site/ArtMotion";
 import salonFilm from "@/assets/salon-slow.mp4.asset.json";
@@ -33,7 +27,8 @@ import {
   PHONE_DISPLAY,
   PHONE_HREF,
 } from "@/lib/salon";
-import { NEW_CLIENT_FILM } from "@/lib/salon-media";
+
+const { hero, island, reception, pendant, station, shampoo } = SALON_INTERIOR;
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },

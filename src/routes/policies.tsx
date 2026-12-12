@@ -1,7 +1,9 @@
+import { SALON_INTERIOR } from "@/lib/salon-media";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import station from "@/assets/salon-station.jpg";
 import { PageHero } from "@/components/site/PageHero";
 import { POLICIES, PHONE_DISPLAY, PHONE_HREF } from "@/lib/salon";
+const { station } = SALON_INTERIOR;
+
 export const Route = createFileRoute("/policies")({
   staticData: { sitemap: true },
   head: () => ({

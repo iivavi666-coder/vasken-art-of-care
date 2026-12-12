@@ -1,15 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero from "@/assets/salon-hero-evening.jpg";
-import reception from "@/assets/salon-reception.jpg";
-import pendant from "@/assets/salon-red-pendant.jpg";
-import station from "@/assets/salon-station.jpg";
-import shampoo from "@/assets/salon-shampoo-ritual.jpg";
-import island from "@/assets/salon-island.jpg";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 import { MediaBackdrop } from "@/components/site/MediaBackdrop";
-import { EDITORIAL_PHOTOS } from "@/lib/salon-media";
+import { EDITORIAL_PHOTOS, SALON_INTERIOR } from "@/lib/salon-media";
+
+const { hero, island, reception, pendant, station, shampoo } = SALON_INTERIOR;
 
 export const Route = createFileRoute("/salon")({
   staticData: { sitemap: true },
