@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ARTISTS } from "@/lib/salon";
+import { NOT_FOUND_META, pageUrl } from "@/lib/salon-seo";
 import { ARTIST_PORTRAITS } from "@/lib/salon-media";
 import { BookButton } from "@/components/site/BookButton";
 import { ArtMotion } from "@/components/site/ArtMotion";
@@ -12,19 +13,21 @@ export const Route = createFileRoute("/artists_/$slug")({
   },
   head: ({ loaderData }) => {
     const a = loaderData?.artist;
-    const title = a ? `${a.name} — ${a.role} | Vasken Salon` : "Artist unavailable | Vasken Salon";
-    const description = a
-      ? `${a.name} at Vasken Salon, specializing in ${a.specialty.toLowerCase()}. Explore availability and reserve your appointment.`
-      : "Meet the Vasken Salon artists.";
+    if (!a) return { meta: NOT_FOUND_META };
+    const title = `${a.name} — ${a.role} | Vasken Salon`;
+    const description = `${a.name} at Vasken Salon, specializing in ${a.specialty.toLowerCase()}. Explore availability and reserve your appointment.`;
     return {
       meta: [
         { title },
         { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
+        { property: "og:title", content: `${a.name}, ${a.role} at Vasken Salon` },
+        {
+          property: "og:description",
+          content: `Meet ${a.name}, ${a.role} at Vasken Salon in White Plains, specializing in ${a.specialty.toLowerCase()}.`,
+        },
         { property: "og:type", content: "profile" },
+        { property: "og:url", content: pageUrl(`/artists/${a.slug}`) },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(!a ? [{ name: "robots", content: "noindex" }] : []),
       ],
     };
   },

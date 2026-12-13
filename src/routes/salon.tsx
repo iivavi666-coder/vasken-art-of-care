@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/salon")({
           "Plan your visit to Vasken Salon at 12 City Place in White Plains: explore the salon, opening hours, valet and garage parking, directions and client reviews.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/salon") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

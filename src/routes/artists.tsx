@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import vaskenAsset from "@/assets/vasken-demirjian-at-work.jpg.asset.json";
 import { PageHero } from "@/components/site/PageHero";
@@ -22,9 +23,11 @@ export const Route = createFileRoute("/artists")({
       { property: "og:title", content: "The Artists of Vasken Salon" },
       {
         property: "og:description",
-        content: "Colorists and master stylists in White Plains, New York.",
+        content: 
+          "Meet the colorists and master stylists of Vasken Salon in White Plains and choose the artist for your color, cut or styling appointment.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/artists") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

@@ -16,7 +16,7 @@ import salonFilm from "@/assets/salon-slow.mp4.asset.json";
 import salonPoster from "@/assets/salon-film-poster.jpg.asset.json";
 import clientFilm from "@/assets/client-film.mp4.asset.json";
 import clientPoster from "@/assets/client-film-poster.jpg.asset.json";
-import { salonStructuredData } from "@/lib/salon-seo";
+import { salonStructuredData, pageUrl } from "@/lib/salon-seo";
 import {
   ADDRESS_LINE_1,
   ADDRESS_LINE_2,
@@ -37,19 +37,20 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "preload", as: "image", href: hero, fetchPriority: "high" }],
     meta: [
-      { title: "Hair Color, Cuts & Treatments in White Plains | Vasken Salon" },
+      { title: "Vasken Salon | Hair Salon in White Plains, NY — Color & Cuts" },
       {
         name: "description",
         content:
-          "Visit Vasken Salon at 12 City Place, White Plains for balayage, highlights, precision cuts and hair treatments. Book online or plan a complimentary color consultation.",
+          "Vasken Salon is a hair salon at 12 City Place, White Plains, NY for balayage, highlights, color correction, precision cuts and treatments. Book online or call.",
       },
-      { property: "og:title", content: "Vasken Salon — Hair Color, Cuts & Treatments in White Plains" },
+      { property: "og:title", content: "Vasken Salon — Hair Salon in White Plains, New York" },
       {
         property: "og:description",
         content:
-          "Explore personalized color, cuts and treatments at 12 City Place in White Plains. Plan your visit or book a complimentary color consultation.",
+          "A White Plains hair salon for personalized color, precision cuts and treatments at 12 City Place. Plan your visit or book a complimentary color consultation.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(salonStructuredData()) }],
@@ -112,7 +113,7 @@ function Home() {
         <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-8 md:px-10">
           <div className="relative">
             <h1 className="eyebrow animate-rise mb-6 text-cream" style={{ animationDelay: "200ms" }}>
-              Vasken Salon — Hair Color & Styling in White Plains
+              Vasken Salon — Hair Salon in White Plains, New York
             </h1>
             <div aria-hidden="true" className="display-xl relative z-10 text-cream">
               {"VASKEN".split("").map((l, i) => (
@@ -165,7 +166,7 @@ function Home() {
               </Reveal>
               <Reveal delay={200}>
                 <p className="prose-luxe text-cream/85">
-                  Visit our White Plains salon for hand-painted balayage, highlights, color
+                  Visit our White Plains hair salon for hand-painted balayage, highlights, color
                   correction, precision cuts and hair treatments. Our specialists work with
                   L'Oréal Professionnel, Kérastase, Oribe and K18, beginning each color service
                   with a complimentary consultation.
@@ -188,6 +189,22 @@ function Home() {
               <Link to="/services" className="link-luxe text-cream">
                 View hair services
               </Link>
+            </Reveal>
+            <Reveal delay={350}>
+              <nav
+                aria-label="Hair services in White Plains"
+                className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-cream/15 pt-6"
+              >
+                <Link to="/services" hash="color" className="eyebrow text-cream/70 transition-colors duration-500 hover:text-primary">
+                  Balayage, highlights &amp; color
+                </Link>
+                <Link to="/services" hash="hair" className="eyebrow text-cream/70 transition-colors duration-500 hover:text-primary">
+                  Cuts &amp; blowouts
+                </Link>
+                <Link to="/services" hash="treatments" className="eyebrow text-cream/70 transition-colors duration-500 hover:text-primary">
+                  Keratin &amp; Kérastase treatments
+                </Link>
+              </nav>
             </Reveal>
           </div>
         </div>

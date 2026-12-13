@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute } from "@tanstack/react-router";
 import gift from "@/assets/gift-refined.webp.asset.json";
 import { GIFT_URL, PHONE_HREF, PHONE_DISPLAY } from "@/lib/salon";
@@ -6,18 +7,20 @@ export const Route = createFileRoute("/gifts")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Give Vasken — Salon Gift Cards" },
+      { title: "Salon Gift Cards — Give Vasken | Vasken Salon, White Plains" },
       {
         name: "description",
         content:
           "Give the gift of Vasken Salon. Purchase an eGift card through our official Meevo gift service.",
       },
-      { property: "og:title", content: "Give Vasken — Gift Cards" },
+      { property: "og:title", content: "Vasken Salon Gift Cards — Give Vasken" },
       {
         property: "og:description",
-        content: "A gift of artistry, attention and exceptional hair care.",
+        content: 
+          "Send a Vasken Salon eGift card toward color, cuts or treatments in White Plains, purchased through the salon's official gift service.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/gifts") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

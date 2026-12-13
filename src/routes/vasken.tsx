@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute } from "@tanstack/react-router";
 import vaskenAsset from "@/assets/vasken-demirjian-at-work.jpg.asset.json";
 import handsAsset from "@/assets/hands-original.jpeg.asset.json";
@@ -28,9 +29,11 @@ export const Route = createFileRoute("/vasken")({
       { property: "og:title", content: "Vasken Demirjian — Master Colorist & Founder" },
       {
         property: "og:description",
-        content: "From antiquities to hair color: the story of Vasken Demirjian.",
+        content: 
+          "From London antiquities dealer to the first American awarded L'Oréal's Color Specialist Degree: the story of Vasken Demirjian, founder of Vasken Salon.",
       },
       { property: "og:type", content: "profile" },
+      { property: "og:url", content: pageUrl("/vasken") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

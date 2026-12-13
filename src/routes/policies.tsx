@@ -1,4 +1,5 @@
 import { SALON_INTERIOR } from "@/lib/salon-media";
+import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { POLICIES, PHONE_DISPLAY, PHONE_HREF } from "@/lib/salon";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/policies")({
           "Before booking at Vasken Salon, review cancellation and no-show charges, payment and gift card policies, cash gratuities and service adjustment guidelines.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/policies") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

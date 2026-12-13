@@ -13,3 +13,5 @@
 - [ ] Confirm FormSubmit inbox delivery — waits on the owner activating the form in info@vaskendemirjian.com and confirming a genuine message arrives.
 - [x] Find existing campaigns in the linked vaskensalon Google Ads account without changing spend or campaign state.
 - [ ] Google Ads billing activation — verified billing is inactive and supplied Google’s billing link; waits on the owner entering payment details in Google.
+
+- [x] Fix three search findings: sharper homepage search wording and service links, page-specific sharing summaries and addresses, and "not found" details for missing pages. Desktop and phone checks and 71 tests passed; publication is still needed.

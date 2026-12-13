@@ -20,3 +20,15 @@ export function salonStructuredData() {
     ),
   };
 }
+
+/** Absolute public address of a page, for self-referencing share tags. */
+export function pageUrl(path: string) {
+  return `${SITE_URL}${path}`;
+}
+
+/** Shown for addresses that do not exist, so they never borrow another page's search details. */
+export const NOT_FOUND_META = [
+  { title: "Page not found | Vasken Salon" },
+  { name: "description", content: "This Vasken Salon page could not be found." },
+  { name: "robots", content: "noindex" },
+];

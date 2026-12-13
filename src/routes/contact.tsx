@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
@@ -32,9 +33,11 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact — Vasken Salon" },
       {
         property: "og:description",
-        content: "A conversation with Vasken Salon. Email, call or visit our White Plains salon.",
+        content: 
+          "Email, call or visit Vasken Salon at 12 City Place, White Plains for appointments and hair enquiries.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/contact") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

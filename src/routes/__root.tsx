@@ -1,3 +1,5 @@
+import { ARTISTS } from "@/lib/salon";
+import { NOT_FOUND_META } from "@/lib/salon-seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -75,9 +77,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+/**
+ * True when the address has no page: nothing beyond the layout matched, or the artist profile
+ * does not exist. A missing profile's own head() is not applied, so the layout answers for it.
+ */
+function isMissingPage(
+  matches: ReadonlyArray<{ routeId: string; params: Record<string, string | undefined> }>,
+) {
+  const leaf = matches.at(-1);
+  if (!leaf || matches.length === 1) return true;
+  return (
+    leaf.routeId === "/artists_/$slug" && !ARTISTS.some((a) => a.slug === leaf.params["slug"])
+  );
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   staticData: { sitemap: false },
-  head: () => ({
+  head: ({ matches }) => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -94,6 +110,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-site-verification", content: "_wI_mTAZRYsrqt-2Ovi_FtcwYv6HCRpatZbyl9qwc3M" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      // Addresses that do not exist must not borrow the salon's default search details.
+      ...(isMissingPage(matches) ? NOT_FOUND_META : []),
     ],
     links: [
       {

@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute } from "@tanstack/react-router";
 import collectionOpening from "@/assets/collection-glass-opening.webp.asset.json";
 import { Collections } from "@/components/site/Collections";
@@ -11,12 +12,14 @@ export const Route = createFileRoute("/products")({
         content:
           "Discover L’Oréal Professionnel, Kérastase, Oribe and K18 at Vasken Salon — exceptional professional care, selected for your hair.",
       },
-      { property: "og:title", content: "The Collection — Vasken Salon" },
+      { property: "og:title", content: "The Hair Care Collection — Vasken Salon" },
       {
         property: "og:description",
-        content: "Four exceptional hair care houses, selected by Vasken Salon.",
+        content: 
+          "L’Oréal Professionnel, Kérastase, Oribe and K18: the four professional hair care lines selected by Vasken Salon in White Plains.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/products") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

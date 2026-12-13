@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import firstVisitHair from "@/assets/first-visit-hair.avif.asset.json";
 import { PageHero } from "@/components/site/PageHero";
@@ -18,9 +19,11 @@ export const Route = createFileRoute("/consultation")({
       { property: "og:title", content: "Your First Visit — Vasken Salon" },
       {
         property: "og:description",
-        content: "Your hair history, your vision, your personal consultation.",
+        content: 
+          "New to Vasken Salon? Share your hair history and goals, then begin with a complimentary color consultation in White Plains.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/consultation") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

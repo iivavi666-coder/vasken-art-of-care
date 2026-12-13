@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -28,9 +29,11 @@ export const Route = createFileRoute("/services")({
       { property: "og:title", content: "Color & Hair Services — Vasken Salon" },
       {
         property: "og:description",
-        content: "Personalized color and master styling in White Plains, New York.",
+        content: 
+          "Balayage, highlights, color correction, precision cuts, blowouts and keratin treatments at Vasken Salon in White Plains. Every color service begins with a complimentary consultation.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/services") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
