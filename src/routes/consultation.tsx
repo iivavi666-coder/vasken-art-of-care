@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import firstVisitHair from "@/assets/first-visit-hair-charcoal.webp.asset.json";
+import firstVisitHair from "@/assets/first-visit-hair.avif.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { SalonWork } from "@/components/site/SalonWork";
 import { BookButton } from "@/components/site/BookButton";
@@ -27,7 +27,6 @@ export const Route = createFileRoute("/consultation")({
   component: () => (
     <>
       <PageHero
-        neutral
         eyebrow="New client consultation — Hair"
         title="Your first hair consultation."
         image={firstVisitHair.url}
