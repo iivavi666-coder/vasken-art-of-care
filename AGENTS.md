@@ -62,3 +62,4 @@ use the editor.
 - Give each public content page one visible descriptive h1; keep decorative brand lettering separate so the page subject stays clear without losing editorial presentation.
 - Generate homepage HairSalon JSON-LD in salon-seo from shared salon address, phone and hours; keep it on the homepage to avoid duplicating business entities across routes.
 - Render social account lists through SocialLinks in the footer and Contact page, reading URLs from salon.ts so both presentations stay aligned.
+- Use PageHero's neutral overlay option for the consultation portrait so shared red-tinted overlays do not recolor its charcoal hair and background.

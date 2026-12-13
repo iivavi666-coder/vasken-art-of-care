@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
-export function PageHero({ eyebrow, title, image, alt, children }: { eyebrow: string; title: ReactNode; image: string; alt: string; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, image, alt, children, neutral = false }: { eyebrow: string; title: ReactNode; image: string; alt: string; children?: ReactNode; neutral?: boolean }) {
   return (
     <section className="grain relative flex min-h-[88vh] items-end overflow-hidden">
       <img src={image} alt={alt} className="img-grade animate-kenburns absolute inset-0 h-full w-full object-cover" />
-      <div className="veil absolute inset-0" />
+      <div className="veil absolute inset-0" style={neutral ? { backgroundImage: "linear-gradient(180deg, rgb(0 0 0 / 8%), rgb(0 0 0 / 12%) 45%, rgb(0 0 0 / 80%))" } : undefined} />
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-60" />
       <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 md:px-10 md:pb-24">
         <p className="eyebrow animate-rise text-cream">{eyebrow}</p>

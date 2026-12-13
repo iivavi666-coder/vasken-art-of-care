@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Remove the remaining purple from the first-visit photo and its overlay; darker lighting and fading hair edges checked on desktop and phone.
+
 - [x] Refine the first-visit photo with subtle shadow depth and softly fading outer hair strands; desktop and phone checks passed at 4K resolution.
 
 - [x] Replace oversized social cards with small icon-and-name links in the footer and Contact page; desktop, tablet and phone checks passed, with unchanged destinations and keyboard access.
