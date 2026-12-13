@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import blonde from "@/assets/hair-long-blonde.jpeg.asset.json";
+import firstVisitHair from "@/assets/first-visit-hair.avif.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { SalonWork } from "@/components/site/SalonWork";
 import { BookButton } from "@/components/site/BookButton";
@@ -29,8 +29,8 @@ export const Route = createFileRoute("/consultation")({
       <PageHero
         eyebrow="New client consultation — Hair"
         title="Your first hair consultation."
-        image={blonde.url}
-        alt="A real Vasken Salon client's long blonde hair"
+        image={firstVisitHair.url}
+        alt="Side profile with long, flowing dark hair"
       >
         <p className="text-lg text-cream/85">It begins with you.</p>
       </PageHero>
