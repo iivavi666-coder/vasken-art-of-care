@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import firstVisitHair from "@/assets/first-visit-hair.avif.asset.json";
+import firstVisitHair from "@/assets/first-visit-hair-4k.webp.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { SalonWork } from "@/components/site/SalonWork";
 import { BookButton } from "@/components/site/BookButton";
