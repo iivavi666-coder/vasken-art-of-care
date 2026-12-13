@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Refine the first-visit photo with subtle shadow depth and softly fading outer hair strands; desktop and phone checks passed at 4K resolution.
+
 - [x] Replace oversized social cards with small icon-and-name links in the footer and Contact page; desktop, tablet and phone checks passed, with unchanged destinations and keyboard access.
 
 - [x] Clarify homepage local services and visit information; add matching HairSalon search details. Desktop and phone checks, independent review and 71 tests passed; publication is still needed.
