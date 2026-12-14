@@ -95,6 +95,18 @@ export const AWARDS = [
   { title: "Rising Star in Retail", by: "Fashion Group International, 2012" },
 ];
 
+/** Editorial recognition, not an award or a new professional credential. */
+export const VASKEN_PRESS = {
+  publication: "Cosmetics & Toiletries",
+  date: "October 2025",
+  author: "Birnur Aral, Ph.D.",
+  article: "Testing Tactics: Decoding Repair and Conditioning Claims to Deliver Real Results in Hair",
+  title: "Expert perspective on healthy hair",
+  description:
+    "Quoted as the owner and color specialist at Vasken Salon, Vasken Demirjian shares his professional perspective on healthy hair, elasticity, cuticle condition and recognizing damage.",
+  quote: "Healthy hair is shiny, bouncy, abundant and radiant.",
+} as const;
+
 export type Artist = {
   slug: string;
   name: string;

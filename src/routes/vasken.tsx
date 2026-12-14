@@ -12,7 +12,7 @@ import founderFilm from "@/assets/founder-film.mp4.asset.json";
 import founderPoster from "@/assets/founder-film-poster.jpg.asset.json";
 import additionalArt from "@/assets/founder-mineral-art.jpg.asset.json";
 import { NEW_FOUNDER_FILMS, SALON_INTERIOR } from "@/lib/salon-media";
-import { AWARDS, ESTABLISHED_YEAR } from "@/lib/salon";
+import { AWARDS, ESTABLISHED_YEAR, VASKEN_PRESS } from "@/lib/salon";
 
 const { reception } = SALON_INTERIOR;
 
@@ -175,7 +175,7 @@ function VaskenPage() {
       <section className="bg-paper text-primary">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
           <Reveal>
-            <h2 className="display-md">Distinctions</h2>
+            <h2 className="display-md">Awards & recognition</h2>
           </Reveal>
           <ul className="mt-12 grid gap-px bg-primary/20 md:grid-cols-3">
             {AWARDS.map((a) => (
@@ -188,6 +188,24 @@ function VaskenPage() {
               <BookButton tone="solid" label="Book with Vasken" />
             </li>
           </ul>
+          <Reveal className="mt-16 border-t border-primary/25 pt-10">
+            <p className="eyebrow text-primary/70">Editorial recognition · {VASKEN_PRESS.date}</p>
+            <h3 className="mt-5 font-serif text-3xl md:text-4xl">{VASKEN_PRESS.title}</h3>
+            <p className="mt-5 max-w-3xl text-primary/85">{VASKEN_PRESS.description}</p>
+            <figure className="mt-8 max-w-3xl">
+              <blockquote className="font-serif text-2xl md:text-3xl">
+                “{VASKEN_PRESS.quote}”
+              </blockquote>
+              <figcaption className="mt-4 text-sm text-primary/70">
+                Vasken Demirjian, quoted in {VASKEN_PRESS.publication}
+              </figcaption>
+            </figure>
+            <p className="mt-8 max-w-3xl text-sm text-primary/70">
+              <cite className="not-italic">{VASKEN_PRESS.article}</cite>
+              <br />
+              By {VASKEN_PRESS.author} · {VASKEN_PRESS.publication} · {VASKEN_PRESS.date}
+            </p>
+          </Reveal>
         </div>
       </section>
 

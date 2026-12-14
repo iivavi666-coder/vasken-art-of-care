@@ -34,7 +34,7 @@ use the editor.
 ## Project rules
 
 - Keep former account URLs as redirect-only routes to the public homepage, so old account links remain usable without reintroducing member screens.
-- Salon facts (hours, team, services, booking link) live only in `src/lib/salon.ts`; pages read from it so details change in one place.
+- Salon facts and editorial recognition live in `src/lib/salon.ts`; pages share them, keeping press features separate from awards for accurate attribution.
 - Shared site chrome (header, footer, logo, reveal motion) lives in `src/components/site/`; all styling uses tokens/utilities in `src/styles.css`.
 - Preload only the homepage opening photo; HeroFilm renders a static first frame without a timer or control, so removing slideshow controls never leaves unstoppable motion.
 

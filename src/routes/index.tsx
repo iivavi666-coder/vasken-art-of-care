@@ -22,6 +22,7 @@ import {
   ADDRESS_LINE_2,
   ARTISTS,
   AWARDS,
+  VASKEN_PRESS,
   ESTABLISHED_YEAR,
   HOME_REVIEWS,
   HAIR_SERVICES,
@@ -342,6 +343,14 @@ function Home() {
               </Reveal>
             ))}
           </ul>
+          <Reveal className="mt-10 border-b border-primary/25 pb-8">
+            <p className="eyebrow text-primary/70">Editorial recognition · {VASKEN_PRESS.date}</p>
+            <h3 className="mt-4 font-serif text-2xl md:text-3xl">{VASKEN_PRESS.publication}</h3>
+            <p className="mt-3 max-w-3xl text-primary/85">{VASKEN_PRESS.description}</p>
+            <Link to="/vasken" className="link-luxe mt-6 inline-flex text-primary">
+              Explore Vasken’s expertise
+            </Link>
+          </Reveal>
         </div>
       </section>
 

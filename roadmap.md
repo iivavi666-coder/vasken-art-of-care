@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Add the supplied Cosmetics & Toiletries recognition to the homepage honors area and Vasken’s founder page, clearly separate from awards; desktop and phone checks and all 71 tests passed.
+
 - [x] Remove the remaining purple from the first-visit photo and its overlay; darker lighting and fading hair edges checked on desktop and phone.
 
 - [x] Refine the first-visit photo with subtle shadow depth and softly fading outer hair strands; desktop and phone checks passed at 4K resolution.
