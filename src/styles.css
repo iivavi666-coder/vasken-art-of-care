@@ -788,6 +788,3 @@ main { transition: filter 600ms var(--ease-luxe); }
 .article-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-family: var(--font-body); font-size: 1rem; }
 .article-body th, .article-body td { border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); padding: 0.6em 0.9em; text-align: left; vertical-align: top; }
 .article-body pre { overflow-x: auto; padding: 1em; background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: 0.95rem; }
-
-/* The owner's wordmark is set in a plain light grotesque, not the site's extended display face. */
-.logo-mark { font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif; font-weight: 400; font-stretch: normal; }
