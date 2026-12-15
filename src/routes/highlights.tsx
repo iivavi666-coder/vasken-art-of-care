@@ -3,6 +3,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
+import { ServiceTags } from "@/components/site/ServiceTags";
 import { TouchPhoto } from "@/components/site/TouchPhoto";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 import { Button } from "@/components/ui/button";
@@ -218,6 +219,7 @@ function HighlightsPage() {
         </div>
       </section>
 
+      <ServiceTags current="highlights" />
       <VisitAndReviews />
     </>
   );

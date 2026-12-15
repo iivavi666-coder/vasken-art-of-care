@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { ARTISTS, SITE_URL } from "@/lib/salon";
+import { SERVICE_PAGES } from "@/lib/service-pages";
 import {
   isSitemapRouteIncluded,
   sitemapPathForLocation,
@@ -28,6 +29,19 @@ export const Route = createFileRoute("/sitemap.xml")({
               hash: "",
             });
             const path = sitemapPathForLocation(router, location, artistRouteId);
+            if (path) entries.push({ path });
+          }
+        }
+        const serviceRouteId = "/$service";
+        if (isSitemapRouteIncluded(router.routesById[serviceRouteId])) {
+          for (const page of SERVICE_PAGES) {
+            const location = router.buildLocation({
+              to: "/$service",
+              params: { service: page.slug },
+              search: () => ({}),
+              hash: "",
+            });
+            const path = sitemapPathForLocation(router, location, serviceRouteId);
             if (path) entries.push({ path });
           }
         }

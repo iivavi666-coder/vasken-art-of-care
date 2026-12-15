@@ -9,6 +9,7 @@ import { HeroFilm } from "@/components/site/HeroFilm";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
 import { Collections } from "@/components/site/Collections";
 import { SalonWork } from "@/components/site/SalonWork";
+import { ServiceTags } from "@/components/site/ServiceTags";
 import { SALON_INTERIOR, NEW_CLIENT_FILM } from "@/lib/salon-media";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 import { ArtMotion } from "@/components/site/ArtMotion";
@@ -501,6 +502,7 @@ function Home() {
       </section>
 
       {/* PARTNERS MARQUEE */}
+      <ServiceTags />
       <section className="overflow-hidden border-y border-hairline bg-background py-10">
         <div className="animate-marquee flex w-max gap-20 whitespace-nowrap">
           {[...Array(4)].flatMap((_, k) =>

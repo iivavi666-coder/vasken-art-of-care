@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
+import { ServiceTags } from "@/components/site/ServiceTags";
 import { MediaBackdrop } from "@/components/site/MediaBackdrop";
 import { EDITORIAL_FILMS, SALON_INTERIOR } from "@/lib/salon-media";
 import {
@@ -143,6 +144,8 @@ function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <ServiceTags />
 
       <section className="bg-paper text-primary">
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-3 md:px-10">

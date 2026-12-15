@@ -104,3 +104,18 @@ export const ICY_BLONDE_FILM = {
   poster: icyBlondePoster.url,
   title: "Icy blonde, by Vasken",
 };
+
+/** Openers for the service search pages: real salon work where it shows the service, the salon itself otherwise. */
+export const SERVICE_PAGE_HERO: Record<string, { src: string; alt: string; neutral?: boolean } | undefined> = {
+  balayage: { src: honey.url, alt: "Honey blonde styling from Vasken Salon", neutral: true },
+  "hair-color": { src: red.url, alt: "Red hair color from the salon's original collection", neutral: true },
+  "color-correction": { src: golden.url, alt: "Golden blonde waves photographed at Vasken Salon", neutral: true },
+  haircuts: { src: layers.url, alt: "Brunette layers with warm highlights from Vasken Salon", neutral: true },
+  blowouts: { src: long.url, alt: "Long blonde hair photographed from behind at Vasken Salon", neutral: true },
+  "keratin-treatment": { src: interiorStation.url, alt: "A styling station at Vasken Salon" },
+  "hair-treatments": { src: interiorShampoo.url, alt: "The softly lit shampoo lounge at Vasken Salon" },
+  "hair-extensions": { src: interiorIsland.url, alt: "The styling island at Vasken Salon" },
+};
+export const SERVICE_PAGE_FILM: Record<string, typeof NEW_CLIENT_FILM | undefined> = {
+  "hair-color": NEW_CLIENT_FILM,
+};

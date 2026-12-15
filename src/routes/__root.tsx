@@ -1,4 +1,5 @@
 import { ARTISTS } from "@/lib/salon";
+import { findServicePage } from "@/lib/service-pages";
 import { NOT_FOUND_META } from "@/lib/salon-seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -92,6 +93,7 @@ function isMissingPage(
   if (!leaf || matches.length === 1) return true;
   // A missing or unpublished journal article has no loader data.
   if (leaf.routeId === "/blog_/$slug") return leaf.loaderData === undefined;
+  if (leaf.routeId === "/$service") return !findServicePage(leaf.params["service"]);
   return leaf.routeId === "/artists_/$slug" && !ARTISTS.some((a) => a.slug === leaf.params["slug"]);
 }
 

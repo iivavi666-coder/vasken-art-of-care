@@ -9,6 +9,7 @@ import {
   sitemapStaticPaths,
   sitemapXML,
 } from "./sitemap";
+import { SERVICE_PAGES } from "./service-pages";
 
 describe("Vasken public sitemap", () => {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
@@ -50,6 +51,31 @@ describe("Vasken public sitemap", () => {
       "/artists/lisa",
       "/artists/mauro",
       "/artists/unal",
+    ]);
+  });
+
+  it("resolves every service search page at its own top-level address", () => {
+    const paths = SERVICE_PAGES.map((page) =>
+      sitemapPathForLocation(
+        router,
+        router.buildLocation({
+          to: "/$service",
+          params: { service: page.slug },
+          search: () => ({}),
+          hash: "",
+        }),
+        "/$service",
+      ),
+    );
+    expect(paths).toEqual([
+      "/balayage",
+      "/hair-color",
+      "/color-correction",
+      "/haircuts",
+      "/blowouts",
+      "/keratin-treatment",
+      "/hair-treatments",
+      "/hair-extensions",
     ]);
   });
 
