@@ -39,11 +39,11 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "preload", as: "image", href: hero, fetchPriority: "high" }],
     meta: [
-      { title: "Vasken Salon | Hair Salon in White Plains, NY — Color & Cuts" },
+      { title: "Vasken Salon | White Plains, NY Hair Salon — Color & Balayage" },
       {
         name: "description",
         content:
-          "Vasken Salon is a hair salon at 12 City Place, White Plains, NY for balayage, highlights, color correction, precision cuts and treatments. Book online or call.",
+          "Master colorist Vasken Demirjian’s hair salon in White Plains, NY. Balayage, highlights, color correction and cuts. Complimentary color consultation — book online.",
       },
       { property: "og:title", content: "Vasken Salon — Hair Salon in White Plains, New York" },
       {

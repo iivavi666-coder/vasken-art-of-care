@@ -21,3 +21,4 @@
 - [x] Fix three search findings: sharper homepage search wording and service links, page-specific sharing summaries and addresses, and "not found" details for missing pages. Desktop and phone checks and 71 tests passed; publication is still needed.
 
 - [x] Add the Journal (blog) fed by RankYak: articles table, secret-checked webhook, `/blog` list and article pages, sitemap entries and footer link. Webhook, desktop and phone checks and all 78 tests passed with a test article, since removed; publication is still needed before RankYak can reach it.
+- [x] Strengthen the homepage's Google title and description (SEO finding).
