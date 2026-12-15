@@ -996,3 +996,11 @@ main { transition: filter 600ms var(--ease-luxe); }
   .service-motion-toggle:hover, .service-motion-toggle:focus-visible { border-color: var(--primary); }
   .services-still .service-card { position: relative; top: auto; rotate: none; margin-bottom: 0.5rem; box-shadow: none; }
 }
+
+/* Services on phones: the same pile, capped at eight strips so the open card always fits the screen. */
+@media (max-width: 899px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .service-card { position: sticky; top: calc(4.75rem + min(var(--i), 7) * 2.5rem); padding-top: 0.5rem; margin-bottom: 1.25rem; box-shadow: 0 -0.75rem 1.5rem -1rem var(--ink); }
+  .service-card > * { line-height: 1.25; }
+  .service-motion-toggle { display: block; position: fixed; left: 1rem; bottom: 1rem; z-index: 40; padding: 0.7rem 1rem; border: 1px solid var(--hairline); border-radius: 999px; background: var(--ink); color: var(--paper); }
+  .services-still .service-card { position: relative; top: auto; margin-bottom: 0.5rem; box-shadow: none; }
+}

@@ -74,7 +74,6 @@ use the editor.
 - Photos ship as WebP no wider than 1440px; keep superseded asset pointers in place rather than deleting them, because the published site still requests the old URLs until the next publish.
 
 - Scroll motion: Lenis (SmoothScroll in the root) drives GSAP ScrollTrigger; page effects go through `useScrollMotion` with the queries in `src/lib/motion.ts`, pinning is done with CSS sticky stages gated to wide screens and no reduced motion, so phones never pin or scroll sideways.
-- AutoReveal animates un-wrapped headings, photos, list items and cards with the Web Animations API (no classes or hidden markup), so content can never stay invisible or cause hydration mismatches; the homepage uses explicit Reveal instead.
+- AutoReveal animates un-wrapped headings, photos, list items and cards with the Web Animations API, so content never stays hidden or mismatches hydration; the homepage uses Reveal.
 - The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
-- Services lists render `.service-card` items that stack with sticky offsets from `--i` only on wide, tall screens; Reveal accepts `style` for such variables.
-- Services has a visitor-facing Pause motion button (`services-still` wrapper class) that turns the stacked cards into plain rows; keep it whenever the stack changes, and keep cards free of decorative initials (owner rejected them).
+- Services `.service-card` items stack by sticky offsets from `--i` (eight-strip cap on phones); keep the Pause motion button (`services-still`) and no decorative initials (owner rejected them).
