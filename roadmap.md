@@ -26,4 +26,4 @@
 - [x] Restore the original logo and browser-tab icon on the website; the new logo stays on printed pieces only (owner preferred the original on the web).
 - [x] Finish the five Journal articles: each confirmed on the live site (desktop and phone) and in the live sitemap. Owner still to confirm the gloss, bridal-trial and Keratin Complex details.
 - [x] Make the five Journal articles more engaging: rewritten with stronger openings and a magazine layout with tall real-salon photos; desktop and phone checks passed. The layout needs publishing to reach the live site.
-- [ ] Place the owner's own photos in the Journal articles — waits on the owner uploading them.
+- [ ] Place the 13 uploaded photos in the Journal articles — waits on the owner confirming they have the right to use them (one carries a press-agency copyright line and stays out).
