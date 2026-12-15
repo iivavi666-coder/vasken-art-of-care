@@ -1,3 +1,5 @@
+import { sanitizeArticleHtml } from "./article-html";
+
 // Article bodies arrive as one HTML string. The reading page shows each chapter in its own
 // panel with a chapter index beside it, so the body is cut at its top-level h2 headings.
 export type ArticleSection = {
@@ -35,6 +37,8 @@ function plainText(html: string): string {
 
 /** Cuts an article at headings that are not inside another block, such as a summary card. */
 export function splitArticle(html: string): ArticleSection[] {
+  // Sanitize the whole document before cutting it: old rows and future deliveries are safe.
+  html = sanitizeArticleHtml(html);
   const cuts: number[] = [];
   let depth = 0;
   for (const match of html.matchAll(BLOCK_OR_H2)) {
