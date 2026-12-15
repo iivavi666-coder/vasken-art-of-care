@@ -1,12 +1,14 @@
-3 of 15 findings are failing.
+# SEO review
+
+1 of 15 findings is failing. These checks last ran on December 13, before your newest service pages were added, so they do not yet cover those pages.
 
 | Finding | Level | State |
 | --- | --- | --- |
-| Some pages share generic salon metadata | mid | failing |
-| Strengthen the homepage’s search visibility | low | failing |
-| Some pages lack their own sharing descriptions | low | failing |
+| Strengthen the homepage’s search snippet | low | failing |
 | Public pages explain the salon and its services | low | passing |
-| Business structured data is present | low | passing |
+| Search metadata describes the salon | low | passing |
+| Share previews describe the pages | low | passing |
+| Salon business details are structured | low | passing |
 | Google Search Console is set up | low | passing |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
