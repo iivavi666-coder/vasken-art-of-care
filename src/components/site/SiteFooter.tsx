@@ -89,6 +89,9 @@ export function SiteFooter() {
             <Link to="/consultation" className="eyebrow hover:text-cream">
               First Visit
             </Link>
+            <Link to="/blog" className="eyebrow hover:text-cream">
+              Journal
+            </Link>
             <Link to="/policies" className="eyebrow hover:text-cream">
               Policies
             </Link>

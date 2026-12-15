@@ -79,13 +79,19 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 /**
  * True when the address has no page: nothing beyond the layout matched, or the artist profile
- * does not exist. A missing profile's own head() is not applied, so the layout answers for it.
+ * or journal article does not exist. A missing page's own head() is not applied, so the layout answers for it.
  */
 function isMissingPage(
-  matches: ReadonlyArray<{ routeId: string; params: Record<string, string | undefined> }>,
+  matches: ReadonlyArray<{
+    routeId: string;
+    params: Record<string, string | undefined>;
+    loaderData?: unknown;
+  }>,
 ) {
   const leaf = matches.at(-1);
   if (!leaf || matches.length === 1) return true;
+  // A missing or unpublished journal article has no loader data.
+  if (leaf.routeId === "/blog_/$slug") return leaf.loaderData === undefined;
   return (
     leaf.routeId === "/artists_/$slug" && !ARTISTS.some((a) => a.slug === leaf.params["slug"])
   );

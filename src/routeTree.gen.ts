@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArtistsRouteImport } from './routes/artists'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GiftsRouteImport } from './routes/gifts'
@@ -27,8 +28,10 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as VaskenRouteImport } from './routes/vasken'
 import { Route as ArtistsSlugRouteImport } from './routes/artists_.$slug'
+import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as ServicesCategoryRouteImport } from './routes/services_.$category'
 import { Route as TeamSlugRouteImport } from './routes/team_.$slug'
+import { Route as ApiPublicRankyakWebhookRouteImport } from './routes/api/public/rankyak-webhook'
 import { Route as ServicesCategorySplatRouteImport } from './routes/services_.$category.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -44,6 +47,11 @@ const ArtistsRoute = ArtistsRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConsultationRoute = ConsultationRouteImport.update({
@@ -122,6 +130,11 @@ const ArtistsSlugRoute = ArtistsSlugRouteImport.update({
   path: '/artists/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog_/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesCategoryRoute = ServicesCategoryRouteImport.update({
   id: '/services_/$category',
   path: '/services/$category',
@@ -130,6 +143,11 @@ const ServicesCategoryRoute = ServicesCategoryRouteImport.update({
 const TeamSlugRoute = TeamSlugRouteImport.update({
   id: '/team_/$slug',
   path: '/team/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRankyakWebhookRoute = ApiPublicRankyakWebhookRouteImport.update({
+  id: '/api/public/rankyak-webhook',
+  path: '/api/public/rankyak-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesCategorySplatRoute = ServicesCategorySplatRouteImport.update({
@@ -142,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/artists': typeof ArtistsRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/gifts': typeof GiftsRoute
@@ -157,14 +176,17 @@ export interface FileRoutesByFullPath {
   '/team': typeof TeamRoute
   '/vasken': typeof VaskenRoute
   '/artists/$slug': typeof ArtistsSlugRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/services/$category': typeof ServicesCategoryRouteWithChildren
   '/team/$slug': typeof TeamSlugRoute
+  '/api/public/rankyak-webhook': typeof ApiPublicRankyakWebhookRoute
   '/services/$category/$': typeof ServicesCategorySplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/artists': typeof ArtistsRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/gifts': typeof GiftsRoute
@@ -180,8 +202,10 @@ export interface FileRoutesByTo {
   '/team': typeof TeamRoute
   '/vasken': typeof VaskenRoute
   '/artists/$slug': typeof ArtistsSlugRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/services/$category': typeof ServicesCategoryRouteWithChildren
   '/team/$slug': typeof TeamSlugRoute
+  '/api/public/rankyak-webhook': typeof ApiPublicRankyakWebhookRoute
   '/services/$category/$': typeof ServicesCategorySplatRoute
 }
 export interface FileRoutesById {
@@ -189,6 +213,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/artists': typeof ArtistsRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/gifts': typeof GiftsRoute
@@ -204,8 +229,10 @@ export interface FileRoutesById {
   '/team': typeof TeamRoute
   '/vasken': typeof VaskenRoute
   '/artists_/$slug': typeof ArtistsSlugRoute
+  '/blog_/$slug': typeof BlogSlugRoute
   '/services_/$category': typeof ServicesCategoryRouteWithChildren
   '/team_/$slug': typeof TeamSlugRoute
+  '/api/public/rankyak-webhook': typeof ApiPublicRankyakWebhookRoute
   '/services_/$category/$': typeof ServicesCategorySplatRoute
 }
 export interface FileRouteTypes {
@@ -214,6 +241,7 @@ export interface FileRouteTypes {
     | '/'
     | '/artists'
     | '/auth'
+    | '/blog'
     | '/consultation'
     | '/contact'
     | '/gifts'
@@ -229,14 +257,17 @@ export interface FileRouteTypes {
     | '/team'
     | '/vasken'
     | '/artists/$slug'
+    | '/blog/$slug'
     | '/services/$category'
     | '/team/$slug'
+    | '/api/public/rankyak-webhook'
     | '/services/$category/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/artists'
     | '/auth'
+    | '/blog'
     | '/consultation'
     | '/contact'
     | '/gifts'
@@ -252,14 +283,17 @@ export interface FileRouteTypes {
     | '/team'
     | '/vasken'
     | '/artists/$slug'
+    | '/blog/$slug'
     | '/services/$category'
     | '/team/$slug'
+    | '/api/public/rankyak-webhook'
     | '/services/$category/$'
   id:
     | '__root__'
     | '/'
     | '/artists'
     | '/auth'
+    | '/blog'
     | '/consultation'
     | '/contact'
     | '/gifts'
@@ -275,8 +309,10 @@ export interface FileRouteTypes {
     | '/team'
     | '/vasken'
     | '/artists_/$slug'
+    | '/blog_/$slug'
     | '/services_/$category'
     | '/team_/$slug'
+    | '/api/public/rankyak-webhook'
     | '/services_/$category/$'
   fileRoutesById: FileRoutesById
 }
@@ -284,6 +320,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArtistsRoute: typeof ArtistsRoute
   AuthRoute: typeof AuthRoute
+  BlogRoute: typeof BlogRoute
   ConsultationRoute: typeof ConsultationRoute
   ContactRoute: typeof ContactRoute
   GiftsRoute: typeof GiftsRoute
@@ -299,8 +336,10 @@ export interface RootRouteChildren {
   TeamRoute: typeof TeamRoute
   VaskenRoute: typeof VaskenRoute
   ArtistsSlugRoute: typeof ArtistsSlugRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   ServicesCategoryRoute: typeof ServicesCategoryRouteWithChildren
   TeamSlugRoute: typeof TeamSlugRoute
+  ApiPublicRankyakWebhookRoute: typeof ApiPublicRankyakWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -324,6 +363,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/consultation': {
@@ -431,6 +477,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtistsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog_/$slug': {
+      id: '/blog_/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services_/$category': {
       id: '/services_/$category'
       path: '/services/$category'
@@ -443,6 +496,13 @@ declare module '@tanstack/react-router' {
       path: '/team/$slug'
       fullPath: '/team/$slug'
       preLoaderRoute: typeof TeamSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/rankyak-webhook': {
+      id: '/api/public/rankyak-webhook'
+      path: '/api/public/rankyak-webhook'
+      fullPath: '/api/public/rankyak-webhook'
+      preLoaderRoute: typeof ApiPublicRankyakWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services_/$category/$': {
@@ -470,6 +530,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArtistsRoute: ArtistsRoute,
   AuthRoute: AuthRoute,
+  BlogRoute: BlogRoute,
   ConsultationRoute: ConsultationRoute,
   ContactRoute: ContactRoute,
   GiftsRoute: GiftsRoute,
@@ -485,8 +546,10 @@ const rootRouteChildren: RootRouteChildren = {
   TeamRoute: TeamRoute,
   VaskenRoute: VaskenRoute,
   ArtistsSlugRoute: ArtistsSlugRoute,
+  BlogSlugRoute: BlogSlugRoute,
   ServicesCategoryRoute: ServicesCategoryRouteWithChildren,
   TeamSlugRoute: TeamSlugRoute,
+  ApiPublicRankyakWebhookRoute: ApiPublicRankyakWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

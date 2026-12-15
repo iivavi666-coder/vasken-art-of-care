@@ -63,3 +63,4 @@ use the editor.
 - Generate homepage HairSalon JSON-LD in salon-seo from shared salon address, phone and hours; keep it on the homepage to avoid duplicating business entities across routes.
 - Render social account lists through SocialLinks in the footer and Contact page, reading URLs from salon.ts so both presentations stay aligned.
 - Use PageHero's neutral overlay option for the consultation portrait so shared red-tinted overlays do not recolor its charcoal hair and background.
+- Journal articles are data: RankYak writes them to the `articles` table through the secret-checked server route `/api/public/rankyak-webhook` (logic in `rankyak.server.ts`, testable without a database); pages read published rows via `articles.functions.ts`, so content never lives in code files and drafts stay hidden.

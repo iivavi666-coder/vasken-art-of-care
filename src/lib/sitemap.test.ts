@@ -13,10 +13,11 @@ import {
 describe("Vasken public sitemap", () => {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-  it("includes all ten public static pages without the sitemap endpoint or slug template", () => {
+  it("includes all eleven public static pages without the sitemap endpoint or slug template", () => {
     expect(sitemapStaticPaths(router)).toEqual([
       "/",
       "/artists",
+      "/blog",
       "/consultation",
       "/contact",
       "/gifts",

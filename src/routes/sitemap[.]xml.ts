@@ -31,6 +31,25 @@ export const Route = createFileRoute("/sitemap.xml")({
             if (path) entries.push({ path });
           }
         }
+        // Published journal articles come from the database; a failed read leaves the rest intact.
+        const articleRouteId = "/blog_/$slug";
+        if (isSitemapRouteIncluded(router.routesById[articleRouteId])) {
+          try {
+            const { fetchArticleSitemapEntries } = await import("@/lib/articles.server");
+            for (const article of await fetchArticleSitemapEntries()) {
+              const location = router.buildLocation({
+                to: "/blog/$slug",
+                params: { slug: article.slug },
+                search: () => ({}),
+                hash: "",
+              });
+              const path = sitemapPathForLocation(router, location, articleRouteId);
+              if (path) entries.push(article.lastmod ? { path, lastmod: article.lastmod } : { path });
+            }
+          } catch (error) {
+            console.error("[sitemap] journal articles unavailable", error);
+          }
+        }
         if (entries.length === 0) {
           return new Response("No public pages are included in this sitemap.", {
             status: 404,
