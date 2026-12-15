@@ -64,4 +64,4 @@ use the editor.
 - Render social account lists through SocialLinks in the footer and Contact page, reading URLs from salon.ts so both presentations stay aligned.
 - Use PageHero's neutral overlay option for the consultation portrait so shared red-tinted overlays do not recolor its charcoal hair and background.
 - Journal articles are data: RankYak writes them to the `articles` table through the secret-checked server route `/api/public/rankyak-webhook` (logic in `rankyak.server.ts`, testable without a database); pages read published rows via `articles.functions.ts`, so content never lives in code files and drafts stay hidden.
-- The "Book your consultation" block is part of the article page template, not article HTML, so every RankYak article gets it and RankYak updates cannot remove it.
+- The article page template, not article HTML, carries both consultation links (under the title and the closing "Book your consultation" block), so every RankYak article gets them and RankYak updates cannot remove them.

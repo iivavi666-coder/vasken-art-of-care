@@ -119,6 +119,13 @@ function ArticlePage() {
             </p>
           )}
           <h1 className="mt-5 font-serif text-4xl leading-[1.1] md:text-6xl">{a.title}</h1>
+          <Link
+            to="/consultation"
+            className="group eyebrow mt-10 inline-flex items-center gap-4 border border-primary px-6 py-3.5 text-cream transition-colors duration-500 hover:bg-primary hover:text-primary-foreground"
+          >
+            Book a complimentary consultation
+            <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </header>
       <div className="mx-auto max-w-[900px] px-6 pb-24 md:px-10">
