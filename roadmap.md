@@ -1,5 +1,9 @@
 # Current tasks
 
+- [x] Review New York search evidence and submit the updated 33-page sitemap to the verified Google Search Console property.
+- [x] Prepare 500 distinct salon and hair-service hashtags as a downloadable social-post library, including hair, short-hair and bob tags; owner chose to keep them off the website.
+- [x] Address the request for guaranteed top Google rankings: explain that rankings cannot be guaranteed and prioritize measured White Plains search growth instead.
+
 - [x] Finish the nine service search pages and keyword tags: desktop, phone, navigation, metadata and sitemap verified; all 93 tests passed.
 
 - [x] Add the supplied Cosmetics & Toiletries recognition to the homepage honors area and Vasken’s founder page, clearly separate from awards; desktop and phone checks and all 71 tests passed.
