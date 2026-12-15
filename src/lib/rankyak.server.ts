@@ -47,6 +47,39 @@ export interface RankyakDeps {
   secret: string | undefined;
   /** Replaces the article with the same id, or adds it. Throws on failure. */
   upsert: (row: ArticleRow) => Promise<void>;
+  /** Tells the owner about a saved article. Optional; a failure never fails the delivery. */
+  notify?: (notice: ArticleNotice) => Promise<void>;
+}
+
+export interface ArticleNotice {
+  subject: string;
+  text: string;
+  /** Names this one delivery, so a retried delivery sends one email. */
+  key: string;
+}
+
+/** The review email for one saved article. Wording uses RankYak's event and the saved status. */
+export function articleNotice(event: string, row: ArticleRow, receivedAt: Date): ArticleNotice {
+  const live = row.status === "published";
+  const action = !live
+    ? "moved an article to draft"
+    : event === "article.updated"
+      ? "updated an article"
+      : "published an article";
+  const lines = [
+    `RankYak ${action} on the Vasken Salon Journal.`,
+    "",
+    `Title: ${row.title}`,
+    `Status: ${live ? "Published" : "Draft (hidden from visitors)"}`,
+    ...(live ? [`Review it: ${articleUrl(row.slug)}`] : []),
+    ...(row.excerpt ? ["", `Excerpt: ${row.excerpt}`] : []),
+  ];
+  const stamp = row.updated_at ?? receivedAt.toISOString().slice(0, 16);
+  return {
+    subject: `RankYak ${action}: ${row.title}`.slice(0, 200),
+    text: lines.join("\n"),
+    key: `rankyak-${row.id}-${event}-${row.status}-${stamp}`,
+  };
 }
 
 function secretMatches(received: string | null, expected: string): boolean {
@@ -98,7 +131,16 @@ export async function handleRankyakWebhook(request: Request, deps: RankyakDeps):
       );
     }
     const { article, status } = parsed.data;
-    await deps.upsert({ ...article, status });
+    const row: ArticleRow = { ...article, status };
+    await deps.upsert(row);
+    if (deps.notify) {
+      try {
+        await deps.notify(articleNotice(parsed.data.event, row, new Date()));
+      } catch (error) {
+        // The article is saved; a missed email must not make RankYak retry the delivery.
+        console.error("[rankyak-webhook] owner email failed", error);
+      }
+    }
     return Response.json({ url: articleUrl(article.slug) });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unexpected error";

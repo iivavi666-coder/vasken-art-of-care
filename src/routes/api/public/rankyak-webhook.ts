@@ -11,6 +11,14 @@ async function handle(request: Request): Promise<Response> {
       const { error } = await supabaseAdmin.from("articles").upsert(row, { onConflict: "id" });
       if (error) throw new Error(`Could not save the article: ${error.message}`);
     },
+    notify: async ({ subject, text, key }) => {
+      const { notifyOwner } = await import("@lovable.dev/email-js");
+      const result = await notifyOwner(
+        { subject, text },
+        { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: key },
+      );
+      console.log("owner notification", JSON.stringify(result));
+    },
   });
 }
 

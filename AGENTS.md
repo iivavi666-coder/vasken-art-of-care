@@ -65,3 +65,4 @@ use the editor.
 - Use PageHero's neutral overlay option for the consultation portrait so shared red-tinted overlays do not recolor its charcoal hair and background.
 - Journal articles are data: RankYak writes them to the `articles` table through the secret-checked server route `/api/public/rankyak-webhook` (logic in `rankyak.server.ts`, testable without a database); pages read published rows via `articles.functions.ts`, so content never lives in code files and drafts stay hidden.
 - The article page template, not article HTML, carries both consultation links (under the title and the closing "Book your consultation" block), so every RankYak article gets them and RankYak updates cannot remove them.
+- After the RankYak webhook saves an article it emails the project owner through the owner notification (no email domain); the email is built by `articleNotice` and a failed email never fails the delivery, so RankYak does not retry a saved article.

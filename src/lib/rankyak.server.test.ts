@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { handleRankyakWebhook, type ArticleRow } from "./rankyak.server";
+import { articleNotice, handleRankyakWebhook, type ArticleRow } from "./rankyak.server";
 
 const SECRET = "test-secret";
 const article = {
@@ -95,5 +95,75 @@ describe("RankYak webhook", () => {
     );
     expect(response.status).toBe(500);
     expect(upsert).not.toHaveBeenCalled();
+  });
+});
+
+describe("RankYak owner email", () => {
+  const row: ArticleRow = { ...article, status: "published" };
+  const at = new Date("2026-12-15T01:40:30Z");
+
+  it("names a published article and links to it for review", () => {
+    const notice = articleNotice("article.published", row, at);
+    expect(notice.subject).toBe("RankYak published an article: Balayage care");
+    expect(notice.text).toContain("Review it: https://www.vaskensalon.com/blog/balayage-care");
+  });
+
+  it("names an update, and gives each update its own key", () => {
+    const first = articleNotice(
+      "article.updated",
+      { ...row, updated_at: "2026-01-02T00:00:00Z" },
+      at,
+    );
+    const second = articleNotice(
+      "article.updated",
+      { ...row, updated_at: "2026-01-03T00:00:00Z" },
+      at,
+    );
+    expect(first.subject).toBe("RankYak updated an article: Balayage care");
+    expect(first.key).not.toBe(second.key);
+  });
+
+  it("says a draft is hidden and gives no link", () => {
+    const notice = articleNotice("article.updated", { ...row, status: "draft" }, at);
+    expect(notice.text).toContain("Draft (hidden from visitors)");
+    expect(notice.text).not.toContain("Review it:");
+  });
+
+  it("emails once per saved article, never for a ping or a refused request", async () => {
+    const notify = vi.fn(async () => {});
+    const upsert = vi.fn(async () => {});
+    const post = (body: unknown, secret: string) =>
+      handleRankyakWebhook(
+        new Request("https://preview.invalid/api/public/rankyak-webhook", {
+          method: "POST",
+          headers: { "x-rankyak-secret": secret },
+          body: JSON.stringify(body),
+        }),
+        { secret: SECRET, upsert, notify },
+      );
+    const payload = { event: "article.published", status: "published", article };
+    await post({ event: "ping" }, SECRET);
+    await post(payload, "wrong");
+    expect(notify).not.toHaveBeenCalled();
+    await post(payload, SECRET);
+    expect(notify).toHaveBeenCalledTimes(1);
+  });
+
+  it("still accepts the article when the email fails", async () => {
+    const response = await handleRankyakWebhook(
+      new Request("https://preview.invalid/api/public/rankyak-webhook", {
+        method: "POST",
+        headers: { "x-rankyak-secret": SECRET },
+        body: JSON.stringify({ event: "article.published", status: "published", article }),
+      }),
+      {
+        secret: SECRET,
+        upsert: async () => {},
+        notify: async () => {
+          throw new Error("mail down");
+        },
+      },
+    );
+    expect(response.status).toBe(200);
   });
 });
