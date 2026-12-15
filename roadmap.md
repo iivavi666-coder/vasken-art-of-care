@@ -35,3 +35,25 @@
 - [x] Checked every photo on every page: 13 heavy salon photos converted to lighter copies, article opening photos keep their tall shape on wide screens, article photos share the site grading. Still small at source: a few owner-supplied article photos (about 520-740 px wide).
 - [x] Journal opening picture: an original newspaper-in-a-bag image reading "The Vasken Journal", made in the style of the owner's reference (the reference itself shows another brand's name, so it was not published).
 - [x] First Visit opening picture: owner's black-and-white windswept photo, cropped to the eye and darkened, with a tall version for phones.
+
+## Motion brief (owner's ten steps; texts, photos, colors, fonts, URLs, SEO and Meevo links stay unchanged)
+- [ ] 0. Smooth scrolling site-wide (Lenis + GSAP ScrollTrigger), reduced-motion respected.
+- [ ] 1. Homepage opening: salon photo expands from a frame to full screen on scroll; VASKEN rises from under a mask; Book visible at once.
+- [ ] 2. "Only healthy hair is beautiful": words sharpen one by one on scroll.
+- [ ] 3. Fashion, Art, Care: pinned section, three parts swap on scroll.
+- [ ] 4. Services: Color, Cut & Style, Consultation as stacking cards 01-03.
+- [ ] 5. "Color. In real life.": vertical scroll moves large photos sideways.
+- [ ] 6. Awards and artists: rows rise in turn; name hover shifts right with red underline.
+- [ ] 7. Other photos open with a bottom curtain and light parallax; films widen as they appear.
+- [ ] 8. Book buttons fill red from below on hover; menu hides on scroll down, returns on scroll up.
+- [ ] 9. Other pages: soft appearance of headings and photos only, no pinning.
+- [ ] 10. Phone check: no pinning or sideways scroll there; fix jumps and overlaps; all Book links work.
+
+## Search visibility in the United States (owner's request, Dec 15)
+- [ ] Find out why visits come from Norway and what Google shows for US / New York searches.
+- [ ] Strengthen US and New York search signals on the site (local business data, page titles, service and area wording) without false claims.
+- [ ] Make Journal articles easier for Google to pick up (article data, sitemap, internal links).
+- [ ] Popular hashtags: prepare a hashtag set for the salon's social posts (hashtags work on social networks, not in Google).
+- [ ] Owner (Dec 15): the same rise-in animation in every section and every list on all pages, not only headings and photos.
+- [ ] Owner (Dec 15): The Founder, Services, Artists, Visit & Reviews, Products, Gifts, First Visit, Policies and Contact pages animate in the same style; menu links rise in turn when the menu opens.
+- [ ] Owner (Dec 15): Services page motion in the style of yassinecreative.dev (same texts, prices and links).

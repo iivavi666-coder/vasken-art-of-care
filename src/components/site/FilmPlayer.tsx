@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX, Maximize } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useScrollMotion } from "@/hooks/use-scroll-motion";
+import { SOFT_MOTION } from "@/lib/motion";
 
 export function FilmPlayer({
   src,
@@ -17,8 +19,16 @@ export function FilmPlayer({
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [error, setError] = useState(false);
+  // The film widens gently as it comes onto the screen.
+  const stage = useScrollMotion<HTMLElement>(({ gsap, el }) => {
+    gsap.fromTo(
+      el.querySelector("video"),
+      { scale: 0.8 },
+      { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 30%", scrub: true } },
+    );
+  }, SOFT_MOTION);
   return (
-    <section className="film-black relative overflow-hidden bg-cinema">
+    <section ref={stage} className="film-black relative overflow-hidden bg-cinema">
       <video
         ref={video}
         src={src}

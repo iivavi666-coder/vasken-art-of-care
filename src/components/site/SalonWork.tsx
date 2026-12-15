@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { TouchPhoto } from "./TouchPhoto";
+import { useScrollMotion } from "@/hooks/use-scroll-motion";
 export function SalonWork() {
   const [selected, setSelected] = useState<number | null>(null);
   const photo = selected === null ? undefined : SALON_WORK[selected];
@@ -13,12 +14,24 @@ export function SalonWork() {
       current === null ? 0 : (current + direction + SALON_WORK.length) % SALON_WORK.length,
     );
   }
+  // Wide screens: scrolling down slides the photos sideways while the block holds in place.
+  const stage = useScrollMotion<HTMLDivElement>(({ gsap, el }) => {
+    const track = el.querySelector<HTMLElement>(".work-track");
+    if (!track) return;
+    const distance = () => Math.max(0, track.scrollWidth - track.clientWidth);
+    gsap.to(track, {
+      x: () => -distance(),
+      ease: "none",
+      scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true },
+    });
+  });
   return (
     <section className="fresh-surface">
-      <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
+      <div ref={stage} className="work-stage">
+      <div className="work-sticky mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
         <p className="eyebrow tick-label text-primary">Original salon work</p>
         <h2 className="display-lg mt-6">Color. In real life.</h2>
-        <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-5">
+        <div className="work-track mt-14 grid grid-cols-2 gap-4 lg:grid-cols-5">
           {SALON_WORK.map((p, i) => (
             <Reveal key={p.src} delay={i * 80}>
               <TouchPhoto>
@@ -42,6 +55,7 @@ export function SalonWork() {
             </Reveal>
           ))}
         </div>
+      </div>
       </div>
       <Dialog
         open={selected !== null}

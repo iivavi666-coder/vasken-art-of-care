@@ -1,9 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 import combAsset from "@/assets/hair-golden-web.webp.asset.json";
 const comb = combAsset.url;
 import handsAsset from "@/assets/hands-original-web.webp.asset.json";
 const colorist = handsAsset.url;
 import { Reveal } from "@/components/site/Reveal";
+import { ScrubWords } from "@/components/site/ScrubWords";
+import { useScrollMotion } from "@/hooks/use-scroll-motion";
 import { PanelTicks } from "@/components/site/PanelTicks";
 import { BookButton } from "@/components/site/BookButton";
 import { HeroFilm } from "@/components/site/HeroFilm";
@@ -95,10 +98,43 @@ const TIERS = [
 ];
 
 function Home() {
+  // Opening photo grows from a frame to the full screen while the hero holds in place.
+  const heroRef = useScrollMotion<HTMLElement>(({ gsap, el }) => {
+    gsap.fromTo(
+      el.querySelector(".hero-frame"),
+      { "--frame-y": "16%", "--frame-x": "24%", "--frame-r": "0.75rem" },
+      { "--frame-y": "0%", "--frame-x": "0%", "--frame-r": "0rem", ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true } },
+    );
+  });
+  // Fashion, Art, Care: one at a time while the block holds in place.
+  const pillarsRef = useScrollMotion<HTMLDivElement>(({ gsap, el }) => {
+    const cards = gsap.utils.toArray<HTMLElement>(el.querySelectorAll(".pillars > *"));
+    gsap.set(cards, { opacity: 0, yPercent: 14 });
+    gsap.set(cards[0] ?? null, { opacity: 1, yPercent: 0 });
+    const tl = gsap.timeline({ defaults: { ease: "power2.inOut", duration: 1 }, scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true } });
+    cards.forEach((card, i) => {
+      if (i === 0) return;
+      const prev = cards[i - 1];
+      if (!prev) return;
+      tl.to(prev, { opacity: 0, yPercent: -14 }, `+=0.6`).to(card, { opacity: 1, yPercent: 0 }, "<0.35");
+    });
+    tl.to({}, { duration: 0.6 });
+  });
+  // Service cards: each earlier card eases back as the next slides over it.
+  const tiersRef = useScrollMotion<HTMLDivElement>(({ gsap, el }) => {
+    const cards = gsap.utils.toArray<HTMLElement>(el.querySelectorAll(".tier-card"));
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      gsap.to(card, { scale: 0.94, transformOrigin: "center top", ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top 12%", scrub: true } });
+    });
+  });
   return (
     <div className="home-panels">
       {/* HERO */}
-      <section className="grain relative h-[92svh] min-h-[640px] overflow-hidden">
+      <section ref={heroRef} className="hero-stage">
+        <div className="hero-sticky grain">
+        <div className="hero-frame">
         <HeroFilm
           frames={[
             {
@@ -112,29 +148,19 @@ function Home() {
         />
         <div className="veil absolute inset-0" />
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
+        </div>
 
         <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-8 md:px-10">
           <div className="relative">
             <h1 className="eyebrow animate-rise mb-6 text-cream" style={{ animationDelay: "200ms" }}>
               Vasken Salon — Hair Salon in White Plains, New York
             </h1>
-            <div aria-hidden="true" className="display-xl relative z-10 text-cream">
-              {"VASKEN".split("").map((l, i) => (
-                <span
-                  key={i}
-                  className="animate-letter inline-block"
-                  style={{ animationDelay: `${300 + i * 90}ms` }}
-                >
-                  {l}
-                </span>
-              ))}
+            <div aria-hidden="true" className="mask-line display-xl relative z-10 text-cream">
+              <span className="mask-rise">VASKEN</span>
             </div>
           </div>
           <div className="animate-line mt-8 h-px bg-cream/30" style={{ animationDelay: "900ms" }} />
-          <div
-            className="animate-rise flex flex-wrap items-center justify-between gap-4 pt-5 text-cream"
-            style={{ animationDelay: "1100ms" }}
-          >
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-5 text-cream">
             <span className="eyebrow">{ADDRESS_LINE_1} · {ADDRESS_LINE_2}</span>
             <span className="eyebrow hidden md:inline">
               Master Colorist · Est. {ESTABLISHED_YEAR}
@@ -142,12 +168,17 @@ function Home() {
             <BookButton tone="solid" label="Book now" />
           </div>
         </div>
+        </div>
       </section>
 
       {/* INTRO */}
       <section className="fresh-surface backdrop-surface">
         <PanelTicks />
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
+          <ScrubWords
+            text="Only healthy hair is beautiful."
+            className="display-lg mx-auto max-w-5xl pb-10 text-center text-primary md:col-span-12 md:pb-24"
+          />
           <Reveal className="md:col-span-4">
             <p className="eyebrow tick-label text-primary">
               Est. {ESTABLISHED_YEAR}
@@ -156,10 +187,7 @@ function Home() {
             </p>
           </Reveal>
           <div className="md:col-span-8">
-            <Reveal>
-              <h2 className="display-md text-primary">Only healthy hair is beautiful.</h2>
-            </Reveal>
-            <div className="mt-12 grid gap-10 md:grid-cols-2">
+            <div className="grid gap-10 md:grid-cols-2">
               <Reveal delay={100}>
                 <p className="prose-luxe text-cream/85">
                   Vasken Salon is the award-winning atelier of master colorist Vasken Demirjian — a
@@ -180,7 +208,7 @@ function Home() {
             <Reveal delay={300} className="mt-12 flex flex-wrap gap-6">
               <Link
                 to="/vasken"
-                className="group inline-flex items-center gap-3 rounded-full border border-primary px-6 py-3.5 eyebrow text-primary transition-colors duration-500 hover:bg-primary hover:text-primary-foreground"
+                className="book-fill group inline-flex items-center gap-3 rounded-full border border-primary px-6 py-3.5 eyebrow text-primary transition-colors duration-500 hover:text-primary-foreground"
               >
                 The Founder{" "}
                 <span className="transition-transform duration-500 group-hover:translate-x-1">
@@ -215,7 +243,7 @@ function Home() {
       </section>
 
       {/* PHILOSOPHY */}
-      <section className="art-layer grain relative overflow-hidden bg-oxblood">
+      <section className="art-layer grain relative overflow-clip bg-oxblood">
         <PanelTicks />
         <ArtMotion />
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" />
@@ -227,7 +255,9 @@ function Home() {
             </p>
             <p className="eyebrow mt-6 text-cream-dim">— Vasken Demirjian</p>
           </Reveal>
-          <div className="mt-20 grid gap-px bg-hairline md:grid-cols-3">
+          <div ref={pillarsRef} className="pillars-stage mt-20">
+          <div className="pillars-sticky">
+          <div className="pillars grid gap-px bg-hairline md:grid-cols-3">
             {[
               {
                 n: "I",
@@ -252,17 +282,22 @@ function Home() {
               </Reveal>
             ))}
           </div>
+          </div>
+          </div>
         </div>
       </section>
 
       {/* TIERS */}
       <section className="fresh-surface">
         <PanelTicks />
+        <div ref={tiersRef} className="tier-stack">
         {TIERS.map((t, idx) => (
           <article
             key={t.title}
-            className="mx-auto grid max-w-[1600px] items-center gap-12 border-t border-hairline px-6 py-24 md:grid-cols-12 md:px-10 md:py-32"
+            style={{ "--i": idx } as CSSProperties}
+            className="tier-card relative mx-auto grid max-w-[1600px] items-center gap-12 border-t border-hairline px-6 py-24 md:grid-cols-12 md:px-10 md:py-32"
           >
+            <span aria-hidden="true" className="tier-number eyebrow text-primary">0{idx + 1}</span>
             <div className={`md:col-span-5 ${idx % 2 === 1 ? "md:order-2 md:col-start-8" : ""}`}>
               <Reveal>
                 <div className="inline-flex flex-col items-center justify-center rounded-2xl border border-primary/60 px-5 py-4 text-primary">
@@ -309,6 +344,7 @@ function Home() {
             </Reveal>
           </article>
         ))}
+        </div>
       </section>
 
       {/* CINEMATIC STATEMENT */}
@@ -349,7 +385,7 @@ function Home() {
                 as="li"
                 key={a.title}
                 delay={i * 80}
-                className="grid gap-2 border-b border-primary/25 py-7 md:grid-cols-12 md:items-baseline"
+                className="name-row grid gap-2 border-b border-primary/25 py-7 md:grid-cols-12 md:items-baseline"
               >
                 <span className="eyebrow md:col-span-1">0{i + 1}</span>
                 <span className="font-serif text-2xl md:col-span-7 md:text-3xl">{a.title}</span>
@@ -435,7 +471,7 @@ function Home() {
             </Link>
           </Reveal>
           <ul className="mt-16 border-t border-hairline">
-            <li className="group grid gap-2 border-b border-hairline py-6 md:grid-cols-12 md:items-baseline">
+            <Reveal as="li" className="name-row group grid gap-2 border-b border-hairline py-6 md:grid-cols-12 md:items-baseline">
               <Link
                 to="/vasken"
                 className="display-md text-cream transition-colors duration-500 group-hover:text-primary md:col-span-6"
@@ -445,11 +481,13 @@ function Home() {
               <span className="eyebrow text-cream-dim md:col-span-6 md:text-right">
                 Founder · Master Colorist
               </span>
-            </li>
-            {ARTISTS.map((a) => (
-              <li
+            </Reveal>
+            {ARTISTS.map((a, i) => (
+              <Reveal
+                as="li"
                 key={a.slug}
-                className="group grid gap-2 border-b border-hairline py-6 md:grid-cols-12 md:items-baseline"
+                delay={(i + 1) * 80}
+                className="name-row group grid gap-2 border-b border-hairline py-6 md:grid-cols-12 md:items-baseline"
               >
                 <Link
                   to="/artists/$slug"
@@ -461,7 +499,7 @@ function Home() {
                 <span className="eyebrow text-cream-dim md:col-span-6 md:text-right">
                   {a.role} · {a.specialty}
                 </span>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

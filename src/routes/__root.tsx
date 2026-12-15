@@ -16,6 +16,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site/SiteHeader";
+import { SmoothScroll } from "../components/site/SmoothScroll";
+import { AutoReveal } from "../components/site/AutoReveal";
 import { SiteFooter } from "../components/site/SiteFooter";
 
 function NotFoundComponent() {
@@ -159,6 +161,8 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <SmoothScroll />
+      <AutoReveal />
       <SiteHeader />
       <main>
         <Outlet />

@@ -19,14 +19,22 @@ const NAV = [
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let settle: ReturnType<typeof setTimeout> | undefined;
+    let lastY = window.scrollY;
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      // Tuck the menu away while reading down the page; bring it back on the way up.
+      if (Math.abs(y - lastY) > 6) {
+        setHidden(y > 240 && y > lastY);
+        lastY = y;
+      }
       if (motion.matches) return;
       document.body.dataset['scrolling'] = "true";
       clearTimeout(settle);
@@ -57,8 +65,9 @@ export function SiteHeader() {
       <div aria-hidden="true" className={cn("scroll-edge pointer-events-none fixed inset-x-0 top-0 z-40 transition-opacity duration-700", scrolled ? "opacity-100" : "opacity-0")} />
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-700",
+          "fixed inset-x-0 top-0 z-50 transition-all duration-700 focus-within:translate-y-0",
           scrolled || open ? "scroll-glass" : "bg-ink/25",
+          hidden && !open && "-translate-y-full",
         )}
       >
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between border-b border-hairline px-6 md:px-10">
@@ -81,7 +90,7 @@ export function SiteHeader() {
               href={BOOKING_URL}
               target="_blank"
               rel="noreferrer"
-              className="eyebrow border border-primary px-5 py-3 text-cream transition-colors duration-500 hover:bg-primary"
+              className="book-fill eyebrow border border-primary px-5 py-3 text-cream"
             >
               Book
             </a>
@@ -121,12 +130,16 @@ export function SiteHeader() {
         )}
       >
         <nav className="flex flex-col gap-4">
-          {NAV.map((n) => (
+          {NAV.map((n, i) => (
             <Link
               key={n.to}
               to={n.to}
               onClick={() => setOpen(false)}
-              className="display-md text-cream"
+              style={{ transitionDelay: open ? `${120 + i * 55}ms` : "0ms" }}
+              className={cn(
+                "display-md text-cream transition-[opacity,transform] duration-700 ease-out",
+                open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+              )}
             >
               {n.label}
             </Link>
