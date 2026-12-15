@@ -6,7 +6,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { BookButton } from "@/components/site/BookButton";
+import { ArrowRight } from "lucide-react";
 import { articleDate, articleQuery } from "@/lib/articles";
 import { NOT_FOUND_META, pageUrl } from "@/lib/salon-seo";
 
@@ -134,8 +134,30 @@ function ArticlePage() {
           />
         )}
         <div className="article-body mt-14" dangerouslySetInnerHTML={{ __html: a.html ?? "" }} />
-        <div className="mt-16 flex flex-wrap items-center gap-8 border-t border-primary/25 pt-10">
-          <BookButton />
+        <section
+          aria-labelledby="article-consultation"
+          className="mt-16 bg-ink px-7 py-12 text-cream md:px-12 md:py-14"
+        >
+          <p className="eyebrow text-primary">Complimentary · White Plains</p>
+          <h2
+            id="article-consultation"
+            className="mt-4 font-serif text-3xl leading-tight md:text-5xl"
+          >
+            Book your consultation
+          </h2>
+          <p className="mt-5 max-w-[46ch] font-serif text-xl text-cream-dim">
+            Every color service at Vasken Salon starts with a one-on-one conversation about your
+            hair, its history and the look you want.
+          </p>
+          <Link
+            to="/consultation"
+            className="group eyebrow mt-8 inline-flex items-center gap-4 bg-primary px-7 py-4 text-primary-foreground transition-colors duration-500 hover:bg-cream hover:text-ink"
+          >
+            Book your consultation
+            <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-0.5" />
+          </Link>
+        </section>
+        <div className="mt-10">
           <Link to="/blog" className="link-luxe">
             More from the journal
           </Link>
