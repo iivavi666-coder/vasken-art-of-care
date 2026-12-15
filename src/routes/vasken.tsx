@@ -93,7 +93,7 @@ function VaskenPage() {
         <ArtMotion src={founderPainting.url} />
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <Reveal className="md:col-span-4">
-            <p className="eyebrow text-primary">
+            <p className="eyebrow tick-label text-primary">
               An intellectual
               <br />
               and artistic pursuit
@@ -141,7 +141,7 @@ function VaskenPage() {
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
             <Reveal>
-              <p className="eyebrow text-primary">A life in color</p>
+              <p className="eyebrow tick-label text-primary">A life in color</p>
               <h2 className="display-md mt-6 text-cream">From bronze to balayage.</h2>
             </Reveal>
             <ol className="mt-12 border-t border-hairline">

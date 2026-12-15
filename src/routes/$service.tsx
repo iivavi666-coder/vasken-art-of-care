@@ -72,7 +72,7 @@ function ServiceLandingPage() {
       <section className="fresh-surface">
         <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-24 md:grid-cols-2 md:px-10">
           <Reveal>
-            <p className="eyebrow text-primary">{page.color ? "The colorist's art" : "Master styling"}</p>
+            <p className="eyebrow tick-label text-primary">{page.color ? "The colorist's art" : "Master styling"}</p>
             <h2 className="display-md mt-6 text-primary">{page.heading}</h2>
           </Reveal>
           <div className="min-w-0">
@@ -97,7 +97,7 @@ function ServiceLandingPage() {
         <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
             <Reveal className="md:sticky md:top-28">
-              <p className="eyebrow text-primary">The menu</p>
+              <p className="eyebrow tick-label text-primary">The menu</p>
               <h2 id="service-menu" className="display-md mt-6 text-cream">
                 {page.menuTitle}
               </h2>
@@ -144,7 +144,7 @@ function ServiceLandingPage() {
       {(page.color || artists.length > 0) && (
         <section aria-labelledby="service-artists" className="bg-night border-t border-hairline">
           <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10">
-            <p className="eyebrow text-primary">Your artists</p>
+            <p className="eyebrow tick-label text-primary">Your artists</p>
             <h2 id="service-artists" className="display-md mt-6 text-cream">
               In these hands.
             </h2>

@@ -42,7 +42,7 @@ export const Route = createFileRoute("/policies")({
               className="grid gap-6 border-b border-primary/25 py-12 md:grid-cols-[1fr_2fr]"
             >
               <div>
-                <p className="eyebrow text-primary">0{i + 1}</p>
+                <p className="eyebrow tick-label text-primary">0{i + 1}</p>
                 <h2 className="display-md mt-4">{p.title}</h2>
               </div>
               <div className="space-y-5 font-serif text-xl">

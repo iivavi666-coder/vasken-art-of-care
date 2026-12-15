@@ -9,7 +9,7 @@ export function ServiceTags({ current }: { current?: string }) {
   return (
     <section aria-labelledby="service-tags" className="fresh-surface">
       <div className="mx-auto max-w-[1600px] px-6 py-20 md:px-10">
-        <p className="eyebrow text-primary">White Plains, New York</p>
+        <p className="eyebrow tick-label text-primary">White Plains, New York</p>
         <h2 id="service-tags" className="display-md mt-5">
           Find your service.
         </h2>

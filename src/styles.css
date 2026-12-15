@@ -203,6 +203,20 @@
   letter-spacing: 0.22em;
   line-height: 1.6;
 }
+/* Small corner tick above a section label, shared with the Journal panels. */
+@utility tick-label {
+  &::before {
+    content: "";
+    display: block;
+    width: 0.9rem;
+    height: 1px;
+    background: currentColor;
+    margin-bottom: 0.85rem;
+  }
+  .text-center > &::before, &.text-center::before {
+    margin-inline: auto;
+  }
+}
 @utility display-xl {
   font-family: var(--font-display);
   font-stretch: 125%;
@@ -438,6 +452,8 @@
 .film-black { --background: var(--cinema); }
 .bg-oxblood .text-primary, .bg-night .text-primary { color: var(--paper); }
 .touch-photo { perspective: 1000px; }
+/* Soft corners echo the Journal panels. */
+.touch-photo > * { border-radius: 0.75rem; overflow: hidden; }
 .touch-photo > * {
   transform: rotateX(var(--photo-y, 0deg)) rotateY(var(--photo-x, 0deg));
   transition: transform 650ms var(--ease-luxe);

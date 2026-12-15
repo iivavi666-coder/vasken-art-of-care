@@ -22,7 +22,7 @@ export function VisitAndReviews({
     <>
       <section id="visit" className="fresh-surface scroll-mt-24">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10">
-          <p className="eyebrow text-primary">White Plains, New York</p>
+          <p className="eyebrow tick-label text-primary">White Plains, New York</p>
           <h2 className="display-lg mt-5">Find Vasken Salon.</h2>
           <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
             <div>
@@ -99,7 +99,7 @@ export function VisitAndReviews({
       </section>
       <section id="reviews" className="fresh-surface scroll-mt-24">
         <div className="mx-auto max-w-[1600px] border-t border-border px-6 py-24 md:px-10">
-          <p className="eyebrow text-primary">In their own words</p>
+          <p className="eyebrow tick-label text-primary">In their own words</p>
           <h2 className="display-lg mt-5">Client reviews.</h2>
           <div className="mt-12 grid gap-10 lg:grid-cols-2 xl:grid-cols-3">
             {reviews.map((r) => (

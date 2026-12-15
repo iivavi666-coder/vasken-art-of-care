@@ -59,7 +59,7 @@ function ArtistsPage() {
           </Reveal>
           <div className="flex flex-col justify-end bg-artist-glass p-8 md:col-span-6 md:col-start-7">
             <Reveal>
-              <p className="eyebrow text-primary">Founder · Master Colorist</p>
+              <p className="eyebrow tick-label text-primary">Founder · Master Colorist</p>
               <h2 className="display-lg mt-6 text-cream">Vasken Demirjian</h2>
               <p className="prose-luxe mt-8 max-w-lg text-cream/80">
                 The first American awarded the L'Oréal Color Specialist Degree. A former antiquities

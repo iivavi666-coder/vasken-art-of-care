@@ -66,7 +66,7 @@ function HighlightsPage() {
       <section className="fresh-surface">
         <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-24 md:grid-cols-2 md:px-10">
           <Reveal>
-            <p className="eyebrow text-primary">The colorist's art</p>
+            <p className="eyebrow tick-label text-primary">The colorist's art</p>
             <h2 className="display-md mt-6 text-primary">Blonde that shows your eyes.</h2>
           </Reveal>
           <div className="min-w-0">
@@ -94,7 +94,7 @@ function HighlightsPage() {
         <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
             <Reveal className="md:sticky md:top-28">
-              <p className="eyebrow text-primary">The highlight menu</p>
+              <p className="eyebrow tick-label text-primary">The highlight menu</p>
               <h2 id="highlight-menu" className="display-md mt-6 text-cream">
                 Highlights, balayage & lowlights.
               </h2>
@@ -133,7 +133,7 @@ function HighlightsPage() {
 
       <section aria-labelledby="highlight-work" className="fresh-surface">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
-          <p className="eyebrow text-primary">Original salon work</p>
+          <p className="eyebrow tick-label text-primary">Original salon work</p>
           <h2 id="highlight-work" className="display-lg mt-6">
             Highlights from our chair.
           </h2>
@@ -169,7 +169,7 @@ function HighlightsPage() {
 
       <section aria-labelledby="highlight-artists" className="bg-night">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10">
-          <p className="eyebrow text-primary">Your colorists</p>
+          <p className="eyebrow tick-label text-primary">Your colorists</p>
           <h2 id="highlight-artists" className="display-md mt-6 text-cream">
             The hands behind the light.
           </h2>
@@ -203,7 +203,7 @@ function HighlightsPage() {
       <section aria-labelledby="highlight-questions" className="fresh-surface">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
-            <p className="eyebrow text-primary">Before you book</p>
+            <p className="eyebrow tick-label text-primary">Before you book</p>
             <h2 id="highlight-questions" className="display-md mt-6 text-primary">
               Highlights, answered.
             </h2>

@@ -26,7 +26,7 @@ function CollectionGrid() {
       <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow text-primary">The collection</p>
+            <p className="eyebrow tick-label text-primary">The collection</p>
             <h2 className="display-lg mt-6">Exceptional hair care.</h2>
           </div>
           <Link to="/products" className="link-luxe">

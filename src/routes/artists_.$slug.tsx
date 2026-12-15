@@ -62,7 +62,7 @@ function ArtistPage() {
           <p className="mt-8 font-serif text-2xl">{a.specialty}</p>
           {a.days.length > 0 ? (
             <div className="mt-10">
-              <p className="eyebrow text-primary">At the salon</p>
+              <p className="eyebrow tick-label text-primary">At the salon</p>
               <ul className="mt-4">
                 {a.days.map((d) => (
                   <li

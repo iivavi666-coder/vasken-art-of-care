@@ -16,7 +16,7 @@ export function SalonWork() {
   return (
     <section className="fresh-surface">
       <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
-        <p className="eyebrow text-primary">Original salon work</p>
+        <p className="eyebrow tick-label text-primary">Original salon work</p>
         <h2 className="display-lg mt-6">Color. In real life.</h2>
         <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-5">
           {SALON_WORK.map((p, i) => (

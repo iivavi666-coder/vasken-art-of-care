@@ -147,7 +147,7 @@ function Home() {
       <section className="fresh-surface backdrop-surface">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <Reveal className="md:col-span-4">
-            <p className="eyebrow text-primary">
+            <p className="eyebrow tick-label text-primary">
               Est. {ESTABLISHED_YEAR}
               <br />
               White Plains, New York
@@ -178,7 +178,7 @@ function Home() {
             <Reveal delay={300} className="mt-12 flex flex-wrap gap-6">
               <Link
                 to="/vasken"
-                className="group inline-flex items-center gap-3 border border-primary px-6 py-3.5 eyebrow text-primary transition-colors duration-500 hover:bg-primary hover:text-primary-foreground"
+                className="group inline-flex items-center gap-3 rounded-full border border-primary px-6 py-3.5 eyebrow text-primary transition-colors duration-500 hover:bg-primary hover:text-primary-foreground"
               >
                 The Founder{" "}
                 <span className="transition-transform duration-500 group-hover:translate-x-1">
@@ -218,7 +218,7 @@ function Home() {
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-40">
           <Reveal className="max-w-4xl">
-            <p className="eyebrow text-primary">The Philosophy</p>
+            <p className="eyebrow tick-label text-primary">The Philosophy</p>
             <p className="statement mt-8 text-cream">
               “The salon is a presentation of fashion and art — and a luxury level of care.”
             </p>
@@ -367,7 +367,7 @@ function Home() {
         <div className="mx-auto grid max-w-[1600px] gap-6 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <div className="md:col-span-4 md:pr-8">
             <Reveal>
-              <p className="eyebrow text-primary">The Salon</p>
+              <p className="eyebrow tick-label text-primary">The Salon</p>
               <h2 className="display-md mt-6 text-cream">A clean white sheet of paper.</h2>
               <p className="prose-luxe mt-8 text-cream/80">
                 Thoughtfully designed so nothing distracts from the work. Thousands of tubular
@@ -419,7 +419,7 @@ function Home() {
         <div className="mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-36">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="eyebrow text-primary">The Artists</p>
+              <p className="eyebrow tick-label text-primary">The Artists</p>
               <h2 className="display-md mt-6 text-cream">Specialists, by hand.</h2>
             </div>
             <Link to="/artists" className="link-luxe text-cream">
@@ -478,21 +478,21 @@ function Home() {
       <section className="bg-paper text-ink">
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-3 md:px-10">
           <div>
-            <p className="eyebrow text-primary">A gesture of care</p>
+            <p className="eyebrow tick-label text-primary">A gesture of care</p>
             <h2 className="display-md mt-5">Give Vasken.</h2>
             <Link to="/gifts" className="link-luxe mt-6">
               Gift cards
             </Link>
           </div>
           <div>
-            <p className="eyebrow text-primary">Your first visit</p>
+            <p className="eyebrow tick-label text-primary">Your first visit</p>
             <h2 className="display-md mt-5">It begins with you.</h2>
             <Link to="/consultation" className="link-luxe mt-6">
               New client consultation
             </Link>
           </div>
           <div>
-            <p className="eyebrow text-primary">Before your visit</p>
+            <p className="eyebrow tick-label text-primary">Before your visit</p>
             <h2 className="display-md mt-5">Thoughtful care.</h2>
             <Link to="/policies" className="link-luxe mt-6">
               Salon policies

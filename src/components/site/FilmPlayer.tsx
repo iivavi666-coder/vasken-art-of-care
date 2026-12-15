@@ -35,7 +35,7 @@ export function FilmPlayer({
       />
       <div className="relative mx-auto flex max-w-[1600px] flex-wrap items-end justify-between gap-6 border-t border-hairline px-6 py-8 md:px-10">
         <div>
-          <p className="eyebrow text-primary">{subtitle || "A Vasken Salon film"}</p>
+          <p className="eyebrow tick-label text-primary">{subtitle || "A Vasken Salon film"}</p>
           <h2 className="display-md mt-3">{title}</h2>
         </div>
         <div className="flex gap-3">

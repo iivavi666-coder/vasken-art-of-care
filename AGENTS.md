@@ -68,3 +68,4 @@ use the editor.
 - The RankYak webhook emails the project owner (owner notification, text from `articleNotice`) after saving; an email failure never fails the delivery.
 - Service search pages: `/highlights` plus `$service.tsx`, driven by `service-pages.ts` and `salon.ts`; ServiceTags links them.
 - The article page cuts the stored HTML at top-level h2 headings (`article-sections.ts`) and `ArticleReader` shows each part as a panel with a scroll-derived chapter index, so RankYak articles get the same layout without special markup.
+- Section labels on main pages take the `tick-label` utility (corner tick shared with Journal panels) and BookButton is pill-shaped; add new section labels and buttons the same way so pages stay consistent.

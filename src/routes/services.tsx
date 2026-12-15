@@ -91,7 +91,7 @@ function ServicesPage() {
           <div className="md:col-span-4">
             <div className="md:sticky md:top-28">
               <Reveal>
-                <p className="eyebrow text-primary">I — Personalized Color</p>
+                <p className="eyebrow tick-label text-primary">I — Personalized Color</p>
                 <h2 id="color-heading" className="service-chapter-title display-md mt-6 text-cream">The colorist's art.</h2>
                 <p className="prose-luxe mt-6 text-cream/80">
                   Schedule a complimentary consultation and experience a singular approach to your
@@ -115,7 +115,7 @@ function ServicesPage() {
           <div className="md:col-span-4">
             <div className="md:sticky md:top-28">
               <Reveal>
-                <p className="eyebrow text-primary">II — Cut, Style & More</p>
+                <p className="eyebrow tick-label text-primary">II — Cut, Style & More</p>
                 <h2 id="hair-heading" className="service-chapter-title display-md mt-6 text-cream">Master styling.</h2>
                 <p className="prose-luxe mt-6 text-cream/80">
                   Beyond precision cuts and blowouts, we offer Brazilian Blowouts, keratin and
@@ -135,7 +135,7 @@ function ServicesPage() {
         <div className="service-chapter-layout mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
             <Reveal className="md:sticky md:top-28">
-              <p className="eyebrow text-primary">III — Hair Treatments</p>
+              <p className="eyebrow tick-label text-primary">III — Hair Treatments</p>
               <h2 id="treatments-heading" className="service-chapter-title display-md mt-6 text-cream">Treatment & ritual.</h2>
             </Reveal>
           </div>

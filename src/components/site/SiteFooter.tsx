@@ -18,7 +18,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1600px] px-6 pt-24 md:px-10">
         <div className="grid gap-16 border-b border-hairline pb-20 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="eyebrow text-primary">Your chair awaits</p>
+            <p className="eyebrow tick-label text-primary">Your chair awaits</p>
             <p className="statement mt-6 max-w-md text-cream">Only healthy hair is beautiful.</p>
             <BookButton className="mt-10" />
           </div>

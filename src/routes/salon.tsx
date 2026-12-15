@@ -64,7 +64,7 @@ function SalonPage() {
       <section className="fresh-surface backdrop-surface">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
           <Reveal className="md:col-span-4">
-            <p className="eyebrow text-primary">
+            <p className="eyebrow tick-label text-primary">
               The art of the space
             </p>
           </Reveal>
@@ -138,7 +138,7 @@ function SalonPage() {
       </section>
 
       <VisitAndReviews />
-      <section className="bg-background px-6 py-16 md:px-10"><div className="mx-auto max-w-[1600px]"><p className="eyebrow text-primary">The vision behind the space</p><p className="mt-5 font-serif text-xl">Design by Katerina Soukhopalova · Architecture by Maren Sostmann</p></div></section>
+      <section className="bg-background px-6 py-16 md:px-10"><div className="mx-auto max-w-[1600px]"><p className="eyebrow tick-label text-primary">The vision behind the space</p><p className="mt-5 font-serif text-xl">Design by Katerina Soukhopalova · Architecture by Maren Sostmann</p></div></section>
     </>
   );
 }
