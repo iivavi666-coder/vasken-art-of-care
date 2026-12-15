@@ -43,17 +43,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "preload", as: "image", href: hero, fetchPriority: "high" }],
     meta: [
-      { title: "Vasken Salon | White Plains, NY Hair Salon — Color & Balayage" },
+      { title: "Vasken Salon | Hair Salon in White Plains, NY — Color & Cuts" },
       {
         name: "description",
         content:
-          "Master colorist Vasken Demirjian’s hair salon in White Plains, NY. Balayage, highlights, color correction and cuts. Complimentary color consultation — book online.",
+          "Hair salon at 12 City Place, White Plains, NY. Balayage, highlights, color correction, cuts and blowouts. Complimentary color consultation — book online.",
       },
       { property: "og:title", content: "Vasken Salon — Hair Salon in White Plains, New York" },
       {
         property: "og:description",
         content:
-          "A White Plains hair salon for personalized color, precision cuts and treatments at 12 City Place. Plan your visit or book a complimentary color consultation.",
+          "Hair salon at 12 City Place, White Plains, NY. Balayage, highlights, color correction, cuts and blowouts. Complimentary color consultation — book online.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: pageUrl("/") },
@@ -153,7 +153,7 @@ function Home() {
         <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-8 md:px-10">
           <div className="relative">
             <h1 className="eyebrow animate-rise mb-6 text-cream" style={{ animationDelay: "200ms" }}>
-              Vasken Salon — Hair Salon in White Plains, New York
+              Vasken Salon — Hair Salon in White Plains, New York for Color, Cuts & Blowouts
             </h1>
             <div aria-hidden="true" className="mask-line display-xl relative z-10 text-cream">
               <span className="mask-rise">VASKEN</span>
