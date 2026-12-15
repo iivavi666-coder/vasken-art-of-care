@@ -974,3 +974,19 @@ main { transition: filter 600ms var(--ease-luxe); }
   .work-track > * { flex: none; width: min(30vw, 26rem); }
   .work-track img { aspect-ratio: auto; height: min(58svh, 36rem); }
 }
+
+/* Services: each service is a card; on roomy screens the cards pile up as the list is read. */
+.service-chapter.backdrop-surface { overflow: clip; }
+.service-stack { border-top: 0; }
+.service-card { position: relative; overflow: hidden; padding: 1.1rem 1.5rem 1.6rem; margin-bottom: 0.5rem; border: 1px solid var(--hairline); border-radius: 0.75rem; background: var(--ink); }
+.service-card:nth-child(even) { background: var(--oxblood); }
+.service-initial { font-family: var(--font-display); font-size: 3rem; line-height: 0.8; color: var(--primary); }
+@media (min-width: 900px) and (min-height: 860px) and (prefers-reduced-motion: no-preference) {
+  .service-card { position: sticky; top: calc(6.5rem + var(--i) * 2.75rem); min-height: 7.5rem; margin-bottom: 1.5rem; rotate: 0.35deg; box-shadow: 0 -1rem 2rem -1.25rem var(--ink); }
+  .service-card:nth-child(even) { rotate: -0.35deg; }
+  .service-card { padding-top: 0.6rem; }
+  .service-card > :not(.service-initial) { line-height: 1.25; }
+  .service-card > span:nth-child(n+3) { padding-top: 0.45rem; }
+  .service-initial { font-size: 5.5rem; margin-top: 0.15rem; }
+  .service-chapter-layout > :first-child { align-self: stretch; }
+}

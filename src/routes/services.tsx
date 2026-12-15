@@ -1,4 +1,7 @@
+import type { CSSProperties } from "react";
 import { pageUrl } from "@/lib/salon-seo";
+import { useScrollMotion } from "@/hooks/use-scroll-motion";
+import { SOFT_MOTION } from "@/lib/motion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -42,20 +45,32 @@ export const Route = createFileRoute("/services")({
 });
 
 function ServiceList({ items }: { items: Service[] }) {
+  // The chapter's small counter follows how far the list has been read.
+  const list = useScrollMotion<HTMLUListElement>(({ ScrollTrigger, el }) => {
+    const counter = el.closest("section")?.querySelector("[data-progress]");
+    ScrollTrigger.create({
+      trigger: el,
+      start: "top 70%",
+      end: "bottom 60%",
+      onUpdate: (self) => {
+        if (counter) counter.textContent = `(${String(Math.round(self.progress * 100)).padStart(2, "0")}%)`;
+      },
+    });
+  }, SOFT_MOTION);
   return (
-    <ul className="border-t border-hairline">
+    <ul ref={list} className="service-stack">
       {items.map((s, i) => (
         <Reveal
           as="li"
           key={s.name}
           delay={(i % 4) * 60}
-          className="group grid gap-2 border-b border-hairline py-6 md:grid-cols-12 md:items-baseline"
+          style={{ "--i": i } as CSSProperties}
+          className="service-card group grid gap-2 md:grid-cols-12"
         >
-          <span className="eyebrow text-cream-dim md:col-span-1">
-            {String(i + 1).padStart(2, "0")}
-          </span>
+          <span aria-hidden className="service-initial md:col-span-1">{s.name.charAt(0)}</span>
           <span className="font-serif text-2xl text-cream transition-colors duration-500 group-hover:text-primary md:col-span-4 md:text-[1.75rem]">
             {s.name}
+            <sup className="eyebrow ml-2 text-cream-dim">{String(i + 1).padStart(2, "0")}</sup>
           </span>
           <span className="text-cream/70 md:col-span-5">{s.note}</span>
           {s.startingPrice !== undefined && <span className="font-serif text-xl text-cream md:col-span-2 md:text-right">Starting at ${s.startingPrice}</span>}
@@ -91,7 +106,7 @@ function ServicesPage() {
           <div className="md:col-span-4">
             <div className="md:sticky md:top-28">
               <Reveal>
-                <p className="eyebrow tick-label text-primary">I — Personalized Color</p>
+                <p className="eyebrow tick-label text-primary">I — Personalized Color <span aria-hidden data-progress className="ml-2 text-cream-dim">(00%)</span></p>
                 <h2 id="color-heading" className="service-chapter-title display-md mt-6 text-cream">The colorist's art.</h2>
                 <p className="prose-luxe mt-6 text-cream/80">
                   Schedule a complimentary consultation and experience a singular approach to your
@@ -115,7 +130,7 @@ function ServicesPage() {
           <div className="md:col-span-4">
             <div className="md:sticky md:top-28">
               <Reveal>
-                <p className="eyebrow tick-label text-primary">II — Cut, Style & More</p>
+                <p className="eyebrow tick-label text-primary">II — Cut, Style & More <span aria-hidden data-progress className="ml-2 text-cream-dim">(00%)</span></p>
                 <h2 id="hair-heading" className="service-chapter-title display-md mt-6 text-cream">Master styling.</h2>
                 <p className="prose-luxe mt-6 text-cream/80">
                   Beyond precision cuts and blowouts, we offer Brazilian Blowouts, keratin and
@@ -135,7 +150,7 @@ function ServicesPage() {
         <div className="service-chapter-layout mx-auto grid max-w-[1600px] gap-16 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
             <Reveal className="md:sticky md:top-28">
-              <p className="eyebrow tick-label text-primary">III — Hair Treatments</p>
+              <p className="eyebrow tick-label text-primary">III — Hair Treatments <span aria-hidden data-progress className="ml-2 text-cream-dim">(00%)</span></p>
               <h2 id="treatments-heading" className="service-chapter-title display-md mt-6 text-cream">Treatment & ritual.</h2>
             </Reveal>
           </div>

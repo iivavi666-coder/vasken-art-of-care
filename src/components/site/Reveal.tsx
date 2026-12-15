@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { loadMotion, PINNED_MOTION } from "@/lib/motion";
 
 type Props = {
@@ -7,10 +7,11 @@ type Props = {
   className?: string;
   variant?: "fade" | "image";
   delay?: number;
+  style?: CSSProperties;
 };
 
 /** Fades/clips content in once it scrolls into view. */
-export function Reveal({ children, as: Tag = "div", className, variant = "fade", delay = 0 }: Props) {
+export function Reveal({ children, as: Tag = "div", className, variant = "fade", delay = 0, style }: Props) {
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -55,7 +56,7 @@ export function Reveal({ children, as: Tag = "div", className, variant = "fade",
       ref={ref}
       data-reveal={variant === "image" ? "image" : ""}
       data-visible={visible ? "true" : "false"}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ ...style, transitionDelay: `${delay}ms` }}
       className={className}
     >
       {children}

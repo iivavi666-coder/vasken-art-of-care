@@ -11,6 +11,7 @@ import {
 import { BookButton } from "./BookButton";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
+import consultationQr from "@/assets/consultation-qr.svg";
 
 export function SiteFooter() {
   return (
@@ -21,6 +22,19 @@ export function SiteFooter() {
             <p className="eyebrow tick-label text-primary">Your chair awaits</p>
             <p className="statement mt-6 max-w-md text-cream">Only healthy hair is beautiful.</p>
             <BookButton className="mt-10" />
+            <div className="mt-12 hidden items-center gap-5 md:flex">
+              <img
+                src={consultationQr}
+                alt="QR code that opens the complimentary consultation page"
+                width={112}
+                height={112}
+                loading="lazy"
+                className="size-28 rounded-xl bg-paper p-3"
+              />
+              <p className="eyebrow max-w-[13rem] leading-relaxed text-cream-dim">
+                Scan with your phone for a complimentary consultation
+              </p>
+            </div>
           </div>
           <div className="md:col-span-2">
             <p className="eyebrow text-cream-dim">Visit</p>

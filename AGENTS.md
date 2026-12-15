@@ -72,3 +72,8 @@ use the editor.
 - Homepage sections become rounded panels through the `.home-panels` wrapper in global CSS, with `PanelTicks` as the only added markup, so the look can change without touching section content.
 - PageHero takes an optional `mobileImage` (tall crop served below 768px through `<picture>`), so opening photos keep their subject on phones without a second component.
 - Photos ship as WebP no wider than 1440px; keep superseded asset pointers in place rather than deleting them, because the published site still requests the old URLs until the next publish.
+
+- Scroll motion: Lenis (SmoothScroll in the root) drives GSAP ScrollTrigger; page effects go through `useScrollMotion` with the queries in `src/lib/motion.ts`, pinning is done with CSS sticky stages gated to wide screens and no reduced motion, so phones never pin or scroll sideways.
+- AutoReveal animates un-wrapped headings, photos, list items and cards with the Web Animations API (no classes or hidden markup), so content can never stay invisible or cause hydration mismatches; the homepage uses explicit Reveal instead.
+- The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
+- Services lists render `.service-card` items that stack with sticky offsets from `--i` only on wide, tall screens; Reveal accepts `style` for such variables.
