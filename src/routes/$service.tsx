@@ -61,7 +61,7 @@ function ServiceLandingPage() {
           title={page.h1}
           image={hero.src}
           alt={hero.alt}
-          neutral={hero.neutral}
+          neutral={hero.neutral ?? false}
         >
           <p className="text-lg text-cream/85">
             Vasken Salon, 12 City Place, in City Center.
