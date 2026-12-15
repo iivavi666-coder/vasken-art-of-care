@@ -50,10 +50,10 @@
 - [x] 10. Phone check: no pinning or sideways scroll there; fix jumps and overlaps; all Book links work.
 
 ## Search visibility in the United States (owner's request, Dec 15)
-- [ ] Find out why visits come from Norway and what Google shows for US / New York searches.
-- [ ] Strengthen US and New York search signals on the site (local business data, page titles, service and area wording) without false claims.
-- [ ] Make Journal articles easier for Google to pick up (article data, sitemap, internal links).
-- [ ] Popular hashtags: prepare a hashtag set for the salon's social posts (hashtags work on social networks, not in Google).
+- [x] Find out why visits come from Norway and what Google shows for US / New York searches.
+- [x] Strengthen US and New York search signals on the site (local business data, page titles, service and area wording) without false claims.
+- [x] Make Journal articles easier for Google to pick up (article data, sitemap, internal links).
+- [x] Popular hashtags: prepare a hashtag set for the salon's social posts (hashtags work on social networks, not in Google).
 - [x] Owner (Dec 15): the same rise-in animation in every section and every list on all pages, not only headings and photos.
 - [x] Owner (Dec 15): The Founder, Services, Artists, Visit & Reviews, Products, Gifts, First Visit, Policies and Contact pages animate in the same style; menu links rise in turn when the menu opens.
 - [x] Owner (Dec 15): Services page motion in the style of yassinecreative.dev (same texts, prices and links).

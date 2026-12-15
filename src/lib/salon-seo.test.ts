@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { faqStructuredData, salonStructuredData, serviceStructuredData } from "./salon-seo";
+import { articleStructuredData, faqStructuredData, salonStructuredData, serviceStructuredData } from "./salon-seo";
 import { HIGHLIGHT_FAQ } from "./salon";
 
 describe("Salon search details", () => {
@@ -49,5 +49,20 @@ describe("Salon search details", () => {
       url: "https://www.vaskensalon.com/highlights",
       provider: { "@id": "https://www.vaskensalon.com/#salon" },
     });
+  });
+});
+
+describe("search location and article details", () => {
+  it("places the salon in White Plains, New York, United States", () => {
+    const data = salonStructuredData();
+    expect(data.address.addressCountry).toBe("US");
+    expect(data.address.addressRegion).toBe("NY");
+    expect(data.areaServed.map((a) => a.name)).toEqual(["White Plains", "Westchester County, New York"]);
+  });
+  it("describes an article with its own address and date, and omits a missing photo", () => {
+    const data = articleStructuredData({ title: "T", slug: "a-b", description: "D", image: null, publishedAt: "2026-12-01T00:00:00Z" });
+    expect(data.url).toBe("https://www.vaskensalon.com/blog/a-b");
+    expect(data.datePublished).toBe("2026-12-01T00:00:00Z");
+    expect("image" in data).toBe(false);
   });
 });

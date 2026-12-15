@@ -10,7 +10,7 @@ import { ArrowRight } from "lucide-react";
 import { ArticleReader } from "@/components/site/ArticleReader";
 import { readingMinutes } from "@/lib/article-sections";
 import { articleDate, articleQuery } from "@/lib/articles";
-import { NOT_FOUND_META, pageUrl } from "@/lib/salon-seo";
+import { NOT_FOUND_META, pageUrl, articleStructuredData } from "@/lib/salon-seo";
 
 export const Route = createFileRoute("/blog_/$slug")({
   staticData: { sitemap: true },
@@ -48,6 +48,14 @@ export const Route = createFileRoute("/blog_/$slug")({
           : []),
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            articleStructuredData({ title: a.title, slug: a.slug, description, image, publishedAt: a.published_at }),
+          ),
+        },
+      ],
     };
   },
   component: ArticlePage,

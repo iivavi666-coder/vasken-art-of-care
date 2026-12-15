@@ -1,4 +1,4 @@
-import { HOURS, PHONE_HREF, SALON_ADDRESS, SITE_URL } from "./salon";
+import { HOURS, PHONE_HREF, SALON_ADDRESS, SITE_URL, SOCIAL } from "./salon";
 
 /** Use the same business facts as the visible visit sections; do not infer ratings or prices. */
 export function salonStructuredData() {
@@ -10,6 +10,12 @@ export function salonStructuredData() {
     url: `${SITE_URL}/`,
     telephone: PHONE_HREF.replace(/^tel:/, ""),
     address: { "@type": "PostalAddress", ...SALON_ADDRESS },
+    // Where the salon is and the county its clients come from; tells search engines this is a New York business.
+    areaServed: [
+      { "@type": "City", name: "White Plains", containedInPlace: { "@type": "State", name: "New York" } },
+      { "@type": "AdministrativeArea", name: "Westchester County, New York" },
+    ],
+    sameAs: Object.values(SOCIAL),
     openingHoursSpecification: Object.values(HOURS).flatMap((day) =>
       "closed" in day ? [] : [{
         "@type": "OpeningHoursSpecification",
@@ -55,5 +61,29 @@ export function serviceStructuredData(serviceType: string, path: string) {
     url: pageUrl(path),
     areaServed: { "@type": "City", name: "White Plains, New York" },
     provider: { "@id": `${SITE_URL}/#salon` },
+  };
+}
+
+/** Describes a Journal article to search engines, published by the salon entity on the homepage. */
+export function articleStructuredData(article: {
+  title: string;
+  slug: string;
+  description: string;
+  image: string | null;
+  publishedAt: string | null;
+}) {
+  const url = pageUrl(`/blog/${encodeURIComponent(article.slug)}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en-US",
+    ...(article.image ? { image: article.image } : {}),
+    ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
+    author: { "@type": "Organization", name: "Vasken Salon", url: `${SITE_URL}/` },
+    publisher: { "@id": `${SITE_URL}/#salon` },
   };
 }
