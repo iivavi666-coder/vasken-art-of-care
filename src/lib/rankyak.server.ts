@@ -63,7 +63,10 @@ export function articleUrl(slug: string): string {
 
 export async function handleRankyakWebhook(request: Request, deps: RankyakDeps): Promise<Response> {
   if (request.method !== "POST") {
-    return Response.json({ error: "Method not allowed" }, { status: 405, headers: { Allow: "POST" } });
+    return Response.json(
+      { error: "Method not allowed" },
+      { status: 405, headers: { Allow: "POST" } },
+    );
   }
   try {
     if (!deps.secret) throw new Error("The webhook secret is not configured");
@@ -79,7 +82,11 @@ export async function handleRankyakWebhook(request: Request, deps: RankyakDeps):
     }
 
     // RankYak's connection test: answer without saving anything.
-    if (typeof body === "object" && body !== null && (body as { event?: unknown }).event === "ping") {
+    if (
+      typeof body === "object" &&
+      body !== null &&
+      (body as { event?: unknown }).event === "ping"
+    ) {
       return Response.json({ ok: true });
     }
 

@@ -44,7 +44,8 @@ export const Route = createFileRoute("/sitemap.xml")({
                 hash: "",
               });
               const path = sitemapPathForLocation(router, location, articleRouteId);
-              if (path) entries.push(article.lastmod ? { path, lastmod: article.lastmod } : { path });
+              if (path)
+                entries.push(article.lastmod ? { path, lastmod: article.lastmod } : { path });
             }
           } catch (error) {
             console.error("[sitemap] journal articles unavailable", error);

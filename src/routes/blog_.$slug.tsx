@@ -22,7 +22,8 @@ export const Route = createFileRoute("/blog_/$slug")({
     const a = loaderData?.article;
     if (!a) return { meta: NOT_FOUND_META };
     const title = a.meta_title || `${a.title} | Vasken Salon`;
-    const description = a.meta_description || a.excerpt || `${a.title} — from the Vasken Salon Journal.`;
+    const description =
+      a.meta_description || a.excerpt || `${a.title} — from the Vasken Salon Journal.`;
     const url = pageUrl(`/blog/${encodeURIComponent(a.slug)}`);
     const image = a.header_image_url?.startsWith("https://") ? a.header_image_url : null;
     return {
@@ -49,7 +50,10 @@ export const Route = createFileRoute("/blog_/$slug")({
   },
   component: ArticlePage,
   notFoundComponent: () => (
-    <ArticleMessage title="Article not found" text="This article does not exist or is no longer published." />
+    <ArticleMessage
+      title="Article not found"
+      text="This article does not exist or is no longer published."
+    />
   ),
   errorComponent: ArticleError,
 });

@@ -92,9 +92,7 @@ function isMissingPage(
   if (!leaf || matches.length === 1) return true;
   // A missing or unpublished journal article has no loader data.
   if (leaf.routeId === "/blog_/$slug") return leaf.loaderData === undefined;
-  return (
-    leaf.routeId === "/artists_/$slug" && !ARTISTS.some((a) => a.slug === leaf.params["slug"])
-  );
+  return leaf.routeId === "/artists_/$slug" && !ARTISTS.some((a) => a.slug === leaf.params["slug"]);
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({

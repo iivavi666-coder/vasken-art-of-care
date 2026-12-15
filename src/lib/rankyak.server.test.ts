@@ -41,15 +41,18 @@ describe("RankYak webhook", () => {
     expect(upsert).not.toHaveBeenCalled();
   });
 
-  it.each([undefined, "wrong"])("rejects a missing or different secret (%s) with 401", async (secret) => {
-    const { response, upsert } = await send(
-      { event: "article.published", status: "published", article },
-      secret === undefined ? {} : { secret },
-    );
-    expect(response.status).toBe(401);
-    expect(await response.json()).toEqual({ error: "Invalid secret" });
-    expect(upsert).not.toHaveBeenCalled();
-  });
+  it.each([undefined, "wrong"])(
+    "rejects a missing or different secret (%s) with 401",
+    async (secret) => {
+      const { response, upsert } = await send(
+        { event: "article.published", status: "published", article },
+        secret === undefined ? {} : { secret },
+      );
+      expect(response.status).toBe(401);
+      expect(await response.json()).toEqual({ error: "Invalid secret" });
+      expect(upsert).not.toHaveBeenCalled();
+    },
+  );
 
   it("answers a ping with ok and saves nothing", async () => {
     const { response, upsert } = await send({ event: "ping" }, { secret: SECRET });
@@ -64,7 +67,9 @@ describe("RankYak webhook", () => {
       { secret: SECRET },
     );
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ url: "https://www.vaskensalon.com/blog/balayage-care" });
+    expect(await response.json()).toEqual({
+      url: "https://www.vaskensalon.com/blog/balayage-care",
+    });
     expect(upsert).toHaveBeenCalledTimes(1);
     expect(upsert).toHaveBeenCalledWith({ ...article, status: "draft" });
   });
