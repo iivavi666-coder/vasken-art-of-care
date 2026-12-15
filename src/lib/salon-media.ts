@@ -38,6 +38,13 @@ import interiorPendant from "@/assets/salon-lighter-pendant.webp.asset.json";
 import interiorStation from "@/assets/salon-lighter-station.webp.asset.json";
 import interiorShampoo from "@/assets/salon-lighter-shampoo.webp.asset.json";
 
+import journalDimensional from "@/assets/journal-dimensional-blonde.webp.asset.json";
+import journalGolden from "@/assets/journal-golden-blonde.webp.asset.json";
+import journalBlended from "@/assets/journal-blended-highlights.webp.asset.json";
+import journalDetail from "@/assets/journal-blonde-detail.webp.asset.json";
+import icyBlonde from "@/assets/journal-icy-blonde-vasken.mp4.asset.json";
+import icyBlondePoster from "@/assets/journal-icy-blonde-before-after.jpg.asset.json";
+
 /** AI-refined interior references, not unedited documentary photographs. */
 export const SALON_INTERIOR = {
   hero: interiorHero.url,
@@ -84,3 +91,16 @@ export const SALON_WORK = [
   { src: golden.url, alt: "Golden blonde waves photographed at Vasken Salon" },
   { src: red.url, alt: "Red hair color from the salon's original collection" },
 ];
+
+/** Real highlight work from the salon's Instagram; 1350x1800 originals. */
+export const HIGHLIGHT_WORK = [
+  { src: journalDimensional.url, alt: "Dimensional blonde highlights from Vasken Salon in White Plains" },
+  { src: journalGolden.url, alt: "Golden blonde highlights and layers from Vasken Salon" },
+  { src: journalBlended.url, alt: "Softly blended highlights and waves from Vasken Salon" },
+  { src: journalDetail.url, alt: "Side view of golden blonde highlights styled at Vasken Salon" },
+] as const;
+export const ICY_BLONDE_FILM = {
+  src: icyBlonde.url,
+  poster: icyBlondePoster.url,
+  title: "Icy blonde, by Vasken",
+};

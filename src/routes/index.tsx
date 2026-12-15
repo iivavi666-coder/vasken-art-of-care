@@ -278,9 +278,16 @@ function Home() {
                     {t.link}
                   </Link>
                 ) : (
-                  <Link to="/services" className="link-luxe text-primary">
-                    {t.link}
-                  </Link>
+                  <span className="flex flex-wrap gap-x-10 gap-y-4">
+                    <Link to="/services" className="link-luxe text-primary">
+                      {t.link}
+                    </Link>
+                    {idx === 0 && (
+                      <Link to="/highlights" className="link-luxe text-primary">
+                        Highlights & balayage
+                      </Link>
+                    )}
+                  </span>
                 )}
               </Reveal>
             </div>

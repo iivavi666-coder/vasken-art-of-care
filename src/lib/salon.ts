@@ -388,3 +388,51 @@ export const PRODUCT_LINES = [
       "Powered by biotechnology, K18 is designed to repair hair from the inside out. This clinically proven formula restores strength, softness, and elasticity in just minutes—reversing damage from color, heat, and chemical services. Clean, lightweight, and highly effective, it’s the future of healthy hair.",
   },
 ] as const;
+
+/** The lightening services shown on the Highlights page, always read from the color menu. */
+const HIGHLIGHT_SERVICE_NAMES = [
+  "Full Highlights",
+  "Half Highlights",
+  "Face Frame Highlights",
+  "Full Balayage",
+  "Half Balayage",
+  "Lowlights",
+];
+export const HIGHLIGHT_SERVICES = HIGHLIGHT_SERVICE_NAMES.flatMap((name) =>
+  COLOR_SERVICES.filter((service) => service.name === name),
+);
+/** Artists whose published specialty names highlights or balayage. */
+export const HIGHLIGHT_ARTISTS = ARTISTS.filter((artist) =>
+  /highlights|balayage/i.test(artist.specialty),
+);
+/** Answers use only published salon facts; pricing stays with the front desk. */
+export const HIGHLIGHT_FAQ = [
+  {
+    question: "Where can I get highlights in White Plains, NY?",
+    answer: `Vasken Salon is at ${ADDRESS_LINE_1}, ${ADDRESS_LINE_2}, in City Center. Valet parking, the City Center garage and street parking on Martine Avenue are all close by.`,
+  },
+  {
+    question: "What is the difference between highlights and balayage?",
+    answer:
+      "Highlights are woven through the hair for brightness and contrast, placed where the light falls naturally. Balayage is painted by hand for seamless, lived-in dimension. Face frame highlights brighten only the hair around your face. Your colorist recommends the right one during your consultation.",
+  },
+  {
+    question: "Do I need a consultation before highlights?",
+    answer:
+      "Yes. Every color service at Vasken Salon begins with a complimentary consultation about your hair history, its current condition and the result you want, before a single shade is mixed.",
+  },
+  {
+    question: "How much do highlights cost at Vasken Salon?",
+    answer: `For current highlight and balayage pricing, please call our front desk at ${PHONE_DISPLAY}. Gratuities are accepted in cash only.`,
+  },
+  {
+    question: "How do I keep blonde highlights from turning brassy?",
+    answer:
+      "Lightening reveals the hair's underlying warm pigment, and that warmth is what reads as brassy. In his icy blonde film on this page, Vasken shows how he counters it with an ash base and the right product to achieve the right result.",
+  },
+  {
+    question: "Who does highlights at Vasken Salon?",
+    answer:
+      "Vasken Demirjian, a master colorist and the first American awarded L'Oréal's Color Specialist Degree, leads a team of colorists who place highlights and balayage every day. The salon works with L'Oréal Professionnel, Kérastase, Oribe and K18.",
+  },
+];

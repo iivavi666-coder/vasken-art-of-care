@@ -11,6 +11,8 @@ import {
   CONTACT_FORM_URL,
   SOCIAL,
   SOCIAL_LINKS,
+  COLOR_SERVICES,
+  HIGHLIGHT_SERVICES,
 } from "./salon";
 
 // Local Date constructor: (year, monthIndex, day, hour, minute). Nov 2026: 9 = Mon, 10 = Tue, 11 = Wed, 15 = Sun.
@@ -54,6 +56,17 @@ describe("salon services and official links", () => {
     );
     expect(entries).toHaveLength(1);
     expect(entries[0]?.startingPrice).toBe(150);
+  });
+  it("shows the six lightening services from the color menu on the Highlights page", () => {
+    expect(HIGHLIGHT_SERVICES.map((s) => s.name)).toEqual([
+      "Full Highlights",
+      "Half Highlights",
+      "Face Frame Highlights",
+      "Full Balayage",
+      "Half Balayage",
+      "Lowlights",
+    ]);
+    expect(HIGHLIGHT_SERVICES.every((s) => COLOR_SERVICES.includes(s))).toBe(true);
   });
   it("links to the salon Instagram account", () => {
     expect(SOCIAL.instagram).toBe("https://www.instagram.com/vaskensalon/");

@@ -1,5 +1,5 @@
 import { pageUrl } from "@/lib/salon-seo";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
@@ -96,6 +96,9 @@ function ServicesPage() {
                   Schedule a complimentary consultation and experience a singular approach to your
                   color — designed around your lifestyle, preferences and the health of your hair.
                 </p>
+                <Link to="/highlights" className="link-luxe mt-8 inline-block text-primary">
+                  Highlights & balayage in White Plains
+                </Link>
               </Reveal>
             </div>
           </div>

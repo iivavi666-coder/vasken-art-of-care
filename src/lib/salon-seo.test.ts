@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { salonStructuredData } from "./salon-seo";
+import { faqStructuredData, salonStructuredData, serviceStructuredData } from "./salon-seo";
+import { HIGHLIGHT_FAQ } from "./salon";
 
 describe("Salon search details", () => {
   it("describes the real White Plains salon without inventing ratings or prices", () => {
@@ -33,5 +34,20 @@ describe("Salon search details", () => {
       ["https://schema.org/Friday", "09:00", "18:00"],
       ["https://schema.org/Saturday", "09:00", "18:00"],
     ]);
+  });
+
+  it("publishes every highlights answer exactly as shown and never a price", () => {
+    const data = faqStructuredData(HIGHLIGHT_FAQ);
+    expect(data.mainEntity.map((q) => q.name)).toEqual(HIGHLIGHT_FAQ.map((q) => q.question));
+    expect(JSON.stringify(data)).not.toMatch(/\$\d/);
+    expect(JSON.stringify(data)).toContain("(914) 285-0800");
+  });
+
+  it("ties the highlights service to the homepage salon rather than a second business", () => {
+    expect(serviceStructuredData("Hair highlights", "/highlights")).toMatchObject({
+      "@type": "Service",
+      url: "https://www.vaskensalon.com/highlights",
+      provider: { "@id": "https://www.vaskensalon.com/#salon" },
+    });
   });
 });

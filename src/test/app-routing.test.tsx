@@ -18,6 +18,7 @@ describe("App routing", () => {
   it.each([
     "/vasken",
     "/services",
+    "/highlights",
     "/artists",
     "/salon",
     "/products",

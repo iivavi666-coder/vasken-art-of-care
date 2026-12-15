@@ -32,3 +32,28 @@ export const NOT_FOUND_META = [
   { name: "description", content: "This Vasken Salon page could not be found." },
   { name: "robots", content: "noindex" },
 ];
+
+/** Questions and answers exactly as the page shows them. */
+export function faqStructuredData(items: readonly { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+/** A service page points at the homepage salon entity instead of repeating it. */
+export function serviceStructuredData(serviceType: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType,
+    url: pageUrl(path),
+    areaServed: { "@type": "City", name: "White Plains, New York" },
+    provider: { "@id": `${SITE_URL}/#salon` },
+  };
+}

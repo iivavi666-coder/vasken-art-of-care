@@ -74,6 +74,9 @@ export function SiteFooter() {
             <Link to="/services" className="eyebrow hover:text-cream">
               Services
             </Link>
+            <Link to="/highlights" className="eyebrow hover:text-cream">
+              Highlights
+            </Link>
             <Link to="/artists" className="eyebrow hover:text-cream">
               Artists
             </Link>

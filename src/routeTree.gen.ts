@@ -16,6 +16,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GiftsRouteImport } from './routes/gifts'
+import { Route as HighlightsRouteImport } from './routes/highlights'
 import { Route as NewClientConsultationHairRouteImport } from './routes/new-client-consultation-hair'
 import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as ProductLinesRouteImport } from './routes/product-lines'
@@ -67,6 +68,11 @@ const ContactRoute = ContactRouteImport.update({
 const GiftsRoute = GiftsRouteImport.update({
   id: '/gifts',
   path: '/gifts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HighlightsRoute = HighlightsRouteImport.update({
+  id: '/highlights',
+  path: '/highlights',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewClientConsultationHairRoute =
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/gifts': typeof GiftsRoute
+  '/highlights': typeof HighlightsRoute
   '/new-client-consultation-hair': typeof NewClientConsultationHairRoute
   '/policies': typeof PoliciesRoute
   '/product-lines': typeof ProductLinesRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByTo {
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/gifts': typeof GiftsRoute
+  '/highlights': typeof HighlightsRoute
   '/new-client-consultation-hair': typeof NewClientConsultationHairRoute
   '/policies': typeof PoliciesRoute
   '/product-lines': typeof ProductLinesRoute
@@ -217,6 +225,7 @@ export interface FileRoutesById {
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/gifts': typeof GiftsRoute
+  '/highlights': typeof HighlightsRoute
   '/new-client-consultation-hair': typeof NewClientConsultationHairRoute
   '/policies': typeof PoliciesRoute
   '/product-lines': typeof ProductLinesRoute
@@ -245,6 +254,7 @@ export interface FileRouteTypes {
     | '/consultation'
     | '/contact'
     | '/gifts'
+    | '/highlights'
     | '/new-client-consultation-hair'
     | '/policies'
     | '/product-lines'
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/consultation'
     | '/contact'
     | '/gifts'
+    | '/highlights'
     | '/new-client-consultation-hair'
     | '/policies'
     | '/product-lines'
@@ -297,6 +308,7 @@ export interface FileRouteTypes {
     | '/consultation'
     | '/contact'
     | '/gifts'
+    | '/highlights'
     | '/new-client-consultation-hair'
     | '/policies'
     | '/product-lines'
@@ -324,6 +336,7 @@ export interface RootRouteChildren {
   ConsultationRoute: typeof ConsultationRoute
   ContactRoute: typeof ContactRoute
   GiftsRoute: typeof GiftsRoute
+  HighlightsRoute: typeof HighlightsRoute
   NewClientConsultationHairRoute: typeof NewClientConsultationHairRoute
   PoliciesRoute: typeof PoliciesRoute
   ProductLinesRoute: typeof ProductLinesRoute
@@ -391,6 +404,13 @@ declare module '@tanstack/react-router' {
       path: '/gifts'
       fullPath: '/gifts'
       preLoaderRoute: typeof GiftsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/highlights': {
+      id: '/highlights'
+      path: '/highlights'
+      fullPath: '/highlights'
+      preLoaderRoute: typeof HighlightsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/new-client-consultation-hair': {
@@ -534,6 +554,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConsultationRoute: ConsultationRoute,
   ContactRoute: ContactRoute,
   GiftsRoute: GiftsRoute,
+  HighlightsRoute: HighlightsRoute,
   NewClientConsultationHairRoute: NewClientConsultationHairRoute,
   PoliciesRoute: PoliciesRoute,
   ProductLinesRoute: ProductLinesRoute,
