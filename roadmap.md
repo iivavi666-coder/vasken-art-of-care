@@ -28,3 +28,4 @@
 - [x] Make the five Journal articles more engaging: rewritten with stronger openings and a magazine layout with tall real-salon photos; desktop and phone checks passed. The layout needs publishing to reach the live site.
 - [x] Place the uploaded photos in the Journal articles as inspiration photos (owner confirmed the rights): 11 placed; the press-agency photo and one very small Kérastase photo left out. Desktop and phone checks passed.
 - [x] Restyle the Journal article pages after the look of genesis.ai (owner's reference), keeping the red, white and black palette and site fonts; desktop and phone checks passed. Needs publishing.
+- [x] Use only the owner's supplied photos in the five Journal articles, each once across all articles (17 photos); desktop and phone checks passed. Needs publishing for the layout.
