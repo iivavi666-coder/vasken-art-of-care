@@ -22,3 +22,5 @@
 
 - [x] Add the Journal (blog) fed by RankYak: articles table, secret-checked webhook, `/blog` list and article pages, sitemap entries and footer link. Webhook, desktop and phone checks and all 78 tests passed with a test article, since removed; publication is still needed before RankYak can reach it.
 - [x] Strengthen the homepage's Google title and description (SEO finding).
+- [ ] Uploaded "Master Prompt + 5 articles" document (glass hair, color philosophy, scalp rituals, blowouts and keratin, bridal; quiz, share kit, new palette) — waits on the owner choosing which parts to build.
+- [ ] New logo on the website — waits on the owner confirming the site should switch to it.
