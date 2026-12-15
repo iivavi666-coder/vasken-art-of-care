@@ -1,7 +1,7 @@
 import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute } from "@tanstack/react-router";
 import vaskenAsset from "@/assets/vasken-demirjian-at-work.jpg.asset.json";
-import handsAsset from "@/assets/hands-original.jpeg.asset.json";
+import handsAsset from "@/assets/hands-original-web.webp.asset.json";
 const colorist = handsAsset.url;
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";

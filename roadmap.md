@@ -32,3 +32,6 @@
 - [x] Carry light Journal details to the main pages (corner ticks above section labels, pill buttons, soft photo corners); home, salon, services and gifts checked on desktop and phone.
 - [x] Use the owner's brunette photo as the opening picture of the First Visit page (widened for large screens); desktop and phone checked.
 - [x] Give the homepage more of the genesis.ai main-page look (rounded panels with corner marks) without changing its content; desktop and phone checked. Needs publishing.
+- [x] Checked every photo on every page: 13 heavy salon photos converted to lighter copies, article opening photos keep their tall shape on wide screens, article photos share the site grading. Still small at source: a few owner-supplied article photos (about 520-740 px wide).
+- [x] Journal opening picture: an original newspaper-in-a-bag image reading "The Vasken Journal", made in the style of the owner's reference (the reference itself shows another brand's name, so it was not published).
+- [x] First Visit opening picture: owner's black-and-white windswept photo, cropped to the eye and darkened, with a tall version for phones.

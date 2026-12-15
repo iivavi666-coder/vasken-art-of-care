@@ -1,6 +1,7 @@
 import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import firstVisitHair from "@/assets/first-visit-brunette-wide.webp.asset.json";
+import firstVisitHairTall from "@/assets/first-visit-windswept-eye-tall.webp.asset.json";
+import firstVisitHair from "@/assets/first-visit-windswept-eye.webp.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { SalonWork } from "@/components/site/SalonWork";
 import { BookButton } from "@/components/site/BookButton";
@@ -33,8 +34,9 @@ export const Route = createFileRoute("/consultation")({
         eyebrow="New client consultation — Hair"
         title="Your first hair consultation."
         image={firstVisitHair.url}
-        alt="Long, glossy brunette hair seen from behind against a dark background"
-        imageClassName="object-[76%_center]"
+        alt="Black and white close-up of windswept hair across a face, one eye framed"
+        mobileImage={firstVisitHairTall.url}
+        imageClassName="object-[50%_20%] md:object-[46%_center]"
         neutral
       >
         <p className="text-lg text-cream/85">It begins with you.</p>

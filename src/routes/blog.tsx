@@ -2,7 +2,8 @@ import { createFileRoute, Link, type ErrorComponentProps, useRouter } from "@tan
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageHero } from "@/components/site/PageHero";
 import { articleDate, articleListQuery } from "@/lib/articles";
-import { SALON_INTERIOR } from "@/lib/salon-media";
+import journalOpeningTall from "@/assets/journal-newspaper-opening-tall.webp.asset.json";
+import journalOpening from "@/assets/journal-newspaper-opening.webp.asset.json";
 import { pageUrl } from "@/lib/salon-seo";
 
 const TITLE = "Hair Care Journal | Vasken Salon, White Plains";
@@ -76,8 +77,11 @@ function BlogPage() {
       <PageHero
         eyebrow="Journal"
         title="The Vasken Salon Journal."
-        image={SALON_INTERIOR.island}
-        alt="Vasken Salon interior"
+        image={journalOpening.url}
+        alt="A folded newspaper titled The Vasken Journal tucked into a black leather bag"
+        mobileImage={journalOpeningTall.url}
+        imageClassName="object-[50%_30%] md:object-[72%_center]"
+        neutral
       >
         <p className="font-serif text-xl text-cream">
           Notes on color, cut and care from our White Plains salon.

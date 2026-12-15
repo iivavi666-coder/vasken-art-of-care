@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import combAsset from "@/assets/hair-golden.jpeg.asset.json";
+import combAsset from "@/assets/hair-golden-web.webp.asset.json";
 const comb = combAsset.url;
-import handsAsset from "@/assets/hands-original.jpeg.asset.json";
+import handsAsset from "@/assets/hands-original-web.webp.asset.json";
 const colorist = handsAsset.url;
 import { Reveal } from "@/components/site/Reveal";
 import { PanelTicks } from "@/components/site/PanelTicks";

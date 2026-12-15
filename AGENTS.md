@@ -70,3 +70,5 @@ use the editor.
 - The article page cuts the stored HTML at top-level h2 headings (`article-sections.ts`) and `ArticleReader` shows each part as a panel with a scroll-derived chapter index, so RankYak articles get the same layout without special markup.
 - Section labels on main pages take the `tick-label` utility (corner tick shared with Journal panels) and BookButton is pill-shaped; add new section labels and buttons the same way so pages stay consistent.
 - Homepage sections become rounded panels through the `.home-panels` wrapper in global CSS, with `PanelTicks` as the only added markup, so the look can change without touching section content.
+- PageHero takes an optional `mobileImage` (tall crop served below 768px through `<picture>`), so opening photos keep their subject on phones without a second component.
+- Photos ship as WebP no wider than 1440px; keep superseded asset pointers in place rather than deleting them, because the published site still requests the old URLs until the next publish.
