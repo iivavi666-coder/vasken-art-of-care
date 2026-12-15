@@ -59,3 +59,5 @@
 - [x] Owner (Dec 15): Services page motion in the style of yassinecreative.dev (same texts, prices and links).
 - [x] Owner (Dec 15): show the red dotted QR code (complimentary consultation link) on the website too.
 - [x] Owner (Dec 15): Wendy's review shows five stars (owner confirmed the rating).
+
+- [x] Switch the Mason Pearson article opening to the supplied brush-and-comb photo; each photo appears once, desktop and phone checked.
