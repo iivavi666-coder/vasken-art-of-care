@@ -1,6 +1,6 @@
 import { pageUrl } from "@/lib/salon-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import firstVisitHair from "@/assets/first-visit-hair.avif.asset.json";
+import firstVisitHair from "@/assets/first-visit-brunette-wide.webp.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { SalonWork } from "@/components/site/SalonWork";
 import { BookButton } from "@/components/site/BookButton";
@@ -33,7 +33,9 @@ export const Route = createFileRoute("/consultation")({
         eyebrow="New client consultation — Hair"
         title="Your first hair consultation."
         image={firstVisitHair.url}
-        alt="Side profile with long, flowing dark hair"
+        alt="Long, glossy brunette hair seen from behind against a dark background"
+        imageClassName="object-[76%_center]"
+        neutral
       >
         <p className="text-lg text-cream/85">It begins with you.</p>
       </PageHero>

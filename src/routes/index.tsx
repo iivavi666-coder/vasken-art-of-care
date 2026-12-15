@@ -4,6 +4,7 @@ const comb = combAsset.url;
 import handsAsset from "@/assets/hands-original.jpeg.asset.json";
 const colorist = handsAsset.url;
 import { Reveal } from "@/components/site/Reveal";
+import { PanelTicks } from "@/components/site/PanelTicks";
 import { BookButton } from "@/components/site/BookButton";
 import { HeroFilm } from "@/components/site/HeroFilm";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
@@ -95,7 +96,7 @@ const TIERS = [
 
 function Home() {
   return (
-    <>
+    <div className="home-panels">
       {/* HERO */}
       <section className="grain relative h-[92svh] min-h-[640px] overflow-hidden">
         <HeroFilm
@@ -145,6 +146,7 @@ function Home() {
 
       {/* INTRO */}
       <section className="fresh-surface backdrop-surface">
+        <PanelTicks />
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <Reveal className="md:col-span-4">
             <p className="eyebrow tick-label text-primary">
@@ -214,6 +216,7 @@ function Home() {
 
       {/* PHILOSOPHY */}
       <section className="art-layer grain relative overflow-hidden bg-oxblood">
+        <PanelTicks />
         <ArtMotion />
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-40">
@@ -254,6 +257,7 @@ function Home() {
 
       {/* TIERS */}
       <section className="fresh-surface">
+        <PanelTicks />
         {TIERS.map((t, idx) => (
           <article
             key={t.title}
@@ -309,6 +313,7 @@ function Home() {
 
       {/* CINEMATIC STATEMENT */}
       <section className="grain relative flex min-h-[92svh] items-center overflow-hidden">
+        <PanelTicks />
         <img
           src={reception}
           alt="The Vasken Demirjian reception wall and white Corian desk in soft daylight"
@@ -332,6 +337,7 @@ function Home() {
 
       {/* AWARDS */}
       <section className="bg-paper text-primary">
+        <PanelTicks />
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="display-lg max-w-3xl">Recognized by the industry's highest.</h2>
@@ -364,6 +370,7 @@ function Home() {
 
       {/* THE SALON */}
       <section className="fresh-surface">
+        <PanelTicks />
         <div className="mx-auto grid max-w-[1600px] gap-6 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <div className="md:col-span-4 md:pr-8">
             <Reveal>
@@ -416,6 +423,7 @@ function Home() {
 
       {/* ARTISTS */}
       <section className="bg-background backdrop-surface backdrop-dark">
+        <PanelTicks />
         <div className="mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-36">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -476,6 +484,7 @@ function Home() {
       <FilmPlayer {...NEW_CLIENT_FILM} subtitle="The client · A color transformation" />
       <VisitAndReviews reviews={HOME_REVIEWS} />
       <section className="bg-paper text-ink">
+        <PanelTicks />
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-3 md:px-10">
           <div>
             <p className="eyebrow tick-label text-primary">A gesture of care</p>
@@ -517,6 +526,7 @@ function Home() {
 
       {/* CTA */}
       <section className="art-layer relative overflow-hidden bg-oxblood text-primary-foreground">
+        <PanelTicks />
         <ArtMotion />
         <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-10 px-6 py-24 md:flex-row md:items-end md:px-10 md:py-32">
           <Reveal>
@@ -531,6 +541,6 @@ function Home() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

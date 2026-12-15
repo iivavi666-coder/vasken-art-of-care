@@ -889,3 +889,24 @@ main { transition: filter 600ms var(--ease-luxe); }
 .article-panels .article-body .short { background: var(--paper); border: 0; border-radius: 0.75rem; }
 .article-panels .article-body .ask { border-radius: 0.75rem; }
 .article-panels .article-body figure:not(.pin):not(.pin-pair):not(.film) img { width: 100%; }
+
+/* Homepage: sections sit as soft rounded panels on white, with small corner marks. */
+.home-panels { background: var(--paper); padding-bottom: 0.5rem; }
+.home-panels > section { position: relative; overflow: hidden; margin: 0.5rem 0.5rem 0; border-radius: 1rem; }
+.home-panels > section:first-child { margin: 0; border-radius: 0 0 1rem 1rem; }
+.home-panels > section.fresh-surface, .home-panels > section.bg-paper { background-color: var(--panel); }
+.home-panels > section > .panel-ticks {
+  position: absolute; inset: 1.1rem; z-index: 2; pointer-events: none; mix-blend-mode: difference; opacity: 0.5;
+  --tick: linear-gradient(#fff, #fff);
+  background: var(--tick) 0 0, var(--tick) 100% 0, var(--tick) 0 100%, var(--tick) 100% 100%;
+  background-size: 0.9rem 1px; background-repeat: no-repeat;
+}
+@media (min-width: 768px) {
+  .home-panels { padding-bottom: 1rem; }
+  .home-panels > section { margin: 1rem 1rem 0; }
+  .home-panels > section > .panel-ticks {
+    inset: 1.5rem;
+    background: var(--tick) 0 0, var(--tick) 33.33% 0, var(--tick) 66.66% 0, var(--tick) 100% 0, var(--tick) 0 100%, var(--tick) 33.33% 100%, var(--tick) 66.66% 100%, var(--tick) 100% 100%;
+    background-size: 0.9rem 1px; background-repeat: no-repeat;
+  }
+}
