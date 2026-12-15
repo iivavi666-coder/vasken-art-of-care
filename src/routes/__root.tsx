@@ -117,6 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Vasken Salon" },
       { name: "google-site-verification", content: "_wI_mTAZRYsrqt-2Ovi_FtcwYv6HCRpatZbyl9qwc3M" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
       // Addresses that do not exist must not borrow the salon's default search details.
       ...(isMissingPage(matches) ? NOT_FOUND_META : []),
@@ -143,7 +144,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-US">
       <head>
         <HeadContent />
       </head>
