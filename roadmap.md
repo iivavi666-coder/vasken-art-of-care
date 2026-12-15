@@ -26,4 +26,5 @@
 - [x] Restore the original logo and browser-tab icon on the website; the new logo stays on printed pieces only (owner preferred the original on the web).
 - [x] Finish the five Journal articles: each confirmed on the live site (desktop and phone) and in the live sitemap. Owner still to confirm the gloss, bridal-trial and Keratin Complex details.
 - [x] Make the five Journal articles more engaging: rewritten with stronger openings and a magazine layout with tall real-salon photos; desktop and phone checks passed. The layout needs publishing to reach the live site.
-- [ ] Place the 13 uploaded photos in the Journal articles — waits on the owner confirming they have the right to use them (one carries a press-agency copyright line and stays out).
+- [x] Place the uploaded photos in the Journal articles as inspiration photos (owner confirmed the rights): 11 placed; the press-agency photo and one very small Kérastase photo left out. Desktop and phone checks passed.
+- [x] Restyle the Journal article pages after the look of genesis.ai (owner's reference), keeping the red, white and black palette and site fonts; desktop and phone checks passed. Needs publishing.
