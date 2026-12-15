@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { pageUrl } from "@/lib/salon-seo";
 import { useScrollMotion } from "@/hooks/use-scroll-motion";
 import { SOFT_MOTION } from "@/lib/motion";
@@ -67,8 +67,7 @@ function ServiceList({ items }: { items: Service[] }) {
           style={{ "--i": i } as CSSProperties}
           className="service-card group grid gap-2 md:grid-cols-12"
         >
-          <span aria-hidden className="service-initial md:col-span-1">{s.name.charAt(0)}</span>
-          <span className="font-serif text-2xl text-cream transition-colors duration-500 group-hover:text-primary md:col-span-4 md:text-[1.75rem]">
+          <span className="font-serif text-2xl text-cream transition-colors duration-500 group-hover:text-primary md:col-span-5 md:text-[1.75rem]">
             {s.name}
             <sup className="eyebrow ml-2 text-cream-dim">{String(i + 1).padStart(2, "0")}</sup>
           </span>
@@ -81,8 +80,18 @@ function ServiceList({ items }: { items: Service[] }) {
 }
 
 function ServicesPage() {
+  // Lets a reader stop the cards from piling up and read the lists as plain rows.
+  const [still, setStill] = useState(false);
   return (
-    <>
+    <div className={still ? "services-still" : undefined}>
+      <button
+        type="button"
+        aria-pressed={still}
+        onClick={() => setStill((v) => !v)}
+        className="service-motion-toggle eyebrow"
+      >
+        {still ? "▶ Play motion" : "❚❚ Pause motion"}
+      </button>
       <PageHero
         eyebrow="Services"
         title="Hair color, cuts & treatments."
@@ -185,6 +194,6 @@ function ServicesPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

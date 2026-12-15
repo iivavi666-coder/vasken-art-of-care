@@ -77,3 +77,4 @@ use the editor.
 - AutoReveal animates un-wrapped headings, photos, list items and cards with the Web Animations API (no classes or hidden markup), so content can never stay invisible or cause hydration mismatches; the homepage uses explicit Reveal instead.
 - The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
 - Services lists render `.service-card` items that stack with sticky offsets from `--i` only on wide, tall screens; Reveal accepts `style` for such variables.
+- Services has a visitor-facing Pause motion button (`services-still` wrapper class) that turns the stacked cards into plain rows; keep it whenever the stack changes, and keep cards free of decorative initials (owner rejected them).
