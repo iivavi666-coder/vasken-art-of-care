@@ -22,3 +22,4 @@
 
 - [x] Add the Journal (blog) fed by RankYak: articles table, secret-checked webhook, `/blog` list and article pages, sitemap entries and footer link. Webhook, desktop and phone checks and all 78 tests passed with a test article, since removed; publication is still needed before RankYak can reach it.
 - [x] Strengthen the homepage's Google title and description (SEO finding).
+- [ ] Draft AI replies to consultation enquiries — waits on the owner choosing where enquiries and drafts should appear (enquiries currently go only to the salon inbox, nothing is stored on the site).
