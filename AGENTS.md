@@ -76,4 +76,4 @@ use the editor.
 - Scroll motion: Lenis (SmoothScroll in the root) drives GSAP ScrollTrigger; page effects go through `useScrollMotion` with the queries in `src/lib/motion.ts`, pinning is done with CSS sticky stages gated to wide screens and no reduced motion, so phones never pin or scroll sideways.
 - AutoReveal animates un-wrapped headings, photos, list items and cards with the Web Animations API, so content never stays hidden or mismatches hydration; the homepage uses Reveal.
 - The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
-- Services `.service-card` items stack by sticky offsets from `--i` (eight-strip cap on phones); keep the Pause motion button (`services-still`) and no decorative initials (owner rejected them).
+- Services `.service-card` items stack by sticky offsets from `--i` (seven-strip cap on phones); keep the Pause motion control (`services-still`; floating on wide screens, its own sticky strip above each list on phones so it never covers a service) and no decorative initials (owner rejected them).

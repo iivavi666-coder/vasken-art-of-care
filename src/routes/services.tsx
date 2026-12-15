@@ -44,7 +44,17 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
 });
 
-function ServiceList({ items }: { items: Service[] }) {
+type MotionControl = { still: boolean; onToggle: () => void };
+
+function MotionToggle({ still, onToggle, className }: MotionControl & { className: string }) {
+  return (
+    <button type="button" onClick={onToggle} className={`service-motion-toggle eyebrow ${className}`}>
+      <span aria-hidden>{still ? "▶" : "❚❚"}</span> {still ? "Play motion" : "Pause motion"}
+    </button>
+  );
+}
+
+function ServiceList({ items, still, onToggle }: { items: Service[] } & MotionControl) {
   // The chapter's small counter follows how far the list has been read.
   const list = useScrollMotion<HTMLUListElement>(({ ScrollTrigger, el }) => {
     const counter = el.closest("section")?.querySelector("[data-progress]");
@@ -58,7 +68,12 @@ function ServiceList({ items }: { items: Service[] }) {
     });
   }, SOFT_MOTION);
   return (
-    <ul ref={list} className="service-stack">
+    <div className="service-stack-wrap">
+      {/* On phones the control rides in its own strip above the pile, so it never sits on top of a service. */}
+      <div className="service-stack-bar">
+        <MotionToggle still={still} onToggle={onToggle} className="service-motion-inline" />
+      </div>
+      <ul ref={list} className="service-stack">
       {items.map((s, i) => (
         <Reveal
           as="li"
@@ -75,23 +90,25 @@ function ServiceList({ items }: { items: Service[] }) {
           {s.startingPrice !== undefined && <span className="font-serif text-xl text-cream md:col-span-2 md:text-right">Starting at ${s.startingPrice}</span>}
         </Reveal>
       ))}
-    </ul>
+      </ul>
+    </div>
   );
 }
 
 function ServicesPage() {
   // Lets a reader stop the cards from piling up and read the lists as plain rows.
   const [still, setStill] = useState(false);
+  const [announce, setAnnounce] = useState("");
+  const toggle = () => {
+    setAnnounce(still ? "Motion playing" : "Motion paused");
+    setStill(!still);
+  };
   return (
     <div className={still ? "services-still" : undefined}>
-      <button
-        type="button"
-        aria-pressed={still}
-        onClick={() => setStill((v) => !v)}
-        className="service-motion-toggle eyebrow"
-      >
-        {still ? "▶ Play motion" : "❚❚ Pause motion"}
-      </button>
+<MotionToggle still={still} onToggle={toggle} className="service-motion-floating" />
+      <p role="status" className="sr-only">
+        {announce}
+      </p>
       <PageHero
         eyebrow="Services"
         title="Hair color, cuts & treatments."
@@ -128,7 +145,7 @@ function ServicesPage() {
             </div>
           </div>
           <div className="service-reading-panel md:col-span-8">
-            <ServiceList items={COLOR_SERVICES} />
+            <ServiceList items={COLOR_SERVICES} still={still} onToggle={toggle} />
           </div>
         </div>
       </section>
@@ -149,7 +166,7 @@ function ServicesPage() {
             </div>
           </div>
           <div className="service-reading-panel md:col-span-8">
-            <ServiceList items={HAIR_SERVICES} />
+            <ServiceList items={HAIR_SERVICES} still={still} onToggle={toggle} />
           </div>
         </div>
       </section>
@@ -164,7 +181,7 @@ function ServicesPage() {
             </Reveal>
           </div>
           <div className="service-reading-panel md:col-span-8">
-            <ServiceList items={TREATMENT_SERVICES} />
+            <ServiceList items={TREATMENT_SERVICES} still={still} onToggle={toggle} />
           </div>
         </div>
       </section>

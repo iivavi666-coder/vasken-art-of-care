@@ -989,18 +989,21 @@ main { transition: filter 600ms var(--ease-luxe); }
   .service-chapter-layout > :first-child { align-self: stretch; }
 }
 
-/* Services: a reader can stop the piling cards; the button only shows where they pile. */
-.service-motion-toggle { display: none; }
+/* Services: a reader can stop the piling cards. Wide screens get a floating pill in the empty margin;
+   phones get a strip of their own above each list, so the control never covers a service. */
+.service-motion-toggle { display: none; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid var(--hairline); border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; transition: border-color 300ms; }
+.service-motion-toggle:hover { border-color: var(--primary); }
+.service-motion-toggle:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; border-color: var(--primary); }
+.service-stack-bar { display: none; }
 @media (min-width: 900px) and (min-height: 860px) and (prefers-reduced-motion: no-preference) {
-  .service-motion-toggle { display: block; position: fixed; left: 1.5rem; bottom: 1.5rem; z-index: 40; padding: 0.8rem 1.2rem; border: 1px solid var(--hairline); border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; transition: border-color 300ms; }
-  .service-motion-toggle:hover, .service-motion-toggle:focus-visible { border-color: var(--primary); }
+  .service-motion-floating { display: inline-flex; position: fixed; left: 1.5rem; bottom: 1.5rem; z-index: 40; }
   .services-still .service-card { position: relative; top: auto; rotate: none; margin-bottom: 0.5rem; box-shadow: none; }
 }
-
-/* Services on phones: the same pile, capped at eight strips so the open card always fits the screen. */
 @media (max-width: 899px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
-  .service-card { position: sticky; top: calc(4.75rem + min(var(--i), 7) * 2.5rem); padding-top: 0.5rem; margin-bottom: 1.25rem; box-shadow: 0 -0.75rem 1.5rem -1rem var(--ink); }
+  .service-stack-bar { display: flex; justify-content: flex-end; position: sticky; top: 4.75rem; z-index: 5; margin: 0 -1.5rem; padding: 0.5rem 1.5rem; background: var(--ink); border-bottom: 1px solid var(--hairline); }
+  .service-motion-inline { display: inline-flex; }
+  .service-card { position: sticky; top: calc(8.75rem + min(var(--i), 6) * 2.5rem); padding-top: 0.5rem; margin-bottom: 1.25rem; box-shadow: 0 -0.75rem 1.5rem -1rem var(--ink); }
   .service-card > * { line-height: 1.25; }
-  .service-motion-toggle { display: block; position: fixed; left: 1rem; bottom: 1rem; z-index: 40; padding: 0.7rem 1rem; border: 1px solid var(--hairline); border-radius: 999px; background: var(--ink); color: var(--paper); }
+  .service-stack { padding-top: 1rem; }
   .services-still .service-card { position: relative; top: auto; margin-bottom: 0.5rem; box-shadow: none; }
 }
