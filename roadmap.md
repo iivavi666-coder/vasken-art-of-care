@@ -24,3 +24,4 @@
 - [x] Strengthen the homepage's Google title and description (SEO finding).
 - [x] Add the five supplied articles to the Journal in the current look with real salon photos (articles only); desktop and phone checks passed. Owner still to confirm the gloss, bridal-trial and Keratin Complex details.
 - [x] Restore the original logo and browser-tab icon on the website; the new logo stays on printed pieces only (owner preferred the original on the web).
+- [x] Finish the five Journal articles: each confirmed on the live site (desktop and phone) and in the live sitemap. Owner still to confirm the gloss, bridal-trial and Keratin Complex details.
