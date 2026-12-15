@@ -33,7 +33,7 @@ export function sanitizeArticleHtml(html: string): string {
     },
     allowedClasses: {
       "*": [],
-      figure: ["pin", "pin-pair", "film"],
+      figure: ["pin", "pin-pair", "film", "brush-detail", "brush-wide"],
       aside: ["short", "ask"],
       ol: ["timeline"],
     },

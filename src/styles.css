@@ -896,6 +896,8 @@ main { transition: filter 600ms var(--ease-luxe); }
 .article-panels .article-body .short { background: var(--paper); border: 0; border-radius: 0.75rem; }
 .article-panels .article-body .ask { border-radius: 0.75rem; }
 .article-panels .article-body figure:not(.pin):not(.pin-pair):not(.film) img { width: 100%; }
+.article-body .brush-detail { max-width: 225px; margin-inline: auto; }
+.article-body .brush-wide { max-width: 632px; margin-inline: auto; }
 
 /* Homepage: sections sit as soft rounded panels on white, with small corner marks. */
 .home-panels { background: var(--paper); padding-bottom: 0.5rem; }
