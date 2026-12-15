@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Finish the nine service search pages and keyword tags: desktop, phone, navigation, metadata and sitemap verified; all 93 tests passed.
+
 - [x] Add the supplied Cosmetics & Toiletries recognition to the homepage honors area and Vasken’s founder page, clearly separate from awards; desktop and phone checks and all 71 tests passed.
 
 - [x] Remove the remaining purple from the first-visit photo and its overlay; darker lighting and fading hair edges checked on desktop and phone.

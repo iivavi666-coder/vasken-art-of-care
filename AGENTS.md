@@ -66,4 +66,4 @@ use the editor.
 - Journal articles are data: RankYak writes them to the `articles` table through the secret-checked server route `/api/public/rankyak-webhook` (logic in `rankyak.server.ts`, testable without a database); pages read published rows via `articles.functions.ts`, so content never lives in code files and drafts stay hidden.
 - The article page template, not article HTML, carries both consultation links, so RankYak updates cannot remove them.
 - The RankYak webhook emails the project owner (owner notification, text from `articleNotice`) after saving; an email failure never fails the delivery.
-- Service search pages: `/highlights` plus data-driven `$service.tsx` from `service-pages.ts` (menus from `salon.ts`); ServiceTags links them, so a new page is one data entry.
+- Service search pages: `/highlights` plus `$service.tsx`, driven by `service-pages.ts` and `salon.ts`; ServiceTags links them.
