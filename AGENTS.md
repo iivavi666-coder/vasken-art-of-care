@@ -67,3 +67,4 @@ use the editor.
 - The article page template, not article HTML, carries both consultation links, so RankYak updates cannot remove them.
 - The RankYak webhook emails the project owner (owner notification, text from `articleNotice`) after saving; an email failure never fails the delivery.
 - Service search pages: `/highlights` plus `$service.tsx`, driven by `service-pages.ts` and `salon.ts`; ServiceTags links them.
+- Logo.tsx renders the owner's business-card wordmark in `.logo-mark` (plain grotesque, inherits text color); the favicon is its initial, so print and site stay one identity.
