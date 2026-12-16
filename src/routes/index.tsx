@@ -47,13 +47,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Hair salon at 12 City Place, White Plains, NY. Balayage, highlights, color correction, cuts and blowouts. Complimentary color consultation — book online.",
+          "Hair salon at 12 City Place, White Plains, NY: balayage, highlights, color correction, cuts and blowouts. New here? Start with a complimentary color consultation.",
       },
       { property: "og:title", content: "Vasken Salon — Hair Salon in White Plains, New York" },
       {
         property: "og:description",
         content:
-          "Hair salon at 12 City Place, White Plains, NY. Balayage, highlights, color correction, cuts and blowouts. Complimentary color consultation — book online.",
+          "Hair salon at 12 City Place, White Plains, NY: balayage, highlights, color correction, cuts and blowouts. New here? Start with a complimentary color consultation.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: pageUrl("/") },
@@ -201,7 +201,8 @@ function Home() {
                   Visit our White Plains hair salon for hand-painted balayage, highlights, color
                   correction, precision cuts and hair treatments. Our specialists work with
                   L'Oréal Professionnel, Kérastase, Oribe and K18, beginning each color service
-                  with a complimentary consultation.
+                  with a complimentary consultation. New to the salon? Your first visit starts
+                  with a conversation about your hair's history and goals.
                 </p>
               </Reveal>
             </div>
@@ -220,6 +221,9 @@ function Home() {
               </Link>
               <Link to="/services" className="link-luxe text-cream">
                 View hair services
+              </Link>
+              <Link to="/consultation" className="link-luxe text-cream">
+                Plan your first visit
               </Link>
             </Reveal>
             <Reveal delay={350}>
