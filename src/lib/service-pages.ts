@@ -14,6 +14,7 @@ export type ServicePage = {
   serviceType: string;
   heading: string;
   paragraphs: string[];
+  faq?: { question: string; answer: string }[];
   menuTitle: string;
   services: string[];
   /** Matches the published specialty of the artists who offer it. */
@@ -133,6 +134,20 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Perm",
     ],
     artists: /keratin/i,
+    faq: [
+      {
+        question: "Where can I book a keratin treatment in White Plains?",
+        answer: "Vasken Salon offers keratin treatments at 12 City Place in City Center, White Plains, NY. Lisa is the salon's keratin specialist. Book through the salon's online booking page or call the front desk to discuss your hair.",
+      },
+      {
+        question: "Do you offer Brazilian Blowout and express keratin?",
+        answer: "Yes. The menu includes Keratin Treatment, Express Keratin Treatment and Brazilian Blowout. Express keratin is a shorter smoothing treatment. Ask the salon which option suits your hair's condition and the finish you want.",
+      },
+      {
+        question: "Is a smoothing treatment the same as a blowout?",
+        answer: "The salon lists them separately: a Blowout is a styling service for smoothness and movement, while keratin and Brazilian Blowout are smoothing treatments for manageable hair. Choose the treatment menu for smoothing care, or the Blowouts page for styling and occasion hair.",
+      },
+    ],
   },
   {
     slug: "hair-treatments",

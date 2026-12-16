@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Target positions 11–20: checked final US Search Console data for Nov 17–Dec 14, added salon-confirmed keratin answers and service links, and mapped 11 more old service URLs to matching pages. Desktop/phone checks and all 132 tests pass; ranking changes require publishing and subsequent Google data, not a guarantee.
+
 - [x] Review New York search evidence and submit the updated 33-page sitemap to the verified Google Search Console property.
 - [x] Prepare 500 distinct salon and hair-service hashtags as a downloadable social-post library, including hair, short-hair and bob tags; owner chose to keep them off the website.
 - [x] Address the request for guaranteed top Google rankings: explain that rankings cannot be guaranteed and prioritize measured White Plains search growth instead.

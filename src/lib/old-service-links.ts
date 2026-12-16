@@ -24,6 +24,17 @@ const OLD_SERVICE_PAGES: Record<string, string> = {
   perm: "keratin-treatment",
   kerastase: "hair-treatments",
   "extension-removal": "hair-extensions",
+  "express-keratin-blowout": "keratin-treatment",
+  "female-hair-cut": "haircuts",
+  "male-hair-cut": "haircuts",
+  "childrens-hair-cut": "haircuts",
+  "bang-trim": "haircuts",
+  extensions: "hair-extensions",
+  treatments: "hair-treatments",
+  blowdry: "blowouts",
+  "mens-color": "hair-color",
+  "hair-line-color": "hair-color",
+  "color-balance": "color-correction",
 };
 
 export type OldServiceTarget =

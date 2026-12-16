@@ -8,7 +8,7 @@ import { ServiceHelper } from "@/components/site/ServiceHelper";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 import { Button } from "@/components/ui/button";
 import { SERVICE_PAGE_FILM, SERVICE_PAGE_HERO } from "@/lib/salon-media";
-import { NOT_FOUND_META, pageUrl, serviceStructuredData } from "@/lib/salon-seo";
+import { NOT_FOUND_META, faqStructuredData, pageUrl, serviceStructuredData } from "@/lib/salon-seo";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/salon";
 import { artistsFor, findServicePage, servicesFor } from "@/lib/service-pages";
 
@@ -40,6 +40,10 @@ export const Route = createFileRoute("/$service")({
           type: "application/ld+json",
           children: JSON.stringify(serviceStructuredData(loaderData.serviceType, path)),
         },
+        ...(findServicePage(loaderData.slug)?.faq ? [{
+          type: "application/ld+json",
+          children: JSON.stringify(faqStructuredData(findServicePage(loaderData.slug)?.faq ?? [])),
+        }] : []),
       ],
     };
   },
@@ -179,6 +183,25 @@ function ServiceLandingPage() {
         </section>
       )}
 
+      {page.faq && (
+        <section aria-labelledby="service-questions" className="fresh-surface">
+          <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-24 md:grid-cols-2 md:px-10">
+            <div>
+              <p className="eyebrow tick-label text-primary">Before you book</p>
+              <h2 id="service-questions" className="display-md mt-6 text-primary">Keratin & smoothing, answered.</h2>
+              <Link to="/$service" params={{ service: "blowouts" }} className="link-luxe mt-8 inline-block text-primary">Looking for a blowout or occasion styling?</Link>
+            </div>
+            <dl className="border-t border-primary/20">
+              {page.faq.map((item) => (
+                <div key={item.question} className="border-b border-primary/20 py-8">
+                  <dt className="font-serif text-2xl">{item.question}</dt>
+                  <dd className="prose-luxe mt-4">{item.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
       <ServiceHelper
         page={page.slug}
         topic={page.serviceType.toLowerCase()}

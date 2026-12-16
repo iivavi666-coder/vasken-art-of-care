@@ -208,6 +208,9 @@ function HighlightsPage() {
             <h2 id="highlight-questions" className="display-md mt-6 text-primary">
               Highlights, answered.
             </h2>
+            <Link to="/$service" params={{ service: "balayage" }} className="link-luxe mt-8 inline-block text-primary">
+              Explore hand-painted balayage in White Plains
+            </Link>
           </div>
           <dl className="border-t border-primary/20 md:col-span-8">
             {HIGHLIGHT_FAQ.map((item) => (
