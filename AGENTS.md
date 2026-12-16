@@ -81,3 +81,4 @@ use the editor.
 - ServiceHelper streams from `/api/service-helper`, knows only `salonFacts()`, stores nothing and hands questions to `/contact?message=`.
 - Every public page sets a self canonical via `pageUrl()`, so slash or old-site variants never become the main address.
 - Old single-service URLs redirect via `oldServiceTarget()` to the matching service page, so old listings land on the relevant page.
+- Extra hashtag links come from `SEARCH_TAGS` in `service-pages.ts`; each must point at an existing page that already covers the phrase, so tags never add unsupported claims.

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { SERVICE_PAGES } from "@/lib/service-pages";
+import { SEARCH_TAGS, SERVICE_PAGES } from "@/lib/service-pages";
 
 const tagClass =
   "eyebrow inline-block border border-primary/30 px-4 py-3 text-primary transition-colors duration-300 hover:bg-primary hover:text-primary-foreground aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground";
@@ -33,6 +33,23 @@ export function ServiceTags({ current }: { current?: string }) {
               >
                 #{page.tag}
               </Link>
+            </li>
+          ))}
+          {SEARCH_TAGS.map((item) => (
+            <li key={item.tag}>
+              {"service" in item ? (
+                <Link to="/$service" params={{ service: item.service }} className={tagClass}>
+                  #{item.tag}
+                </Link>
+              ) : "article" in item ? (
+                <Link to="/blog/$slug" params={{ slug: item.article }} className={tagClass}>
+                  #{item.tag}
+                </Link>
+              ) : (
+                <Link to={item.to} className={tagClass}>
+                  #{item.tag}
+                </Link>
+              )}
             </li>
           ))}
         </ul>

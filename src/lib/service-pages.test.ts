@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COLOR_SERVICES, HAIR_SERVICES, HIGHLIGHT_SERVICES, TREATMENT_SERVICES } from "./salon";
-import { SERVICE_PAGES, artistsFor, findServicePage, servicesFor } from "./service-pages";
+import { SEARCH_TAGS, SERVICE_PAGES, artistsFor, findServicePage, servicesFor } from "./service-pages";
 
 describe("Service search pages", () => {
   it("gives every service on the salon menu a search page", () => {
@@ -38,5 +38,13 @@ describe("Service search pages", () => {
   it("has no page for an unknown address", () => {
     expect(findServicePage("nail-art")).toBeUndefined();
     expect(findServicePage(undefined)).toBeUndefined();
+  });
+
+  it("points every popular-search hashtag at an existing page without repeating a service tag", () => {
+    const tags = [...SERVICE_PAGES.map((page) => page.tag), "Highlights", ...SEARCH_TAGS.map((t) => t.tag)];
+    expect(new Set(tags.map((tag) => tag.toLowerCase())).size).toBe(tags.length);
+    for (const item of SEARCH_TAGS) {
+      if ("service" in item) expect(findServicePage(item.service)?.slug).toBe(item.service);
+    }
   });
 });

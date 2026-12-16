@@ -191,6 +191,40 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
 ];
 
+/**
+ * Popular US search phrases (Semrush estimate of 5,000+ searches a month) shown as extra hashtag links.
+ * Each one leads to the page that already covers that service, brand or topic; none adds a new claim.
+ */
+export type SearchTag = { tag: string; phrase: string } & (
+  | { service: string }
+  | { to: "/" | "/highlights" | "/artists" | "/products" }
+  | { article: string }
+);
+
+export const SEARCH_TAGS: SearchTag[] = [
+  { tag: "HairSalon", phrase: "hair salon", to: "/" },
+  { tag: "HairStylist", phrase: "hair stylist", to: "/artists" },
+  { tag: "BlondeHighlights", phrase: "blonde highlights", to: "/highlights" },
+  { tag: "Lowlights", phrase: "lowlights", service: "balayage" },
+  { tag: "RootTouchUp", phrase: "root touch up", service: "hair-color" },
+  { tag: "BobHaircut", phrase: "bob haircut", service: "haircuts" },
+  { tag: "ShortHaircuts", phrase: "short haircuts for women", service: "haircuts" },
+  { tag: "MensHaircut", phrase: "mens haircut", service: "haircuts" },
+  { tag: "KidsHaircut", phrase: "kids haircut", service: "haircuts" },
+  { tag: "Updo", phrase: "updo", service: "blowouts" },
+  { tag: "WeddingHairstyles", phrase: "wedding hairstyles", service: "blowouts" },
+  { tag: "BrazilianBlowout", phrase: "brazilian blowout", service: "keratin-treatment" },
+  { tag: "Perm", phrase: "perm", service: "keratin-treatment" },
+  { tag: "ScalpTreatment", phrase: "scalp treatment", service: "hair-treatments" },
+  { tag: "Kerastase", phrase: "kerastase", service: "hair-treatments" },
+  { tag: "Oribe", phrase: "oribe", to: "/products" },
+  {
+    tag: "MasonPearsonBrush",
+    phrase: "mason pearson brush",
+    article: "mason-pearson-hairbrush-shine-scalp-care",
+  },
+];
+
 const ALL_SERVICES: Service[] = [...COLOR_SERVICES, ...HAIR_SERVICES, ...TREATMENT_SERVICES];
 
 export function findServicePage(slug: string | undefined) {
