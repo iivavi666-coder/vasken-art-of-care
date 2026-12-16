@@ -66,7 +66,7 @@ use the editor.
 - Journal articles are data: RankYak writes them to the `articles` table through the secret-checked server route `/api/public/rankyak-webhook` (logic in `rankyak.server.ts`, testable without a database); pages read published rows via `articles.functions.ts`, so content never lives in code files and drafts stay hidden.
 - The article page template, not article HTML, carries both consultation links, so RankYak updates cannot remove them.
 - The RankYak webhook emails the project owner (owner notification, text from `articleNotice`) after saving; an email failure never fails the delivery.
-- Service search pages: `/highlights` plus `$service.tsx`, driven by `service-pages.ts` and `salon.ts`; ServiceTags links them.
+- Service search pages: `/highlights` plus `$service.tsx`, driven by `service-pages.ts` and `salon.ts`; ServiceTags links them, plus `SEARCH_TAGS`, which only point at pages already covering the phrase.
 - The article page cuts the stored HTML at top-level h2 headings (`article-sections.ts`) and `ArticleReader` shows each part as a panel with a scroll-derived chapter index, so RankYak articles get the same layout without special markup.
 - Sanitize whole article HTML in `article-html.ts` before splitting panels; a shared allowlist protects old and new articles in server and client rendering.
 - Section labels on main pages take the `tick-label` utility (corner tick shared with Journal panels) and BookButton is pill-shaped; add new section labels and buttons the same way so pages stay consistent.
@@ -81,4 +81,3 @@ use the editor.
 - ServiceHelper streams from `/api/service-helper`, knows only `salonFacts()`, stores nothing and hands questions to `/contact?message=`.
 - Every public page sets a self canonical via `pageUrl()`, so slash or old-site variants never become the main address.
 - Old single-service URLs redirect via `oldServiceTarget()` to the matching service page, so old listings land on the relevant page.
-- Extra hashtag links come from `SEARCH_TAGS` in `service-pages.ts`; each must point at an existing page that already covers the phrase, so tags never add unsupported claims.
