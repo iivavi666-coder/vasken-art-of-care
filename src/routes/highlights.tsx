@@ -4,6 +4,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
 import { ServiceTags } from "@/components/site/ServiceTags";
+import { ServiceHelper } from "@/components/site/ServiceHelper";
 import { TouchPhoto } from "@/components/site/TouchPhoto";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 import { Button } from "@/components/ui/button";
@@ -219,6 +220,15 @@ function HighlightsPage() {
         </div>
       </section>
 
+      <ServiceHelper
+        page="highlights"
+        topic="highlights"
+        suggestions={[
+          "What is the difference between highlights and balayage?",
+          "Do I need a consultation first?",
+          "Where do I park?",
+        ]}
+      />
       <ServiceTags current="highlights" />
       <VisitAndReviews />
     </>

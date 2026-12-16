@@ -78,3 +78,4 @@ use the editor.
 - AutoReveal animates un-wrapped headings, photos, list items and cards with the Web Animations API, so content never stays hidden or mismatches hydration; the homepage uses Reveal.
 - The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
 - Services `.service-card` items stack by sticky offsets from `--i` (seven-strip cap on phones); keep the Pause motion control (`services-still`; floating on wide screens, its own sticky strip above each list on phones so it never covers a service) and no decorative initials (owner rejected them).
+- ServiceHelper (`$service`, `/highlights`) streams from `/api/service-helper`, knows only `salonFacts()` in `service-helper.ts`, stores nothing and hands questions to `/contact?message=`, so answers match published facts.

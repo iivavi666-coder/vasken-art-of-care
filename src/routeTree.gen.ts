@@ -29,6 +29,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as VaskenRouteImport } from './routes/vasken'
+import { Route as ApiServiceHelperRouteImport } from './routes/api/service-helper'
 import { Route as ArtistsSlugRouteImport } from './routes/artists_.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as ServicesCategoryRouteImport } from './routes/services_.$category'
@@ -137,6 +138,11 @@ const VaskenRoute = VaskenRouteImport.update({
   path: '/vasken',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiServiceHelperRoute = ApiServiceHelperRouteImport.update({
+  id: '/api/service-helper',
+  path: '/api/service-helper',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArtistsSlugRoute = ArtistsSlugRouteImport.update({
   id: '/artists_/$slug',
   path: '/artists/$slug',
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/vasken': typeof VaskenRoute
+  '/api/service-helper': typeof ApiServiceHelperRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/services/$category': typeof ServicesCategoryRouteWithChildren
@@ -217,6 +224,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/vasken': typeof VaskenRoute
+  '/api/service-helper': typeof ApiServiceHelperRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/services/$category': typeof ServicesCategoryRouteWithChildren
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/vasken': typeof VaskenRoute
+  '/api/service-helper': typeof ApiServiceHelperRoute
   '/artists_/$slug': typeof ArtistsSlugRoute
   '/blog_/$slug': typeof BlogSlugRoute
   '/services_/$category': typeof ServicesCategoryRouteWithChildren
@@ -276,6 +285,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/team'
     | '/vasken'
+    | '/api/service-helper'
     | '/artists/$slug'
     | '/blog/$slug'
     | '/services/$category'
@@ -304,6 +314,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/team'
     | '/vasken'
+    | '/api/service-helper'
     | '/artists/$slug'
     | '/blog/$slug'
     | '/services/$category'
@@ -332,6 +343,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/team'
     | '/vasken'
+    | '/api/service-helper'
     | '/artists_/$slug'
     | '/blog_/$slug'
     | '/services_/$category'
@@ -361,6 +373,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TeamRoute: typeof TeamRoute
   VaskenRoute: typeof VaskenRoute
+  ApiServiceHelperRoute: typeof ApiServiceHelperRoute
   ArtistsSlugRoute: typeof ArtistsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ServicesCategoryRoute: typeof ServicesCategoryRouteWithChildren
@@ -510,6 +523,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VaskenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/service-helper': {
+      id: '/api/service-helper'
+      path: '/api/service-helper'
+      fullPath: '/api/service-helper'
+      preLoaderRoute: typeof ApiServiceHelperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/artists_/$slug': {
       id: '/artists_/$slug'
       path: '/artists/$slug'
@@ -587,6 +607,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TeamRoute: TeamRoute,
   VaskenRoute: VaskenRoute,
+  ApiServiceHelperRoute: ApiServiceHelperRoute,
   ArtistsSlugRoute: ArtistsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   ServicesCategoryRoute: ServicesCategoryRouteWithChildren,

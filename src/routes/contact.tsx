@@ -22,6 +22,11 @@ import { submitContact } from "@/lib/contact-submit";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
+  // A question passed on from a service page's helper arrives ready in the message box.
+  validateSearch: (search: Record<string, unknown>): { message?: string } => {
+    const message = search["message"];
+    return typeof message === "string" && message.trim() ? { message: message.slice(0, 3000) } : {};
+  },
   head: () => ({
     meta: [
       { title: "Contact Vasken Salon | White Plains, New York" },
@@ -45,6 +50,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const { message } = Route.useSearch();
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -169,6 +175,7 @@ function ContactPage() {
                 required
                 maxLength={3000}
                 rows={6}
+                defaultValue={message ?? ""}
                 className="mt-3 rounded-none"
               />
             </div>

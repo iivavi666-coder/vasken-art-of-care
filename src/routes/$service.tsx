@@ -4,6 +4,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
 import { ServiceTags } from "@/components/site/ServiceTags";
+import { ServiceHelper } from "@/components/site/ServiceHelper";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
 import { Button } from "@/components/ui/button";
 import { SERVICE_PAGE_FILM, SERVICE_PAGE_HERO } from "@/lib/salon-media";
@@ -178,6 +179,15 @@ function ServiceLandingPage() {
         </section>
       )}
 
+      <ServiceHelper
+        page={page.slug}
+        topic={page.serviceType.toLowerCase()}
+        suggestions={[
+          `What does ${services[0]?.name ?? page.serviceType} include?`,
+          page.color ? "Do I need a consultation first?" : "How do I book my first visit?",
+          "Where do I park?",
+        ]}
+      />
       <ServiceTags current={page.slug} />
       <VisitAndReviews />
     </>
