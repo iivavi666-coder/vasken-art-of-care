@@ -7,6 +7,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
 import { ServiceTags } from "@/components/site/ServiceTags";
+import { findServicePage } from "@/lib/service-pages";
 import { MediaBackdrop } from "@/components/site/MediaBackdrop";
 import { EDITORIAL_FILMS, SALON_INTERIOR } from "@/lib/salon-media";
 import {
@@ -141,6 +142,7 @@ function ServicesPage() {
                 <Link to="/highlights" className="link-luxe mt-8 inline-block text-primary">
                   Highlights & balayage in White Plains
                 </Link>
+                <ChapterLinks slugs={["balayage", "hair-color", "color-correction"]} />
               </Reveal>
             </div>
           </div>
@@ -162,6 +164,7 @@ function ServicesPage() {
                   Beyond precision cuts and blowouts, we offer Brazilian Blowouts, keratin and
                   Kérastase treatments. Let our experts do the work.
                 </p>
+                <ChapterLinks slugs={["haircuts", "blowouts", "keratin-treatment", "hair-extensions"]} />
               </Reveal>
             </div>
           </div>
@@ -178,6 +181,7 @@ function ServicesPage() {
             <Reveal className="md:sticky md:top-28">
               <p className="eyebrow tick-label text-primary">III — Hair Treatments <span aria-hidden data-progress className="ml-2 text-cream-dim">(00%)</span></p>
               <h2 id="treatments-heading" className="service-chapter-title display-md mt-6 text-cream">Treatment & ritual.</h2>
+              <ChapterLinks slugs={["hair-treatments", "keratin-treatment"]} />
             </Reveal>
           </div>
           <div className="service-reading-panel md:col-span-8">
@@ -212,5 +216,24 @@ function ServicesPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+/** Descriptive links from a chapter to its own service pages, so each page is reachable in context. */
+function ChapterLinks({ slugs }: { slugs: string[] }) {
+  return (
+    <ul className="mt-8 flex flex-col items-start gap-4">
+      {slugs.flatMap((slug) => {
+        const page = findServicePage(slug);
+        if (!page) return [];
+        return [
+          <li key={slug}>
+            <Link to="/$service" params={{ service: slug }} className="link-luxe text-primary">
+              {page.h1.replace(/\.$/, "")}
+            </Link>
+          </li>,
+        ];
+      })}
+    </ul>
   );
 }

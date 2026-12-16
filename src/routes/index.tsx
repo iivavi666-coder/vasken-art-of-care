@@ -331,6 +331,16 @@ function Home() {
                         Highlights & balayage
                       </Link>
                     )}
+                    {idx === 1 && (
+                      <>
+                        <Link to="/$service" params={{ service: "haircuts" }} className="link-luxe text-primary">
+                          Haircuts
+                        </Link>
+                        <Link to="/$service" params={{ service: "blowouts" }} className="link-luxe text-primary">
+                          Blowouts & bridal hair
+                        </Link>
+                      </>
+                    )}
                   </span>
                 )}
               </Reveal>
