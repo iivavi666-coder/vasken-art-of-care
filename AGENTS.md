@@ -79,4 +79,5 @@ use the editor.
 - The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
 - Services `.service-card` items stack by sticky `--i` offsets; keep the Pause motion control (`services-still`; own sticky strip on phones) and no decorative initials (owner rejected them).
 - ServiceHelper streams from `/api/service-helper`, knows only `salonFacts()`, stores nothing and hands questions to `/contact?message=`.
-- Every public page sets a self-referencing canonical link from `pageUrl()` in its route head, so Google does not treat trailing-slash or old-site variants as the main address.
+- Every public page sets a self canonical via `pageUrl()`, so slash or old-site variants never become the main address.
+- Old single-service URLs redirect via `oldServiceTarget()` to the matching service page, so old listings land on the relevant page.

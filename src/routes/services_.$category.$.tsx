@@ -1,9 +1,10 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { oldServiceTarget } from "@/lib/old-service-links";
 
-// Old vaskensalon.com service sub-pages kept as a permanent redirect to the single services page.
+// Old vaskensalon.com single-service pages: a permanent redirect to the page that covers that service today.
 export const Route = createFileRoute("/services_/$category/$")({
   staticData: { sitemap: false },
-  beforeLoad: () => {
-    throw redirect({ to: "/services", statusCode: 301 });
+  beforeLoad: ({ params }) => {
+    throw redirect({ ...oldServiceTarget(params._splat), statusCode: 301 });
   },
 });
