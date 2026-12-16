@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { QueryClient } from "@tanstack/react-query";
 import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
@@ -77,6 +78,33 @@ describe("Vasken public sitemap", () => {
       "/hair-treatments",
       "/hair-extensions",
     ]);
+  });
+
+  it("ships every public URL in the static sitemap and links it from robots.txt", () => {
+    const xml = readFileSync("public/sitemap.xml", "utf8");
+    const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (match) => match[1]);
+    const articlePaths = [
+      "/blog/glass-hair-loreal-gloss-kerastase-white-plains",
+      "/blog/loreal-color-specialist-inoa-balayage-new-york",
+      "/blog/scalp-care-kerastase-chronologiste-rituals",
+      "/blog/keratin-brazilian-blowout-frizz-control-ny",
+      "/blog/bridal-special-occasion-editorial-hair-white-plains",
+      "/blog/blonde-hair-with-blonde-highlights",
+      "/blog/mason-pearson-hairbrush-shine-scalp-care",
+    ];
+    const publicPaths = [
+      ...sitemapStaticPaths(router),
+      ...ARTISTS.map((artist) => `/artists/${artist.slug}`),
+      ...SERVICE_PAGES.map((page) => `/${page.slug}`),
+      ...articlePaths,
+    ];
+
+    expect(urls).toEqual(publicPaths.map((path) => `https://www.vaskensalon.com${path}`));
+    expect(urls).toHaveLength(33);
+    expect(new Set(urls).size).toBe(urls.length);
+
+    const robots = readFileSync("public/robots.txt", "utf8");
+    expect(robots).toContain("Sitemap: https://www.vaskensalon.com/sitemap.xml");
   });
 
   it("uses the salon public domain and omits invented modification dates", () => {
