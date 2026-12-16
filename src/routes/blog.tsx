@@ -115,7 +115,14 @@ function BlogPage() {
                         />
                       </div>
                     ) : (
-                      <div className="aspect-[3/2] border border-primary/25" aria-hidden="true" />
+                      <div
+                        className="flex aspect-[3/2] items-center justify-center bg-ink px-8 text-center"
+                        aria-hidden="true"
+                      >
+                        <span className="font-serif text-3xl italic leading-tight text-cream md:text-4xl">
+                          {article.title.split(":")[0]}
+                        </span>
+                      </div>
                     )}
                     {articleDate(article.published_at) && (
                       <p className="eyebrow mt-6 text-primary">

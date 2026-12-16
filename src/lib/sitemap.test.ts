@@ -91,6 +91,9 @@ describe("Vasken public sitemap", () => {
       "/blog/bridal-special-occasion-editorial-hair-white-plains",
       "/blog/blonde-hair-with-blonde-highlights",
       "/blog/mason-pearson-hairbrush-shine-scalp-care",
+      "/blog/chocolate-brown-hair-color-guide",
+      "/blog/copper-hair-color-guide",
+      "/blog/money-piece-hair-face-framing-highlights",
     ];
     const publicPaths = [
       ...sitemapStaticPaths(router),
@@ -100,7 +103,7 @@ describe("Vasken public sitemap", () => {
     ];
 
     expect(urls).toEqual(publicPaths.map((path) => `https://www.vaskensalon.com${path}`));
-    expect(urls).toHaveLength(33);
+    expect(urls).toHaveLength(publicPaths.length);
     expect(new Set(urls).size).toBe(urls.length);
 
     const robots = readFileSync("public/robots.txt", "utf8");
