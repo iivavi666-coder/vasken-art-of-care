@@ -1,14 +1,12 @@
-# SEO review
-
-1 of 15 findings is failing.
+Не проходит 1 из 15 проверок.
 
 | Finding | Level | State |
 |---|---|---|
-| Strengthen the homepage for salon searches | low | failing |
-| Public pages explain the salon and its services | mid | passing |
-| Search titles and descriptions are relevant | low | passing |
-| Social previews describe each page | low | passing |
-| Structured data matches the salon and its pages | low | passing |
+| Strengthen the homepage search snippet | low | failing |
+| Public pages explain the salon and its services | low | passing |
+| Search listings describe the salon clearly | low | passing |
+| Shared-link previews describe the pages | low | passing |
+| Structured data matches the salon and content | low | passing |
 | Google Search Console is set up | low | passing |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
