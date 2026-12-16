@@ -27,6 +27,7 @@ export const Route = createFileRoute("/salon")({
       { property: "og:url", content: pageUrl("/salon") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/salon") }],
   }),
   component: SalonPage,
 });

@@ -45,6 +45,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:url", content: pageUrl("/contact") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/contact") }],
   }),
   component: ContactPage,
 });

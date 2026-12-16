@@ -36,6 +36,7 @@ export const Route = createFileRoute("/vasken")({
       { property: "og:url", content: pageUrl("/vasken") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/vasken") }],
   }),
   component: VaskenPage,
 });

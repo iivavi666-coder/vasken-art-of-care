@@ -23,6 +23,7 @@ export const Route = createFileRoute("/gifts")({
       { property: "og:url", content: pageUrl("/gifts") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/gifts") }],
   }),
   component: () => (
     <>

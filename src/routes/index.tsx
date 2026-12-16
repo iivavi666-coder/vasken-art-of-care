@@ -41,7 +41,10 @@ const { hero, island, reception, pendant, station, shampoo } = SALON_INTERIOR;
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
-    links: [{ rel: "preload", as: "image", href: hero, fetchPriority: "high" }],
+    links: [
+      { rel: "canonical", href: pageUrl("/") },
+      { rel: "preload", as: "image", href: hero, fetchPriority: "high" },
+    ],
     meta: [
       { title: "Vasken Salon | Hair Salon in White Plains, NY — Color & Cuts" },
       {

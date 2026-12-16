@@ -29,6 +29,7 @@ export const Route = createFileRoute("/artists_/$slug")({
         { property: "og:url", content: pageUrl(`/artists/${a.slug}`) },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      links: [{ rel: "canonical", href: pageUrl(`/artists/${a.slug}`) }],
     };
   },
   component: ArtistPage,
