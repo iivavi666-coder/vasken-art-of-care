@@ -79,4 +79,4 @@ use the editor.
 - The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
 - Services `.service-card` items stack by sticky `--i` offsets; keep the Pause motion control (`services-still`; own sticky strip on phones) and no decorative initials (owner rejected them).
 - ServiceHelper streams from `/api/service-helper`, knows only `salonFacts()`, stores nothing and hands questions to `/contact?message=`.
-- GlowReveal (homepage) wraps `ui/scroll-gradient-reveal`; it pins, so it runs on wide screens with motion allowed only.
+- GlowReveal opens the homepage Philosophy section (no words or section of its own) with `ui/scroll-gradient-reveal`; it pins, so it runs on wide screens with motion allowed only.

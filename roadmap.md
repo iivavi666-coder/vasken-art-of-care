@@ -68,3 +68,4 @@
 - [x] Owner (Dec 16): add the scroll gradient reveal from the uploaded prompt to the homepage in the salon's colors (wide screens only, no pinning on phones).
 - [x] Owner (Dec 16): retitle the Highlights page toward searches with more volume, keeping it truthful.
 - [ ] Owner (Dec 16): Google listing is managed by the contact email account; check access with that account.
+- [x] Owner (Dec 16): rising effect in black, applied inside the existing Philosophy section instead of a separate section with its own words.

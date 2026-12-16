@@ -920,11 +920,11 @@ main { transition: filter 600ms var(--ease-luxe); }
   }
 }
 
-/* Homepage glow: a pinned panel, so it exists only on wide screens with motion allowed; the height is reserved before the effect mounts. */
-.home-panels > section.glow-reveal { display: none; }
+/* Homepage Philosophy opening: a pinned black hill, so it exists only on wide screens with motion allowed; the height is reserved before the effect mounts. */
+.glow-reveal { display: none; }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .home-panels > section.glow-reveal { display: block; min-height: 250vh; background: var(--panel); }
-  .glow-reveal p { font-stretch: 125%; text-transform: uppercase; }
+  .glow-reveal { display: block; min-height: 160vh; mask-image: linear-gradient(#000 calc(100% - 45vh), transparent); }
+  .glow-reveal + div { margin-top: -38vh; }
 }
 
 /* Article photos: shared salon grading, and on wide screens the tall opening photo keeps its own shape on the right so it stays sharp. */

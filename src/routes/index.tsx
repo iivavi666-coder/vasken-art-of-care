@@ -247,13 +247,12 @@ function Home() {
         </div>
       </section>
 
-      <GlowReveal />
-
       {/* PHILOSOPHY */}
-      <section className="art-layer grain relative overflow-clip bg-oxblood">
+      <section className="art-layer grain relative overflow-clip bg-ink">
         <PanelTicks />
         <ArtMotion />
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" />
+        <GlowReveal />
         <div className="relative mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-40">
           <Reveal className="max-w-4xl">
             <p className="eyebrow tick-label text-primary">The Philosophy</p>
