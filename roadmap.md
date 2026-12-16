@@ -69,3 +69,4 @@
 - [x] Owner (Dec 16): retitle the Highlights page toward searches with more volume, keeping it truthful.
 - [ ] Owner (Dec 16): Google listing is managed by the contact email account; check access with that account.
 - [x] Owner (Dec 16): rising effect in black, applied inside the existing Philosophy section instead of a separate section with its own words.
+- [x] Owner (Dec 16): remove the scroll gradient effect entirely (owner dropped it); Philosophy section back to its original state.

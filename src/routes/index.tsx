@@ -8,7 +8,6 @@ import { Reveal } from "@/components/site/Reveal";
 import { ScrubWords } from "@/components/site/ScrubWords";
 import { useScrollMotion } from "@/hooks/use-scroll-motion";
 import { PanelTicks } from "@/components/site/PanelTicks";
-import { GlowReveal } from "@/components/site/GlowReveal";
 import { BookButton } from "@/components/site/BookButton";
 import { HeroFilm } from "@/components/site/HeroFilm";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
@@ -248,11 +247,10 @@ function Home() {
       </section>
 
       {/* PHILOSOPHY */}
-      <section className="art-layer grain relative overflow-clip bg-ink">
+      <section className="art-layer grain relative overflow-clip bg-oxblood">
         <PanelTicks />
         <ArtMotion />
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" />
-        <GlowReveal />
         <div className="relative mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-40">
           <Reveal className="max-w-4xl">
             <p className="eyebrow tick-label text-primary">The Philosophy</p>
