@@ -65,3 +65,6 @@
 - [x] Owner (Dec 15): Wendy's review shows five stars (owner confirmed the rating).
 
 - [x] Switch the Mason Pearson article opening to the supplied brush-and-comb photo; each photo appears once, desktop and phone checked.
+- [x] Owner (Dec 16): add the scroll gradient reveal from the uploaded prompt to the homepage in the salon's colors (wide screens only, no pinning on phones).
+- [ ] Owner (Dec 16): retitle the Highlights page toward searches with more volume, keeping it truthful.
+- [ ] Owner (Dec 16): Google listing is managed by the contact email account; check access with that account.

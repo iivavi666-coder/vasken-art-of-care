@@ -8,6 +8,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { ScrubWords } from "@/components/site/ScrubWords";
 import { useScrollMotion } from "@/hooks/use-scroll-motion";
 import { PanelTicks } from "@/components/site/PanelTicks";
+import { GlowReveal } from "@/components/site/GlowReveal";
 import { BookButton } from "@/components/site/BookButton";
 import { HeroFilm } from "@/components/site/HeroFilm";
 import { FilmPlayer } from "@/components/site/FilmPlayer";
@@ -245,6 +246,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <GlowReveal />
 
       {/* PHILOSOPHY */}
       <section className="art-layer grain relative overflow-clip bg-oxblood">

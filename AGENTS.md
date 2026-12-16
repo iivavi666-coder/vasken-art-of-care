@@ -55,7 +55,7 @@ use the editor.
 - Keep supplied editorial media separate from confirmed salon work in salon-media; place it only through MediaBackdrop behind existing sections, reusing MotionFilm for deferred, muted visibility-driven playback, pause and reduced motion so motion never competes with the opening image.
 - Services uses faint films in all three reading chapters on blackened true-red backgrounds; scope film visibility to service chapters and preserve controls, leaving other pages without editorial hair backgrounds.
 
-- Products uses the original fresh-surface white chapters with shared white-background product photos and collection-editorial motion; do not reintroduce the rejected dark cinematic layout. Keep Products chapter backgrounds pure white without hair films or abstract light layers; background-film opacity is scoped separately from main film players.
+- Products keeps white fresh-surface chapters with white-background product photos and collection-editorial motion; no dark cinematic layout (rejected), hair films or light layers there.
 
 - Apply the shared artist-portrait grading to team cards and staff profiles so portrait tones stay consistent without altering original source photographs.
 - Keep social titles and descriptions on content routes, not the root layout, so shared links describe the specific page without inherited generic copy.
@@ -74,8 +74,9 @@ use the editor.
 - PageHero takes an optional `mobileImage` (tall crop served below 768px through `<picture>`), so opening photos keep their subject on phones without a second component.
 - Photos ship as WebP no wider than 1440px; keep superseded asset pointers in place rather than deleting them, because the published site still requests the old URLs until the next publish.
 
-- Scroll motion: Lenis (SmoothScroll in the root) drives GSAP ScrollTrigger; page effects go through `useScrollMotion` with the queries in `src/lib/motion.ts`, pinning is done with CSS sticky stages gated to wide screens and no reduced motion, so phones never pin or scroll sideways.
-- AutoReveal animates un-wrapped headings, photos, list items and cards with the Web Animations API, so content never stays hidden or mismatches hydration; the homepage uses Reveal.
+- Scroll motion: Lenis (SmoothScroll) drives GSAP ScrollTrigger via `useScrollMotion` and `src/lib/motion.ts` queries; pinning is CSS sticky gated to wide screens without reduced motion, so phones never pin.
+- AutoReveal animates un-wrapped content with the Web Animations API so nothing stays hidden or mismatches hydration; the homepage uses Reveal.
 - The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
-- Services `.service-card` items stack by sticky offsets from `--i` (seven-strip cap on phones); keep the Pause motion control (`services-still`; floating on wide screens, its own sticky strip above each list on phones so it never covers a service) and no decorative initials (owner rejected them).
-- ServiceHelper (`$service`, `/highlights`) streams from `/api/service-helper`, knows only `salonFacts()` in `service-helper.ts`, stores nothing and hands questions to `/contact?message=`, so answers match published facts.
+- Services `.service-card` items stack by sticky `--i` offsets; keep the Pause motion control (`services-still`; own sticky strip on phones) and no decorative initials (owner rejected them).
+- ServiceHelper streams from `/api/service-helper`, knows only `salonFacts()`, stores nothing and hands questions to `/contact?message=`.
+- GlowReveal (homepage) wraps `ui/scroll-gradient-reveal`; it pins, so it runs on wide screens with motion allowed only.

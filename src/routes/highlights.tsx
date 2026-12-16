@@ -20,15 +20,15 @@ import {
 
 const [heroPhoto] = HIGHLIGHT_WORK;
 const DESCRIPTION =
-  "Highlights, balayage and face-frame color by master colorist Vasken Demirjian and his team at 12 City Place, White Plains, NY. Complimentary color consultation.";
+  "Blonde highlights, balayage and face frame highlights by master colorist Vasken Demirjian in White Plains, NY. Complimentary color consultation.";
 
 export const Route = createFileRoute("/highlights")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Hair Highlights & Balayage in White Plains, NY | Vasken Salon" },
+      { title: "Blonde Highlights & Balayage in White Plains, NY | Vasken Salon" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Highlights & Balayage in White Plains, NY — Vasken Salon" },
+      { property: "og:title", content: "Blonde Highlights & Balayage in White Plains, NY — Vasken Salon" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: pageUrl("/highlights") },
@@ -53,7 +53,7 @@ function HighlightsPage() {
     <>
       <PageHero
         eyebrow="Highlights & Balayage — White Plains, New York"
-        title="Hair highlights in White Plains, NY."
+        title="Blonde highlights & balayage in White Plains, NY."
         image={heroPhoto.src}
         alt={heroPhoto.alt}
         neutral
