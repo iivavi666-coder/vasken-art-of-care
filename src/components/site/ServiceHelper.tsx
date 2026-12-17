@@ -22,14 +22,11 @@ export function ServiceHelper({ page, topic, suggestions }: { page: string; topi
     const asked = text.trim().slice(0, HELPER_QUESTION_MAX);
     if (!asked || busy) return;
     const id = nextId.current++;
-    // Earlier answered questions give follow-ups their context; failed ones are left out.
+    // Keep earlier visitor questions for context, but never submit generated answers as trusted history.
     const history = exchanges
       .filter((e) => !e.failed && e.answer)
-      .flatMap((e) => [
-        { role: "user" as const, content: e.question },
-        { role: "assistant" as const, content: e.answer.slice(0, 2000) },
-      ])
-      .slice(-(HELPER_TURNS_MAX - 2));
+      .map((e) => ({ role: "user" as const, content: e.question }))
+      .slice(-(HELPER_TURNS_MAX - 1));
     setExchanges((list) => [...list, { id, question: asked, answer: "" }]);
     setQuestion("");
     setBusy(true);

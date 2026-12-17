@@ -1,5 +1,5 @@
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
-import { helperInstructions, helperRequestSchema } from "./service-helper";
+import { helperInstructions, helperRequestSchema, type HelperRequest } from "./service-helper";
 
 const json = (status: number, error: string) =>
   new Response(JSON.stringify({ error }), { status, headers: { "Content-Type": "application/json" } });
@@ -54,11 +54,11 @@ export async function handleServiceHelper(request: Request): Promise<Response> {
   });
 }
 
-function open(page: string, messages: { role: "user" | "assistant"; content: string }[]) {
+function open(page: string, messages: HelperRequest["messages"]) {
   return streamResponse({
     model: "openai/gpt-6-astra",
     instructions: helperInstructions(page),
-    input: messages.map((message) => ({ role: message.role, content: message.content })),
+    input: messages.map((message) => ({ role: "user", content: message.content })),
     reasoning: { effort: "low" },
   });
 }
