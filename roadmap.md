@@ -72,3 +72,5 @@
 - [ ] Owner (Dec 16): Google listing is managed by the contact email account; check access with that account.
 - [x] Owner (Dec 16): rising effect in black, applied inside the existing Philosophy section instead of a separate section with its own words.
 - [x] Owner (Dec 16): remove the scroll gradient effect entirely (owner dropped it); Philosophy section back to its original state.
+
+- [ ] 2026 year in review for Instagram Stories and a carousel (both formats) — waits on the owner approving the highlights before design.
