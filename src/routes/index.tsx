@@ -46,17 +46,17 @@ export const Route = createFileRoute("/")({
       { rel: "preload", as: "image", href: hero, fetchPriority: "high" },
     ],
     meta: [
-      { title: "Vasken Salon | Hair Salon in White Plains, NY — Color & Cuts" },
+      { title: "Hair Salon in White Plains, NY | Vasken Salon" },
       {
         name: "description",
         content:
-          "Hair salon at 12 City Place, White Plains, NY: balayage, highlights, color correction, cuts and blowouts. New here? Start with a complimentary color consultation.",
+          "Balayage, highlights, haircuts and blowouts at Vasken Salon, 12 City Place in White Plains, NY. Book your complimentary color consultation to plan your visit.",
       },
-      { property: "og:title", content: "Vasken Salon — Hair Salon in White Plains, New York" },
+      { property: "og:title", content: "Hair Salon in White Plains, NY | Vasken Salon" },
       {
         property: "og:description",
         content:
-          "Hair salon at 12 City Place, White Plains, NY: balayage, highlights, color correction, cuts and blowouts. New here? Start with a complimentary color consultation.",
+          "Balayage, highlights, haircuts and blowouts at Vasken Salon, 12 City Place in White Plains, NY. Book your complimentary color consultation to plan your visit.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: pageUrl("/") },
