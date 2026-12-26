@@ -73,4 +73,4 @@
 - [x] Owner (Dec 16): rising effect in black, applied inside the existing Philosophy section instead of a separate section with its own words.
 - [x] Owner (Dec 16): remove the scroll gradient effect entirely (owner dropped it); Philosophy section back to its original state.
 
-- [ ] 2026 year in review for Instagram Stories and a carousel (both formats) — waits on the owner approving the highlights before design.
+- [ ] 2026 year in review for Instagram Stories and a carousel (both formats) — owner approved five highlights (Jan 1–Dec 25, 2026, Google Search): 1,443 clicks; name was the top search ("vasken salon" 344, "vasken demirjian" 249, "vasken" 111); July peak 242 clicks; 35 countries (US 1,047, Türkiye 169, Germany 72); new website and The Vasken Journal in December, 12 articles. Waits on the owner's Meevo number and its dates before design.
