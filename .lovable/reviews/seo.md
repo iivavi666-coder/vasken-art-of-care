@@ -1,8 +1,8 @@
-В сохранённом отчёте не проходит 1 из 15 проверок. Проверки устарели относительно текущей версии проекта; перед исправлением нужно проверить, осталось ли замечание актуальным.
+Оставшихся замечаний со статусом failing: 0. Статья проверена в браузере и на опубликованном сайте: прежняя правка уже устранила замечание. Статус fixed ожидает подтверждения повторным сканированием; остальные результаты ниже взяты из сохранённого отчёта, а не новой проверки всех страниц.
 
 | Finding | Level | State |
 |---|---|---|
-| Improve the blonde highlights article | low | failing |
+| Improve the blonde highlights article | low | fixed |
 | Public pages explain the salon | mid | passing |
 | Search metadata is clear and page-specific | low | passing |
 | Shared previews describe each page | low | passing |
