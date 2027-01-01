@@ -37,13 +37,17 @@ import {
 } from "@/lib/salon";
 
 const { hero, island, reception, pendant, station, shampoo } = SALON_INTERIOR;
+const OPENING_PHOTO = {
+  src: hero,
+  alt: "Vasken Salon's long styling floor beneath red linen pendants and a cloud of white lampshades",
+};
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     links: [
       { rel: "canonical", href: pageUrl("/") },
-      { rel: "preload", as: "image", href: hero, fetchPriority: "high" },
+      { rel: "preload", as: "image", href: OPENING_PHOTO.src, fetchPriority: "high" },
     ],
     meta: [
       { title: "Hair Salon in White Plains, NY | Vasken Salon" },
@@ -138,17 +142,7 @@ function Home() {
       <section ref={heroRef} className="hero-stage">
         <div className="hero-sticky grain">
         <div className="hero-frame">
-        <HeroFilm
-          frames={[
-            {
-              src: hero,
-              alt: "Vasken Salon's long styling floor beneath red linen pendants and a cloud of white lampshades",
-            },
-            { src: island, alt: "" },
-            { src: reception, alt: "" },
-            { src: shampoo, alt: "" },
-          ]}
-        />
+        <HeroFilm image={OPENING_PHOTO} />
         <div className="veil absolute inset-0" />
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
         </div>

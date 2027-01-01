@@ -128,6 +128,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      // Discover the shared opening/header typeface before stylesheet parsing.
+      { rel: "preload", as: "font", href: "/fonts/archivo-latin.woff2", type: "font/woff2", crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,

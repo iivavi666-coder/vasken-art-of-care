@@ -1,5 +1,8 @@
 # Current tasks
 
+- [x] Improve homepage loading without changing content, photos or design: preload the shared Archivo font, explicitly prioritize/decode the opening image, and share its rendered/preloaded source. Desktop and phone browser checks passed; visitor baseline LCP 2,648 ms / 133 homepage readings. New field results require publication and subsequent visits; nothing published.
+- [x] Recheck About/founder redirects and the blonde highlights article: GET/HEAD 301 destinations and browser content passed; 138 tests and typecheck passed. Nothing published.
+
 - [x] Prepare six individually tagged Journal links for Instagram and Facebook; all live article destinations verified. Source and post tags are ready; future attribution still needs real visitor activity.
 - [x] Check complete Balayage search queries for Dec 2–29 and improve the existing page with Westchester location, full/half/partial explanation and consultation preparation; desktop, phone, metadata and six service-page tests passed. Needs publishing; ranking impact not yet measured.
 
