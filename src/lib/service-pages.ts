@@ -1,4 +1,4 @@
-import { ARTISTS, COLOR_SERVICES, HAIR_SERVICES, TREATMENT_SERVICES, type Service } from "./salon";
+import { ARTISTS, COLOR_SERVICES, HAIR_SERVICES, PHONE_DISPLAY, TREATMENT_SERVICES, type Service } from "./salon";
 
 /**
  * One search page per kind of service, each at its own top-level address.
@@ -14,7 +14,11 @@ export type ServicePage = {
   serviceType: string;
   heading: string;
   paragraphs: string[];
-  faq?: { question: string; answer: string }[];
+  /** Common questions, answered only from facts the salon already publishes. */
+  faq: { question: string; answer: string }[];
+  faqTitle: string;
+  /** A neighboring service page a visitor may have meant instead. */
+  related: { service: string; label: string };
   menuTitle: string;
   services: string[];
   /** Matches the published specialty of the artists who offer it. */
@@ -44,6 +48,22 @@ export const SERVICE_PAGES: ServicePage[] = [
     services: ["Full Balayage", "Half Balayage", "Face Frame Highlights", "Lowlights"],
     artists: /balayage/i,
     color: true,
+    faqTitle: "Balayage, answered.",
+    related: { service: "hair-color", label: "Prefer all-over color?" },
+    faq: [
+      {
+        question: "Where can I get balayage in White Plains or Westchester?",
+        answer: "Vasken Salon offers Full Balayage and Half Balayage at 12 City Place in City Center, White Plains, NY, in Westchester County. Colorist Alinda's specialties include balayage, and master colorist Vasken Demirjian leads the color team.",
+      },
+      {
+        question: "Should I choose full or half balayage?",
+        answer: "Full Balayage is hand-painted light for seamless dimension throughout. Half Balayage places lightness in strategic sections for a softer, lived-in glow. Your colorist recommends one during your complimentary consultation, after looking at your hair history and condition.",
+      },
+      {
+        question: "How much does balayage cost at Vasken Salon?",
+        answer: `For current balayage pricing, please call our front desk at ${PHONE_DISPLAY}. The color consultation itself is complimentary.`,
+      },
+    ],
   },
   {
     slug: "hair-color",
@@ -62,6 +82,22 @@ export const SERVICE_PAGES: ServicePage[] = [
     services: ["Single Process", "Inoa", "Hairline Color", "Mini Color", "Men's Color"],
     artists: /color/i,
     color: true,
+    faqTitle: "Hair color, answered.",
+    related: { service: "color-correction", label: "Correcting a past color?" },
+    faq: [
+      {
+        question: "Where can I get my hair colored in White Plains?",
+        answer: "Vasken Salon is at 12 City Place in City Center, White Plains, NY. Color is where the salon began: master colorist Vasken Demirjian, the first American awarded L'Oréal's Color Specialist Degree, leads a team that includes colorists Alinda, Arta, Mauro and Unal.",
+      },
+      {
+        question: "Does Vasken Salon offer ammonia-free hair color?",
+        answer: "Yes. The salon offers Inoa, an ammonia-free color from L'Oréal Professionnel that leaves hair deeply hydrated. Your colorist can tell you whether it suits the shade you want during your complimentary consultation.",
+      },
+      {
+        question: "Which service covers gray or regrowth?",
+        answer: "Single Process gives consistent all-over color, Hairline Color is a precise regrowth touch-up along the edges, and Men's Color blends grays or enhances the natural tone. Your colorist helps you choose at the consultation.",
+      },
+    ],
   },
   {
     slug: "color-correction",
@@ -80,6 +116,22 @@ export const SERVICE_PAGES: ServicePage[] = [
     services: ["Color Correction", "Color Balance", "Effisol Color Remover"],
     artists: /color/i,
     color: true,
+    faqTitle: "Color correction, answered.",
+    related: { service: "hair-treatments", label: "Caring for colored hair?" },
+    faq: [
+      {
+        question: "Who can fix a hair color that went wrong in White Plains?",
+        answer: "Vasken Salon at 12 City Place offers Color Correction for unwanted tones and past color that did not turn out as planned. The color team is led by master colorist Vasken Demirjian, the first American awarded L'Oréal's Color Specialist Degree.",
+      },
+      {
+        question: "What is the difference between color correction and color balance?",
+        answer: "Color Correction brings unwanted tones and past mishaps back to the shade you intended. Color Balance harmonizes tones from root to tip for an even finish. Effisol Color Remover is a gentle clean slate before your next color.",
+      },
+      {
+        question: "What should I tell my colorist before a correction?",
+        answer: "Share what you remember about your past color, and bring a photo of the shade you want. Your colorist reviews your color history and the condition of your hair at a complimentary consultation, then plans the correction.",
+      },
+    ],
   },
   {
     slug: "haircuts",
@@ -97,6 +149,22 @@ export const SERVICE_PAGES: ServicePage[] = [
     menuTitle: "Precision cuts.",
     services: ["Women's Precision Cut", "Men's Cut", "Children's Cut", "Bang Trim"],
     artists: /cuts/i,
+    faqTitle: "Haircuts, answered.",
+    related: { service: "blowouts", label: "Looking for a blowout or occasion styling?" },
+    faq: [
+      {
+        question: "Where can I get a precision haircut in White Plains?",
+        answer: "Vasken Salon offers precision cuts at 12 City Place in City Center, White Plains, NY. Aysen, Lisa, Mauro and Unal all list cuts among their specialties.",
+      },
+      {
+        question: "Does Vasken Salon cut men's and children's hair?",
+        answer: "Yes. The menu includes a Women's Precision Cut, Men's Cut and Children's Cut.",
+      },
+      {
+        question: "Can I book only a bang trim?",
+        answer: "Yes. Bang Trim is its own service, for when you want to reframe the face without a full cut.",
+      },
+    ],
   },
   {
     slug: "blowouts",
@@ -114,6 +182,22 @@ export const SERVICE_PAGES: ServicePage[] = [
     menuTitle: "Blowouts & occasion styling.",
     services: ["Blowout", "Updo", "Bridal Hair", "Special Occasion"],
     artists: /blowouts|styling/i,
+    faqTitle: "Blowouts, answered.",
+    related: { service: "keratin-treatment", label: "Looking for a smoothing treatment?" },
+    faq: [
+      {
+        question: "Where can I get a blowout in White Plains?",
+        answer: "Vasken Salon offers blowouts at 12 City Place in City Center, White Plains, NY, with valet parking and the City Center garage close by. Aysen, Lisa, Mauro and Unal all list blowouts among their specialties.",
+      },
+      {
+        question: "Does Vasken Salon do bridal and special occasion hair?",
+        answer: "Yes. The menu includes Bridal Hair, Special Occasion styling and Updos. Call the front desk to talk through your date and the look you have in mind.",
+      },
+      {
+        question: "Is a blowout the same as a Brazilian Blowout?",
+        answer: "No. A Blowout is a styling service for a smooth finish full of movement. A Brazilian Blowout is a smoothing treatment that dissolves frizz. The salon offers both.",
+      },
+    ],
   },
   {
     slug: "keratin-treatment",
@@ -151,6 +235,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         answer: "The salon lists them separately: a Blowout is a styling service for smoothness and movement, while keratin and Brazilian Blowout are smoothing treatments for manageable hair. Choose the treatment menu for smoothing care, or the Blowouts page for styling and occasion hair.",
       },
     ],
+    faqTitle: "Keratin & smoothing, answered.",
+    related: { service: "blowouts", label: "Looking for a blowout or occasion styling?" },
   },
   {
     slug: "hair-treatments",
@@ -175,6 +261,22 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Deep Conditioning",
       "Scalp Treatment",
     ],
+    faqTitle: "Treatments, answered.",
+    related: { service: "keratin-treatment", label: "Looking for a smoothing treatment?" },
+    faq: [
+      {
+        question: "Which Kérastase treatments does Vasken Salon offer?",
+        answer: "The menu includes Kérastase Rituals, the Chronologiste, Fusio-Dose and Kérastase Delux treatments and the Kérastase Masque at 12 City Place, White Plains, NY. Your stylist recommends the one that suits the condition of your hair.",
+      },
+      {
+        question: "Is there a treatment for the scalp?",
+        answer: "Yes. Scalp Treatment is targeted care for the scalp, and the Chronologiste Treatment is revitalizing care for both hair and scalp. For a medical scalp concern, please speak with a doctor.",
+      },
+      {
+        question: "Can I add a treatment to my color or cut?",
+        answer: "Yes. Treatments can be booked on their own or alongside your color or cut.",
+      },
+    ],
   },
   {
     slug: "hair-extensions",
@@ -191,6 +293,22 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     menuTitle: "Extensions.",
     services: ["Extensions", "Extension Removal"],
+    faqTitle: "Extensions, answered.",
+    related: { service: "blowouts", label: "Planning hair for an occasion?" },
+    faq: [
+      {
+        question: "Where can I get hair extensions in White Plains?",
+        answer: "Vasken Salon offers customized extensions for length and volume at 12 City Place in City Center, White Plains, NY.",
+      },
+      {
+        question: "Does Vasken Salon remove extensions?",
+        answer: "Yes. Extension Removal is its own service, done with care to protect the health of your natural hair.",
+      },
+      {
+        question: "What should I do before booking extensions?",
+        answer: `Call the front desk at ${PHONE_DISPLAY} to talk through the length and volume you have in mind before you book.`,
+      },
+    ],
   },
 ];
 

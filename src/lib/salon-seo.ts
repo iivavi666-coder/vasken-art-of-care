@@ -1,4 +1,4 @@
-import { HOURS, PHONE_HREF, SALON_ADDRESS, SITE_URL, SOCIAL } from "./salon";
+import { FORMER_NAME, HOURS, MAPS_URL, PHONE_HREF, SALON_ADDRESS, SITE_URL, SOCIAL } from "./salon";
 
 /** Use the same business facts as the visible visit sections; do not infer ratings or prices. */
 export function salonStructuredData() {
@@ -7,7 +7,10 @@ export function salonStructuredData() {
     "@type": "HairSalon",
     "@id": `${SITE_URL}/#salon`,
     name: "Vasken Salon",
+    alternateName: FORMER_NAME,
     url: `${SITE_URL}/`,
+    hasMap: MAPS_URL,
+    founder: { "@type": "Person", name: "Vasken Demirjian", jobTitle: "Master colorist", url: pageUrl("/vasken") },
     telephone: PHONE_HREF.replace(/^tel:/, ""),
     address: { "@type": "PostalAddress", ...SALON_ADDRESS },
     // Where the salon is and the county its clients come from; tells search engines this is a New York business.

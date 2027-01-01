@@ -9,6 +9,8 @@ describe("Salon search details", () => {
       "@context": "https://schema.org",
       "@type": "HairSalon",
       name: "Vasken Salon",
+      alternateName: "Vasken Demirjian Salon",
+      founder: { name: "Vasken Demirjian", url: "https://www.vaskensalon.com/vasken" },
       url: "https://www.vaskensalon.com/",
       telephone: "+19142850800",
       address: {

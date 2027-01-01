@@ -1,8 +1,10 @@
 import { pageUrl } from "@/lib/salon-seo";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Answers } from "@/components/site/Answers";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { VisitAndReviews } from "@/components/site/VisitAndReviews";
+import { VISIT_FAQ } from "@/lib/salon";
 import { SALON_INTERIOR } from "@/lib/salon-media";
 
 const { hero, island, reception, pendant, station, shampoo } = SALON_INTERIOR;
@@ -138,6 +140,11 @@ function SalonPage() {
         </div>
       </section>
 
+      <Answers id="salon-questions" title="Choosing your salon, answered." items={VISIT_FAQ}>
+        <Link to="/artists" className="link-luxe mt-8 inline-block text-primary">
+          Meet the artists
+        </Link>
+      </Answers>
       <VisitAndReviews />
       <section className="bg-background px-6 py-16 md:px-10"><div className="mx-auto max-w-[1600px]"><p className="eyebrow tick-label text-primary">The vision behind the space</p><p className="mt-5 font-serif text-xl">Design by Katerina Soukhopalova · Architecture by Maren Sostmann</p></div></section>
     </>

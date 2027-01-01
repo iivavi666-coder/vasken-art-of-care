@@ -1,5 +1,7 @@
 export const BOOKING_URL =
   "https://na0.meevo.com/CustomerPortal/onlinebooking/booking/guestinfo?tenantId=103139&locationId=106065";
+/** Still used by older listings and articles; stated so search engines and assistants join the two names. */
+export const FORMER_NAME = "Vasken Demirjian Salon";
 export const ESTABLISHED_YEAR = 2008;
 export const PHONE_DISPLAY = "(914) 285-0800";
 export const PHONE_HREF = "tel:+19142850800";
@@ -23,7 +25,7 @@ export const SOCIAL = {
   instagram: "https://www.instagram.com/vaskensalon/",
   facebook: "https://www.facebook.com/VaskenSalon",
   youtube: "https://www.youtube.com/@VaskenTheExplorer",
-  yelp: "https://www.yelp.com/biz/vasken-demirjian-salon-white-plains",
+  yelp: "https://www.yelp.com/biz/vasken-salon-white-plains",
 };
 
 /** Display order for the social links shown in the footer and on the contact page. */
@@ -435,5 +437,35 @@ export const HIGHLIGHT_FAQ = [
     question: "Who does highlights at Vasken Salon?",
     answer:
       "Vasken Demirjian, a master colorist and the first American awarded L'Oréal's Color Specialist Degree, leads a team of colorists who place highlights and balayage every day. The salon works with L'Oréal Professionnel, Kérastase, Oribe and K18.",
+  },
+];
+
+/** Answers for the salon page, built from the shared facts above so hours, parking and artists never drift. */
+export const VISIT_FAQ = [
+  {
+    question: "Where is Vasken Salon?",
+    answer: `Vasken Salon is a hair salon at ${ADDRESS_LINE_1}, ${ADDRESS_LINE_2}, in City Center, in Westchester County. It was formerly known as ${FORMER_NAME}.`,
+  },
+  {
+    question: "What is Vasken Salon known for?",
+    answer:
+      "Hair color. Founder Vasken Demirjian is a master colorist and the first American awarded L'Oréal's Color Specialist Degree. The team also offers precision cuts, blowouts, bridal hair, keratin, Kérastase treatments and extensions.",
+  },
+  {
+    question: "Which artist should I book?",
+    answer: `Start with the service you want. ${ARTISTS.map((artist) => `${artist.name}: ${artist.specialty.charAt(0).toLowerCase()}${artist.specialty.slice(1)}`).join("; ")}. If you are unsure, the front desk can help at ${PHONE_DISPLAY}.`,
+  },
+  {
+    question: "Is the color consultation free?",
+    answer:
+      "Yes. Every color service begins with a complimentary consultation about your hair history, its current condition and the result you want.",
+  },
+  {
+    question: "When is Vasken Salon open?",
+    answer: `${HOURS_DISPLAY.map((row) => `${row.days}: ${row.hours}`).join("; ")}.`,
+  },
+  {
+    question: "Where can I park?",
+    answer: `${PARKING.join("; ")}.`,
   },
 ];

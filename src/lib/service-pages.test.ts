@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COLOR_SERVICES, HAIR_SERVICES, HIGHLIGHT_SERVICES, TREATMENT_SERVICES } from "./salon";
+import { ARTISTS, COLOR_SERVICES, HAIR_SERVICES, HIGHLIGHT_SERVICES, TREATMENT_SERVICES } from "./salon";
 import { SEARCH_TAGS, SERVICE_PAGES, artistsFor, findServicePage, servicesFor } from "./service-pages";
 
 describe("Service search pages", () => {
@@ -45,6 +45,19 @@ describe("Service search pages", () => {
     expect(new Set(tags.map((tag) => tag.toLowerCase())).size).toBe(tags.length);
     for (const item of SEARCH_TAGS) {
       if ("service" in item) expect(findServicePage(item.service)?.slug).toBe(item.service);
+    }
+  });
+
+  it("answers questions on every page without quoting a price, naming only artists who list that work", () => {
+    for (const page of SERVICE_PAGES) {
+      const copy = page.faq.map((item) => item.answer).join(" ");
+      expect(page.faq.length).toBeGreaterThanOrEqual(3);
+      expect(copy).not.toMatch(/\$\d/);
+      expect(findServicePage(page.related.service)).toBeDefined();
+      expect(page.related.service).not.toBe(page.slug);
+      const offered = artistsFor(page).map((a) => a.name);
+      const named = ARTISTS.map((a) => a.name).filter((name) => new RegExp(`\\b${name}\\b`).test(copy));
+      expect(named.filter((name) => !offered.includes(name))).toEqual([]);
     }
   });
 });

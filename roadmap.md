@@ -83,3 +83,6 @@
 
 - [ ] Owner (Jan 1, 2027): automatic weekly site upkeep by an AI agent. Waits on the owner creating the automation in Chats; task text given in the project chat.
 - [ ] Owner (Jan 1, 2027): separate growth agent with a target of 10,000 page views a month (December 2026: 1,599). Waits on the owner creating the automation in Chats; task text given in the project chat, weekly routine saved in the marketing plan in Files.
+
+- [x] Owner (Jan 1, 2027): visibility in ChatGPT and other assistants: common questions answered on the eight service pages and the salon page, business details completed, listings compared, client and press texts and a Google review card saved in Files. Needs publishing.
+- [ ] Waits on the owner: Best of Westchester nominations (close January 12, 2027), Yelp hours (Tuesday and Friday differ from the site), White Plains BID listing, magazine letter.
