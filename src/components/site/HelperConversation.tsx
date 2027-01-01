@@ -173,8 +173,10 @@ export function HelperConversation({ endpoint, about, suggestions, enquiry, curr
           className="mt-3 rounded-none border-ink/30 placeholder:text-ink/60"
         />
         <div className="mt-5 flex flex-wrap items-center gap-5">
+          {/* Separate keys: a reused button would turn into Ask mid-press and send the question again. */}
           {busy ? (
             <button
+              key="stop"
               type="button"
               onClick={() => stop.current?.abort()}
               className="eyebrow min-h-11 rounded-full border border-primary px-7 py-3 text-primary"
@@ -183,6 +185,7 @@ export function HelperConversation({ endpoint, about, suggestions, enquiry, curr
             </button>
           ) : (
             <button
+              key="ask"
               type="submit"
               disabled={!question.trim()}
               className="eyebrow min-h-11 rounded-full bg-primary px-7 py-3 text-primary-foreground disabled:opacity-50"
