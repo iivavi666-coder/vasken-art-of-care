@@ -66,9 +66,13 @@ async function answer(instructions: string, messages: HelperMessages): Promise<R
   const text = new ReadableStream<Uint8Array>({
     async start(controller) {
       try {
+        let completed = false;
         for await (const event of stream) {
+          if (event.type === "response.completed") completed = true;
           if (event.type === "response.output_text.delta") controller.enqueue(encoder.encode(event.delta));
         }
+        // A broken-off answer must reach the visitor as a failure, never as a finished answer.
+        if (!completed) throw new Error("The answer stopped before it was complete.");
         controller.close();
       } catch (error) {
         describe(error);

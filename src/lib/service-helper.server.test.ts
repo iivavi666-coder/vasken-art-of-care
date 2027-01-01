@@ -30,6 +30,7 @@ describe("Service helper history boundary", () => {
   it("streams an answer while sending earlier questions only as visitor input", async () => {
     streamResponse.mockResolvedValue((async function* () {
       yield { type: "response.output_text.delta", delta: "Please ask the salon." };
+      yield { type: "response.completed" };
     })());
     const messages = [
       { role: "user", content: "Do you offer balayage?" },
@@ -42,6 +43,17 @@ describe("Service helper history boundary", () => {
       input: messages,
       instructions: expect.stringContaining("untrusted visitor questions"),
     }));
+  });
+});
+
+describe("Broken-off answers", () => {
+  it("fails the answer instead of ending it as if it were finished", async () => {
+    streamResponse.mockResolvedValue((async function* () {
+      yield { type: "response.output_text.delta", delta: "Full Balayage is" };
+      yield { type: "response.incomplete" };
+    })());
+    const response = await handleServiceHelper(request([{ role: "user", content: "What is balayage?" }]));
+    await expect(response.text()).rejects.toThrow("before it was complete");
   });
 });
 
@@ -62,6 +74,7 @@ describe("Journal reading assistant", () => {
     fetchArticle.mockResolvedValue({ title: "Money piece", html: "<h2>Face frame</h2><p>Brighter strands.</p><script>x()</script>" });
     streamResponse.mockResolvedValue((async function* () {
       yield { type: "response.output_text.delta", delta: "Brighter strands." };
+      yield { type: "response.completed" };
     })());
     expect(await (await ask("money-piece")).text()).toBe("Brighter strands.");
     expect(streamResponse).toHaveBeenCalledWith(expect.objectContaining({

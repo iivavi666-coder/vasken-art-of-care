@@ -51,7 +51,7 @@ use the editor.
 - The public site origin lives in `SITE_URL` in `src/lib/salon.ts` (sitemap and robots.txt must match it); addresses from the previous site stay as 301 redirect-only route files with `staticData.sitemap: false`, so old links and listings keep working.
 - The Products page's numbered brand index and chapters live in `Collections.tsx` (non-compact mode) and derive the active brand from scroll position, not IntersectionObserver, because tall screens show two chapters at once.
 - Product chapters share `.collection-editorial` motion with lettering from `data-brand`, scroll-derived `--chapter-shift`, and reduced-motion support; styled product images use real supplied packaging references so all brands have one consistent presentation.
-- Scope Products typography and chapter spacing to collection classes; use shared lettering size, timing and stroke strength while preserving Oribe's right-origin motion, so brand treatments remain consistent without changing the homepage collection.
+- Scope Products typography and chapter spacing to collection classes; share lettering size and timing but keep Oribe's right-origin motion, so brands stay consistent and the homepage unchanged.
 - Keep supplied editorial media separate from confirmed salon work in salon-media; place it only through MediaBackdrop behind existing sections, reusing MotionFilm for deferred, muted visibility-driven playback, pause and reduced motion so motion never competes with the opening image.
 - Services uses faint films in all three reading chapters on blackened true-red backgrounds; scope film visibility to service chapters and preserve controls, leaving other pages without editorial hair backgrounds.
 
@@ -63,14 +63,14 @@ use the editor.
 - Generate homepage HairSalon JSON-LD in salon-seo from shared salon address, phone and hours; keep it on the homepage to avoid duplicating business entities across routes.
 - Render social account lists through SocialLinks in the footer and Contact page, reading URLs from salon.ts so both presentations stay aligned.
 - Use PageHero's neutral overlay option for the consultation portrait so shared red-tinted overlays do not recolor its charcoal hair and background.
-- Journal articles are data: RankYak writes them to the `articles` table through the secret-checked server route `/api/public/rankyak-webhook` (logic in `rankyak.server.ts`, testable without a database); pages read published rows via `articles.functions.ts`, so content never lives in code files and drafts stay hidden.
+- Journal articles are data: RankYak writes them to the `articles` table through the secret-checked server route `/api/public/rankyak-webhook` (logic in `rankyak.server.ts`, testable without a database); pages read published rows via `articles.functions.ts`, so drafts stay hidden.
 - The article page template, not article HTML, carries both consultation links, so RankYak updates cannot remove them.
 - The RankYak webhook emails the project owner (owner notification, text from `articleNotice`) after saving; an email failure never fails the delivery.
 - Service search pages: `/highlights` plus `$service.tsx`, driven by `service-pages.ts` and `salon.ts`; ServiceTags links them, plus `SEARCH_TAGS`, which only point at the page for that kind of service.
 - The article page cuts the stored HTML at top-level h2 headings (`article-sections.ts`) and `ArticleReader` shows each part as a panel with a scroll-derived chapter index, so RankYak articles get the same layout without special markup.
 - Sanitize whole article HTML in `article-html.ts` before splitting panels; a shared allowlist protects old and new articles in server and client rendering.
 - Section labels on main pages take the `tick-label` utility (corner tick shared with Journal panels) and BookButton is pill-shaped; add new section labels and buttons the same way so pages stay consistent.
-- Homepage sections become rounded panels through the `.home-panels` wrapper in global CSS, with `PanelTicks` as the only added markup, so the look can change without touching section content.
+- Homepage sections become rounded panels through the `.home-panels` wrapper in global CSS and `PanelTicks`, so the look changes without touching content.
 - PageHero takes an optional `mobileImage` (tall crop served below 768px through `<picture>`), so opening photos keep their subject on phones without a second component.
 - Photos ship as WebP no wider than 1440px; keep superseded asset pointers in place rather than deleting them, because the published site still requests the old URLs until the next publish.
 
@@ -78,6 +78,6 @@ use the editor.
 - AutoReveal animates un-wrapped content with the Web Animations API so nothing stays hidden or mismatches hydration; the homepage uses Reveal.
 - The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
 - Services `.service-card` items stack by sticky `--i` offsets; keep the Pause motion control (`services-still`; own sticky strip on phones) and no decorative initials (owner rejected them).
-- AI features (`/api/service-helper`, `/api/journal-helper`, `/api/service-finder`) share the rules in `service-helper.ts`, know only `salonFacts()` plus the published article read on the server, store nothing and hand questions to `/contact?message=`; service names, prices and links in replies come from the menu, never the model.
+- AI helpers share the rules in `service-helper.ts`, know only `salonFacts()` and the published article, store nothing and hand questions to `/contact?message=`; service links and prices come from the menu, so replies cannot invent them.
 - Every public page sets a self canonical via `pageUrl()`, so slash or old-site variants never become the main address.
 - Old single-service URLs redirect via `oldServiceTarget()` to the matching service page, so old listings land on the relevant page.
