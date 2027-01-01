@@ -33,7 +33,7 @@ export const Route = createFileRoute("/consultation")({
     <>
       <PageHero
         eyebrow="New client consultation — Hair"
-        title="Your first hair consultation."
+        title="Your first hair consultation in White Plains."
         image={firstVisitHair.url}
         alt="Black and white close-up of windswept hair across a face, one eye framed"
         mobileImage={firstVisitHairTall.url}
