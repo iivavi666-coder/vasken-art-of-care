@@ -21,12 +21,16 @@ export const Route = createFileRoute("/blog")({
   head: ({ loaderData }) => {
     const page = loaderData?.page ?? 1;
     const url = pageUrl(page > 1 ? `/blog?page=${page}` : "/blog");
+    const title = page > 1 ? `Hair Care Journal — Page ${page} | Vasken Salon` : TITLE;
+    const description = page > 1
+      ? `Page ${page} of the Vasken Salon Journal: explore more hair color, cut and care advice from our White Plains, New York salon.`
+      : DESCRIPTION;
     return {
       meta: [
-        { title: page > 1 ? `Hair Care Journal — Page ${page} | Vasken Salon` : TITLE },
-        { name: "description", content: DESCRIPTION },
-        { property: "og:title", content: "The Vasken Salon Journal" },
-        { property: "og:description", content: DESCRIPTION },
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
