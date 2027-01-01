@@ -1,11 +1,11 @@
-Не проходит 1 из 15 проверок.
+В сохранённом отчёте не проходит 1 из 15 проверок. Проверки устарели относительно текущей версии проекта; перед исправлением нужно проверить, осталось ли замечание актуальным.
 
 | Finding | Level | State |
 |---|---|---|
-| Strengthen the homepage search snippet | low | failing |
-| Public pages explain the salon and its services | low | passing |
-| Search listings describe the salon clearly | low | passing |
-| Shared-link previews describe the pages | low | passing |
+| Improve the blonde highlights article | low | failing |
+| Public pages explain the salon | mid | passing |
+| Search metadata is clear and page-specific | low | passing |
+| Shared previews describe each page | low | passing |
 | Structured data matches the salon and content | low | passing |
 | Google Search Console is set up | low | passing |
 | Home page is reachable | low | passing |
