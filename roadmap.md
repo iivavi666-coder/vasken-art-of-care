@@ -79,3 +79,4 @@
 - [x] 2026 year in review for Instagram Stories and a carousel: seven frames in each format, saved in Files; owner had no Meevo number, so it uses the five approved Google Search highlights. Not posted anywhere.
 
 - [ ] Owner (Jan 1, 2027): automatic weekly site upkeep by an AI agent. Waits on the owner creating the automation in Chats; task text given in the project chat.
+- [ ] Owner (Jan 1, 2027): separate growth agent with a target of 10,000 page views a month (December 2026: 1,599). Waits on the owner creating the automation in Chats; task text given in the project chat, weekly routine saved in the marketing plan in Files.
