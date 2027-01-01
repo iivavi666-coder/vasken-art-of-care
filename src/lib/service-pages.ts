@@ -30,12 +30,15 @@ export const SERVICE_PAGES: ServicePage[] = [
     h1: "Balayage in White Plains, NY.",
     title: "Balayage in White Plains, NY | Vasken Salon",
     description:
-      "Hand-painted full and half balayage by master colorist Vasken Demirjian and his team at 12 City Place, White Plains. Complimentary color consultation.",
+      "Full and half balayage in White Plains, Westchester, NY. Compare hand-painted color options with Vasken's team during a complimentary color consultation.",
     serviceType: "Balayage",
     heading: "Painted by hand, made to grow out.",
     paragraphs: [
       "Balayage is color painted freehand, so the light lands softly and the line between your natural shade and the brightness disappears. The result is seamless dimension with an effortless, lived-in glow.",
       "Your colorist decides where each stroke goes during a complimentary consultation, looking at your natural base, your skin tone and how you wear your hair. Because only healthy hair is beautiful, the condition of your hair leads every decision.",
+      "Looking for balayage in Westchester? Vasken Salon is at 12 City Place in White Plains, New York. Master colorist Vasken Demirjian and the team plan your color around your hair history, its current condition and the brightness you want—not a one-size-fits-all shade.",
+      "Full Balayage adds hand-painted light for seamless dimension and luminous depth. Half Balayage places lightness in strategic sections for a softer, lived-in glow. If you are searching for partial balayage, ask about the salon's Half Balayage service and which areas you want to brighten.",
+      "Bring reference photos for blonde, honey, ash or brunette balayage to your consultation. Your colorist can discuss the tone, placement and upkeep that suit your starting color and hair condition. For a smaller change around the face, the menu also includes Face Frame Highlights; Lowlights add deeper tones for dimension.",
     ],
     menuTitle: "Balayage & soft dimension.",
     services: ["Full Balayage", "Half Balayage", "Face Frame Highlights", "Lowlights"],

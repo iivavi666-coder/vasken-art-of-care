@@ -1,5 +1,8 @@
 # Current tasks
 
+- [x] Prepare six individually tagged Journal links for Instagram and Facebook; all live article destinations verified. Source and post tags are ready; future attribution still needs real visitor activity.
+- [x] Check complete Balayage search queries for Dec 2–29 and improve the existing page with Westchester location, full/half/partial explanation and consultation preparation; desktop, phone, metadata and six service-page tests passed. Needs publishing; ranking impact not yet measured.
+
 - [x] Target positions 11–20: checked final US Search Console data for Nov 17–Dec 14, added salon-confirmed keratin answers and service links, and mapped 11 more old service URLs to matching pages. Desktop/phone checks and all 132 tests pass; ranking changes require publishing and subsequent Google data, not a guarantee.
 
 - [x] Review New York search evidence and submit the updated 33-page sitemap to the verified Google Search Console property.
