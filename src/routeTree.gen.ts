@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServiceRouteImport } from './routes/$service'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArtistsRouteImport } from './routes/artists'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
@@ -46,6 +47,11 @@ const IndexRoute = IndexRouteImport.update({
 const ServiceRoute = ServiceRouteImport.update({
   id: '/$service',
   path: '/$service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArtistsRoute = ArtistsRouteImport.update({
@@ -183,6 +189,7 @@ const ServicesCategorySplatRoute = ServicesCategorySplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$service': typeof ServiceRoute
+  '/about': typeof AboutRoute
   '/artists': typeof ArtistsRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$service': typeof ServiceRoute
+  '/about': typeof AboutRoute
   '/artists': typeof ArtistsRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
@@ -244,6 +252,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$service': typeof ServiceRoute
+  '/about': typeof AboutRoute
   '/artists': typeof ArtistsRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
@@ -276,6 +285,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$service'
+    | '/about'
     | '/artists'
     | '/auth'
     | '/blog'
@@ -306,6 +316,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$service'
+    | '/about'
     | '/artists'
     | '/auth'
     | '/blog'
@@ -336,6 +347,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$service'
+    | '/about'
     | '/artists'
     | '/auth'
     | '/blog'
@@ -367,6 +379,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ServiceRoute: typeof ServiceRoute
+  AboutRoute: typeof AboutRoute
   ArtistsRoute: typeof ArtistsRoute
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRoute
@@ -408,6 +421,13 @@ declare module '@tanstack/react-router' {
       path: '/$service'
       fullPath: '/$service'
       preLoaderRoute: typeof ServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/artists': {
@@ -609,6 +629,7 @@ const ServicesCategoryRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ServiceRoute: ServiceRoute,
+  AboutRoute: AboutRoute,
   ArtistsRoute: ArtistsRoute,
   AuthRoute: AuthRoute,
   BlogRoute: BlogRoute,
