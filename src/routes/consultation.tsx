@@ -4,6 +4,7 @@ import firstVisitHairTall from "@/assets/first-visit-windswept-eye-tall.webp.ass
 import firstVisitHair from "@/assets/first-visit-windswept-eye.webp.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { SalonWork } from "@/components/site/SalonWork";
+import { ServiceFinder } from "@/components/site/ServiceFinder";
 import { BookButton } from "@/components/site/BookButton";
 import { Button } from "@/components/ui/button";
 import { CONSULTATION } from "@/lib/salon";
@@ -60,6 +61,7 @@ export const Route = createFileRoute("/consultation")({
           </div>
         </div>
       </section>
+      <ServiceFinder />
       <SalonWork />
     </>
   ),

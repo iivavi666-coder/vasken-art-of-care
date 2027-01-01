@@ -66,6 +66,11 @@ export function splitArticle(html: string): ArticleSection[] {
   return sections;
 }
 
+/** An article's words without markup, for answering questions about it. */
+export function articleText(html: string): string {
+  return plainText(sanitizeArticleHtml(html).replace(/</g, " <"));
+}
+
 /** Whole minutes an article takes to read, never less than one. */
 export function readingMinutes(html: string): number {
   const words = plainText(html).split(" ").filter(Boolean).length;

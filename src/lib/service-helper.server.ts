@@ -1,10 +1,18 @@
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
-import { helperInstructions, helperRequestSchema, type HelperRequest } from "./service-helper";
+import { articleText } from "./article-sections";
+import { fetchArticle } from "./articles.server";
+import {
+  helperInstructions,
+  helperRequestSchema,
+  journalInstructions,
+  journalRequestSchema,
+  type HelperMessages,
+} from "./service-helper";
 
-const json = (status: number, error: string) =>
+export const json = (status: number, error: string) =>
   new Response(JSON.stringify({ error }), { status, headers: { "Content-Type": "application/json" } });
 
-function describe(error: unknown): { status: number; message: string } {
+export function describe(error: unknown): { status: number; message: string } {
   if (error instanceof GatewayError) {
     console.error("service helper gateway error", JSON.stringify(error.toJSON()));
     if (error.code === "rate_limited") return { status: 429, message: "The helper is busy right now. Please try again in a moment." };
@@ -17,19 +25,38 @@ function describe(error: unknown): { status: number; message: string } {
 
 /** Answers one visitor question as a plain-text stream, from the salon's published information only. */
 export async function handleServiceHelper(request: Request): Promise<Response> {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return json(400, "Please ask your question again.");
-  }
-  const parsed = helperRequestSchema.safeParse(body);
+  const parsed = helperRequestSchema.safeParse(await readBody(request));
   if (!parsed.success) return json(400, parsed.error.issues[0]?.message ?? "Please ask your question again.");
-  const { page, messages } = parsed.data;
+  return answer(helperInstructions(parsed.data.page), parsed.data.messages);
+}
 
+/** Answers one reader question from a published Journal article and the salon's own information. */
+export async function handleJournalHelper(request: Request): Promise<Response> {
+  const parsed = journalRequestSchema.safeParse(await readBody(request));
+  if (!parsed.success) return json(400, parsed.error.issues[0]?.message ?? "Please ask your question again.");
+  let article: Awaited<ReturnType<typeof fetchArticle>>;
+  try {
+    article = await fetchArticle(parsed.data.slug);
+  } catch (error) {
+    const { status, message } = describe(error);
+    return json(status, message);
+  }
+  if (!article) return json(404, "This article is no longer published.");
+  return answer(
+    journalInstructions({ title: article.title, text: articleText(article.html ?? "") }),
+    parsed.data.messages,
+  );
+}
+
+/** The request's JSON, or null when there is none, which every schema here rejects. */
+export async function readBody(request: Request): Promise<unknown> {
+  return request.json().catch(() => null);
+}
+
+async function answer(instructions: string, messages: HelperMessages): Promise<Response> {
   let stream: Awaited<ReturnType<typeof open>>;
   try {
-    stream = await open(page, messages);
+    stream = await open(instructions, messages);
   } catch (error) {
     const { status, message } = describe(error);
     return json(status, message);
@@ -54,10 +81,10 @@ export async function handleServiceHelper(request: Request): Promise<Response> {
   });
 }
 
-function open(page: string, messages: HelperRequest["messages"]) {
+function open(instructions: string, messages: HelperMessages) {
   return streamResponse({
     model: "openai/gpt-6-astra",
-    instructions: helperInstructions(page),
+    instructions,
     input: messages.map((message) => ({ role: "user", content: message.content })),
     reasoning: { effort: "low" },
   });

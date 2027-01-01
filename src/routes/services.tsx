@@ -6,6 +6,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BookButton } from "@/components/site/BookButton";
+import { ServiceFinder } from "@/components/site/ServiceFinder";
 import { ServiceTags } from "@/components/site/ServiceTags";
 import { findServicePage } from "@/lib/service-pages";
 import { MediaBackdrop } from "@/components/site/MediaBackdrop";
@@ -191,6 +192,7 @@ function ServicesPage() {
         </div>
       </section>
 
+      <ServiceFinder />
       <ServiceTags />
 
       <section className="bg-paper text-primary">

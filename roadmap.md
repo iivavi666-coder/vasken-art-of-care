@@ -1,5 +1,6 @@
 # Current tasks
 
+- [x] Owner (Jan 1, 2027): all three AI features: clearer service helper with next steps, a service finder on Services and First Visit, and a reading assistant on Journal articles. Desktop and phone checks passed; needs publishing.
 - [x] Improve homepage loading without changing content, photos or design: preload the shared Archivo font, explicitly prioritize/decode the opening image, and share its rendered/preloaded source. Desktop and phone browser checks passed; visitor baseline LCP 2,648 ms / 133 homepage readings. New field results require publication and subsequent visits; nothing published.
 - [x] Recheck About/founder redirects and the blonde highlights article: GET/HEAD 301 destinations and browser content passed; 138 tests and typecheck passed. Nothing published.
 

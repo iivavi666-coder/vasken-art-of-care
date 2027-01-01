@@ -371,10 +371,30 @@ export const SEARCH_TAGS: SearchTag[] = [
   },
 ];
 
-const ALL_SERVICES: Service[] = [...COLOR_SERVICES, ...HAIR_SERVICES, ...TREATMENT_SERVICES];
+export const ALL_SERVICES: Service[] = [...COLOR_SERVICES, ...HAIR_SERVICES, ...TREATMENT_SERVICES];
 
 export function findServicePage(slug: string | undefined) {
   return SERVICE_PAGES.find((page) => page.slug === slug);
+}
+/** The page that covers a menu item; highlights have their own page beside the service pages. */
+export function pageForService(name: string): string | undefined {
+  if (/Highlights$/.test(name)) return "highlights";
+  return SERVICE_PAGES.find((page) => page.services.includes(name))?.slug;
+}
+
+/** Menu items a text names, longest names first so "Brazilian Blowout" is not also read as "Blowout". */
+export function servicesNamedIn(text: string): { name: string; slug: string }[] {
+  let rest = text;
+  const found: { name: string; slug: string; at: number }[] = [];
+  const names = ALL_SERVICES.map((service) => service.name).sort((a, b) => b.length - a.length);
+  for (const name of names) {
+    const match = new RegExp(`(?<!\\p{L})${name.replace(/'/g, "['’]")}(?!\\p{L})`, "iu").exec(rest);
+    const slug = pageForService(name);
+    if (!match || !slug) continue;
+    found.push({ name, slug, at: match.index });
+    rest = rest.replaceAll(match[0], " ".repeat(match[0].length));
+  }
+  return found.sort((a, b) => a.at - b.at).map(({ name, slug }) => ({ name, slug }));
 }
 export function servicesFor(page: ServicePage): Service[] {
   return page.services.flatMap((name) => ALL_SERVICES.filter((service) => service.name === name));

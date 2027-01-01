@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
+import { ArticleHelper } from "@/components/site/ArticleHelper";
 import { ArticleReader } from "@/components/site/ArticleReader";
 import { readingMinutes } from "@/lib/article-sections";
 import { articleDate, articleQuery } from "@/lib/articles";
@@ -150,6 +151,7 @@ function ArticlePage() {
         </div>
       </header>
       <ArticleReader html={html}>
+        <ArticleHelper key={a.slug} slug={a.slug} title={a.title} />
         <section aria-labelledby="article-consultation" className="article-panel article-close">
           <div className="article-panel-labels" aria-hidden="true">
             <span>Complimentary</span>

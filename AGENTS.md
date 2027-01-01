@@ -78,6 +78,6 @@ use the editor.
 - AutoReveal animates un-wrapped content with the Web Animations API so nothing stays hidden or mismatches hydration; the homepage uses Reveal.
 - The image curtain clips the child of a `data-reveal="image"` box, never the observed box itself, because a fully clipped box never intersects.
 - Services `.service-card` items stack by sticky `--i` offsets; keep the Pause motion control (`services-still`; own sticky strip on phones) and no decorative initials (owner rejected them).
-- ServiceHelper streams from `/api/service-helper`, knows only `salonFacts()`, stores nothing and hands questions to `/contact?message=`.
+- AI features (`/api/service-helper`, `/api/journal-helper`, `/api/service-finder`) share the rules in `service-helper.ts`, know only `salonFacts()` plus the published article read on the server, store nothing and hand questions to `/contact?message=`; service names, prices and links in replies come from the menu, never the model.
 - Every public page sets a self canonical via `pageUrl()`, so slash or old-site variants never become the main address.
 - Old single-service URLs redirect via `oldServiceTarget()` to the matching service page, so old listings land on the relevant page.

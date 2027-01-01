@@ -31,6 +31,8 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as VaskenRouteImport } from './routes/vasken'
+import { Route as ApiJournalHelperRouteImport } from './routes/api/journal-helper'
+import { Route as ApiServiceFinderRouteImport } from './routes/api/service-finder'
 import { Route as ApiServiceHelperRouteImport } from './routes/api/service-helper'
 import { Route as ArtistsSlugRouteImport } from './routes/artists_.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
@@ -150,6 +152,16 @@ const VaskenRoute = VaskenRouteImport.update({
   path: '/vasken',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiJournalHelperRoute = ApiJournalHelperRouteImport.update({
+  id: '/api/journal-helper',
+  path: '/api/journal-helper',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiServiceFinderRoute = ApiServiceFinderRouteImport.update({
+  id: '/api/service-finder',
+  path: '/api/service-finder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiServiceHelperRoute = ApiServiceHelperRouteImport.update({
   id: '/api/service-helper',
   path: '/api/service-helper',
@@ -209,6 +221,8 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/vasken': typeof VaskenRoute
+  '/api/journal-helper': typeof ApiJournalHelperRoute
+  '/api/service-finder': typeof ApiServiceFinderRoute
   '/api/service-helper': typeof ApiServiceHelperRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -240,6 +254,8 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/vasken': typeof VaskenRoute
+  '/api/journal-helper': typeof ApiJournalHelperRoute
+  '/api/service-finder': typeof ApiServiceFinderRoute
   '/api/service-helper': typeof ApiServiceHelperRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -272,6 +288,8 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/vasken': typeof VaskenRoute
+  '/api/journal-helper': typeof ApiJournalHelperRoute
+  '/api/service-finder': typeof ApiServiceFinderRoute
   '/api/service-helper': typeof ApiServiceHelperRoute
   '/artists_/$slug': typeof ArtistsSlugRoute
   '/blog_/$slug': typeof BlogSlugRoute
@@ -305,6 +323,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/team'
     | '/vasken'
+    | '/api/journal-helper'
+    | '/api/service-finder'
     | '/api/service-helper'
     | '/artists/$slug'
     | '/blog/$slug'
@@ -336,6 +356,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/team'
     | '/vasken'
+    | '/api/journal-helper'
+    | '/api/service-finder'
     | '/api/service-helper'
     | '/artists/$slug'
     | '/blog/$slug'
@@ -367,6 +389,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/team'
     | '/vasken'
+    | '/api/journal-helper'
+    | '/api/service-finder'
     | '/api/service-helper'
     | '/artists_/$slug'
     | '/blog_/$slug'
@@ -399,6 +423,8 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TeamRoute: typeof TeamRoute
   VaskenRoute: typeof VaskenRoute
+  ApiJournalHelperRoute: typeof ApiJournalHelperRoute
+  ApiServiceFinderRoute: typeof ApiServiceFinderRoute
   ApiServiceHelperRoute: typeof ApiServiceHelperRoute
   ArtistsSlugRoute: typeof ArtistsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -563,6 +589,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VaskenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/journal-helper': {
+      id: '/api/journal-helper'
+      path: '/api/journal-helper'
+      fullPath: '/api/journal-helper'
+      preLoaderRoute: typeof ApiJournalHelperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/service-finder': {
+      id: '/api/service-finder'
+      path: '/api/service-finder'
+      fullPath: '/api/service-finder'
+      preLoaderRoute: typeof ApiServiceFinderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/service-helper': {
       id: '/api/service-helper'
       path: '/api/service-helper'
@@ -649,6 +689,8 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TeamRoute: TeamRoute,
   VaskenRoute: VaskenRoute,
+  ApiJournalHelperRoute: ApiJournalHelperRoute,
+  ApiServiceFinderRoute: ApiServiceFinderRoute,
   ApiServiceHelperRoute: ApiServiceHelperRoute,
   ArtistsSlugRoute: ArtistsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,

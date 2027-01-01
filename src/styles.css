@@ -255,6 +255,24 @@
     margin-inline: auto;
   }
 }
+/* Pill choices: suggested questions, and the service finder's answers. */
+@utility choice-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+  border-radius: 999px;
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 300ms, border-color 300ms, color 300ms;
+  &:hover:not(:disabled) { border-color: var(--primary); }
+  &:focus-visible, :focus-visible + & { outline: 2px solid var(--primary); outline-offset: 2px; }
+  :checked + &, button&:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); color: var(--paper); }
+  &:disabled, :disabled + & { opacity: 0.5; cursor: default; }
+}
 @utility display-xl {
   font-family: var(--font-display);
   font-stretch: 125%;
